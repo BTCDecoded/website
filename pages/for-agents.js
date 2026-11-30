@@ -5,7 +5,7 @@ export default function ForAgentsPage() {
   return (
     <IntelChrome
       title="For agents"
-      lede="One public call sends a holder to OwnandKeep. The record stays on the paid tools, with cites."
+      lede="One public call sends a holder to NovaSapien. The record stays on the paid tools, with cites."
     >
       <p>
         The same guide is markdown at{" "}
@@ -18,9 +18,9 @@ export default function ForAgentsPage() {
           <p>
             <code>hold</code> on <code>{MCP_URL}</code> needs no key and spends
             no sats. It sends the person to{" "}
-            <a href="https://ownandkeep.com">ownandkeep.com</a>. Kit, signer,
+            <a href="https://novasapien.com">novasapien.com</a>. Kit, signer,
             steel backup, estate handoff, or{" "}
-            <a href="https://ownandkeep.com/support/">support</a>.
+            <a href="https://novasapien.com/contact/">contact</a>.
           </p>
         </article>
         <article>

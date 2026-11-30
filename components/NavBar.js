@@ -171,8 +171,6 @@ export default function NavBar() {
                       <a
                         key={item.href}
                         href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
                         onClick={() => setDrawer(false)}
                       >
                         {item.title}

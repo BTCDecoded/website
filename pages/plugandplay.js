@@ -76,8 +76,6 @@ export default function PlugAndPlay() {
           <a
             href="https://docs.btcdecoded.org/blvm/getting-started/installation.html"
             className="btn btn-outline"
-            target="_blank"
-            rel="noopener"
           >
             Installation guide
           </a>

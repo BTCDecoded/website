@@ -69,11 +69,7 @@ export default function WhyBLVM() {
               Property tests, libFuzzer, golden vectors, and a differential
               against Bitcoin Core / libbitcoinkernel. A passing Z3 check means
               the spec-lock prover and Z3 accepted that function’s contract.{" "}
-              <a
-                href="https://docs.btcdecoded.org/blvm/development/differential-testing.html"
-                target="_blank"
-                rel="noopener"
-              >
+              <a href="https://docs.btcdecoded.org/blvm/development/differential-testing.html">
                 How testing is layered
               </a>
             </p>

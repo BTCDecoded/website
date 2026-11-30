@@ -452,8 +452,6 @@ export default function GovernancePage() {
           <a
             href="https://docs.btcdecoded.org/blvm/governance/overview.html"
             className="btn btn-outline"
-            target="_blank"
-            rel="noopener noreferrer"
           >
             Governance documentation
           </a>

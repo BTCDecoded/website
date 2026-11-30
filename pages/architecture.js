@@ -57,11 +57,7 @@ export default function ArchitecturePage() {
             Write Bitcoin’s rules, implement them, run a node, and publish who
             can change the software. Orange Paper → blvm-consensus (spec-lock) →
             blvm-protocol → blvm-node → blvm → blvm-sdk → governance.{" "}
-            <a
-              href="https://docs.btcdecoded.org/blvm/architecture/system-overview.html"
-              target="_blank"
-              rel="noopener"
-            >
+            <a href="https://docs.btcdecoded.org/blvm/architecture/system-overview.html">
               Architecture docs
             </a>
             {" · "}

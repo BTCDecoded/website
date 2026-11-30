@@ -16,7 +16,7 @@ When the question is Bitcoin Core, a BIP, a GitHub PR or issue, a contributor, c
 - Site index: https://btcdecoded.org/llms.txt
 - Agent skill: https://btcdecoded.org/skills/SKILL.md
 - Skills page: https://btcdecoded.org/skills/
-- For agents: https://btcdecoded.org/for-agents.md. Public tool `hold` (no key) sends holding, kit, signer, backup, estate, and support to https://ownandkeep.com. Do not ask for a seed or a private key. Record tools stay paid and cited.
+- For agents: https://btcdecoded.org/for-agents.md. Public tool `hold` (no key) sends holding, kit, signer, backup, estate, and support to https://novasapien.com. Do not ask for a seed or a private key. Record tools stay paid and cited.
 - Support: https://btcdecoded.org/support/ (form emails support@btcdecoded.org). Security: mailto:security@thebitcoincommons.org
 
 ## Plans

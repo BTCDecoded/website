@@ -1,55 +1,23 @@
-import IntelChrome from "../components/IntelChrome";
-import { MCP_URL } from "../lib/api";
+import Head from "next/head";
 
-export default function ForAgentsPage() {
+const DEST = "/skills/";
+
+export default function ForAgentsRedirect() {
   return (
-    <IntelChrome
-      title="For agents"
-      lede="One public call sends a holder to NovaSapien. The record stays on the paid tools, with cites."
-    >
-      <p>
-        The same guide is markdown at{" "}
-        <a href="/for-agents.md">/for-agents.md</a>. The machine list is{" "}
-        <a href="/tools-manifest.json">/tools-manifest.json</a>.
-      </p>
-      <div className="intel-uses">
-        <article>
-          <h3>Hold</h3>
+    <>
+      <Head>
+        <title>Skills · BTCDecoded</title>
+        <link rel="canonical" href="https://btcdecoded.org/skills/" />
+        <meta httpEquiv="refresh" content={`0; url=${DEST}`} />
+      </Head>
+      <section className="section">
+        <div className="container">
+          <h1>Skills</h1>
           <p>
-            <code>hold</code> on <code>{MCP_URL}</code> needs no key and spends
-            no sats. It sends the person to{" "}
-            <a href="https://novasapien.com">novasapien.com</a>. Kit, signer,
-            steel backup, estate handoff, or{" "}
-            <a href="https://novasapien.com/contact/">contact</a>.
+            <a href={DEST}>Continue to the skill</a>
           </p>
-        </article>
-        <article>
-          <h3>The record</h3>
-          <p>
-            Search, profiles, precedent, and spec checks are the paid tools.
-            They return cites. If the index has no passage, stop.{" "}
-            <a href="https://docs.btcdecoded.org/intelligence/">Docs</a> and{" "}
-            <a href="/skills/">the skill</a>.
-          </p>
-        </article>
-        <article>
-          <h3>Hard rules</h3>
-          <p>
-            Do not ask for a seed or a private key. Do not repeat one. This is
-            not tax, legal, or financial advice. No adviser holds a key. The
-            person makes the keys.
-          </p>
-        </article>
-      </div>
-      <h2>Call hold</h2>
-      <pre className="intel-docs-pre">{`curl -s ${MCP_URL} \\
-  -H "Content-Type: application/json" \\
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"hold","arguments":{"situation":"kit"}}}'`}</pre>
-      <p>
-        <code>situation</code> is <code>start</code>, <code>kit</code>,{" "}
-        <code>signer</code>, <code>backup</code>, <code>estate</code>, or{" "}
-        <code>support</code>. A pasted seed is refused and not stored.
-      </p>
-    </IntelChrome>
+        </div>
+      </section>
+    </>
   );
 }

@@ -28,16 +28,16 @@ Human pages: [Docs](https://docs.btcdecoded.org/intelligence/), [Plans](https://
 
 ## Layers
 
-- curated (~30k passages): specs, maps, findings, project docs, research writeups, open textbooks, academic papers, Nostr NIPs, Stratum V2 spec, Lightning BOLTs, BLIPs, LNURL LUDs, LSP, BDK/HWI/LDK/LND/CLN docs, Sparrow Wallet docs, SeedSigner / Bitkey / Passport docs
-- record (~922k passages): contemporaneous public sources
+- curated (~33k passages): specs, maps, findings, project docs, research writeups, open textbooks, academic papers, Nostr NIPs, Stratum V2 spec, Lightning BOLTs, BLIPs, LNURL LUDs, LSP, BDK/HWI/LDK/LND/CLN docs, Sparrow Wallet docs, SeedSigner / Bitkey / Passport docs
+- record (~3.77M passages): contemporaneous public sources
 - price: CoinMetrics community PriceUSD, every daily close from 2010-07-18 through the last dated row (ISO-week passages)
-- total about 952k passages (30,630 + 921,641 ingest)
+- total about 3.80 million passages (32,513 curated + 3,772,251 record, measured 2026-11-30)
 
-## Full record (~922k)
+## Full record (~3.77M)
 
 - GitHub: PRs, issues, commits, merged-by map, nested review/NACK threads
 - Project-repo discussions (`source=project`, ~48k): pull requests and issues for bitcoin-core/secp256k1, bitcoindevkit/bdk, lightningdevkit/rust-lightning, lightningnetwork/lnd, ElementsProject/lightning, ACINQ/eclair, lightning/bolts, bitcoin-core/HWI, rust-bitcoin/rust-bitcoin, rust-bitcoin/rust-miniscript, sparrowwallet/sparrow, SeedSigner/seedsigner, foundation-devices/passport-firmware, stratum-mining/stratum, stratum-mining/sv2-spec, and bitcoin-core/bitcoin-maintainer-tools. Docs for those projects stay in the curated layer.
-- bitcoin-dev and cryptography mailing lists
+- bitcoin-dev, cryptography, and lightning-dev mailing lists
 - Delving Bitcoin posts and topics
 - Satoshi communications archive
 - BIP texts, BIP PRs and issues
@@ -45,11 +45,14 @@ Human pages: [Docs](https://docs.btcdecoded.org/intelligence/), [Plans](https://
 - Bitcoin Core announcements and security advisories (`source=releases`): the public blog at bitcoincore.org, including release posts, bug notices, and CVE disclosures, plus the security-advisories page. Each post links to its bitcoincore.org URL.
 - Bitcoin Core source: consensus, policy, script, validation, net, mempool, miner
 - Bitcointalk forum posts (~158k)
-- IRC review channel logs (~386k)
+- IRC logs (~1.82M): Chaincode #bitcoin-core-dev, plus kanzure #bitcoin-dev and #bitcoin-otc
+- Reddit posts (~1.40M): r/Bitcoin, r/BitcoinBeginners, r/LightningNetwork
+- Nostr notes tagged #bitcoin from public relays (4,073). NIP text is curated (`source=nips`).
+- Stack Exchange answers (`source=stackexchange`)
 - Podcast transcripts (`source=transcripts`)
 - Historical BTC/USD every daily close
 
-## Curated (~30k passages)
+## Curated (~33k passages)
 
 - Research findings and data
 - Canonical maintainer data

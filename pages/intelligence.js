@@ -37,7 +37,7 @@ export default function IntelligencePage() {
           <p className="intel-hero__kicker">BTCDecoded Intelligence</p>
           <h1>Cited answers from Bitcoin’s public record.</h1>
           <p className="intel-hero__lede">
-            Search IRC, mailing lists, GitHub, Core announcements, papers, and
+            Search IRC, mailing lists, GitHub, Reddit, Core announcements, papers, and
             the rest of the index. Every hit carries a passage. Pay with
             Lightning. Connect over Model Context Protocol (MCP).{" "}
             <Link href="/skills/">Install the skill</Link> so a connected agent
@@ -100,7 +100,7 @@ export default function IntelligencePage() {
           </li>
           <li>
             <span className="intel-hero__k">Record {CORPUS.recordShort}</span>
-            <span>IRC, lists, GitHub, project repos, Core announcements, forums, podcast transcripts, source</span>
+            <span>IRC, lists, GitHub, Reddit, project repos, Core announcements, forums, podcast transcripts, source</span>
           </li>
           <li>
             <span className="intel-hero__k">Pay</span>

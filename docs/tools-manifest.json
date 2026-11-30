@@ -1,9 +1,7 @@
 {
-  "guide": "https://btcdecoded.org/for-agents.md",
-  "page": "https://btcdecoded.org/for-agents/",
+  "guide": "https://btcdecoded.org/skills/SKILL.md",
+  "page": "https://btcdecoded.org/skills/",
   "mcp": "https://mcp.btcdecoded.org/mcp",
-  "holding": "https://novasapien.com",
-  "support": "https://novasapien.com/contact/",
   "public_tools": [
     {
       "name": "hold",

@@ -1,44 +1,3 @@
-const NAMES = [
-  {
-    name: "Orange Paper",
-    href: "https://thebitcoincommons.org/orange-paper.html",
-    external: true,
-    clause: "The written consensus rules.",
-  },
-  {
-    name: "blvm-consensus",
-    href: "https://github.com/BTCDecoded/blvm-consensus",
-    external: true,
-    clause:
-      "Whether Bitcoin accepts the transaction and the block. It does not open a socket.",
-  },
-  {
-    name: "blvm-protocol",
-    href: "https://github.com/BTCDecoded/blvm-protocol",
-    external: true,
-    clause:
-      "The wire format for mainnet, testnet, testnet4, signet, and regtest.",
-  },
-  {
-    name: "blvm-node",
-    href: "https://github.com/BTCDecoded/blvm-node",
-    external: true,
-    clause: "Stores the chain, talks to peers, and serves RPC.",
-  },
-  {
-    name: "blvm",
-    href: "https://github.com/BTCDecoded/blvm",
-    external: true,
-    clause: "The binary.",
-  },
-  {
-    name: "governance",
-    href: "/governance/",
-    external: false,
-    clause: "Phase 1. Enforcement is off and the keys are test keys.",
-  },
-];
-
 const GATES = [
   { n: 1, name: "Full chain", state: "met", detail: "" },
   {
@@ -125,24 +84,6 @@ export default function WhyBLVM() {
             </a>
           </div>
         </header>
-
-        <div className="node-project">
-          <ol className="node-names">
-            {NAMES.map((item) => (
-              <li key={item.name}>
-                <a
-                  href={item.href}
-                  {...(item.external
-                    ? { target: "_blank", rel: "noopener" }
-                    : {})}
-                >
-                  {item.name}
-                </a>
-                <span className="node-clause">{item.clause}</span>
-              </li>
-            ))}
-          </ol>
-        </div>
 
         <div className="gate-board gate-report">
           <p className="gate-kicker">The beta</p>

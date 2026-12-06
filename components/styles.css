@@ -2554,6 +2554,60 @@ code {
   background: var(--panel-warm);
 }
 
+.node-project {
+  max-width: 38rem;
+  margin: 0 0 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border);
+}
+
+.node-names {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.node-names li {
+  margin: 0 0 1.15rem;
+}
+
+.node-names a {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.node-names a:hover {
+  color: var(--orange-text);
+}
+
+.node-clause {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+}
+
+.gate-report {
+  max-width: 38rem;
+  border-top: 2px solid var(--text-primary);
+}
+
+.gate-result {
+  margin: 0 0 0.35rem;
+  font-size: 1.05rem;
+  line-height: 1.45;
+  color: var(--text-primary);
+}
+
+.gate-limit {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
 .gate-kicker {
   margin: 0 0 0.25rem;
   font-size: 0.72rem;

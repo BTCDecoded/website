@@ -61,8 +61,7 @@ export default function IndexPage() {
             <h2 id="node-heading">BLVM</h2>
             <p className="fund-lede">
               A Bitcoin full node with the consensus rules written down. Same
-              chain as Bitcoin Core — not a new coin. Spec-lock,{" "}
-              <a href="https://thebitcoincommons.org/orange-paper.html">Orange Paper</a>{", verified downloads."}
+              chain as Bitcoin Core — not a new coin.
             </p>
             <div className="home-ctas">
               <Link href="/install/" className="btn btn-primary">
@@ -78,30 +77,6 @@ export default function IndexPage() {
                 Manual
               </a>
             </div>
-            <ul className="intel-hero__facts" aria-label="BLVM at a glance">
-              <li>
-                <span className="intel-hero__k">Chain</span>
-                <span>Same chain as Bitcoin Core</span>
-              </li>
-              <li>
-                <span className="intel-hero__k">Rules</span>
-                <span>
-                  <a href="https://thebitcoincommons.org/orange-paper.html">
-                    Orange Paper
-                  </a>
-                </span>
-              </li>
-              <li>
-                <span className="intel-hero__k">Checks</span>
-                <span>Spec-lock</span>
-              </li>
-              <li>
-                <span className="intel-hero__k">Releases</span>
-                <span>
-                  <Link href="/install/">Verified downloads</Link>
-                </span>
-              </li>
-            </ul>
             <p className="release-note">
               <span className="release-note__badge">{blvmDisplayTag}</span>
               <span>

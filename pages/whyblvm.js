@@ -88,11 +88,11 @@ export default function WhyBLVM() {
         <div className="gate-board gate-report">
           <p className="gate-kicker">The beta</p>
           <p className="gate-result">
-            An operator Phase 1 and Phase 2 run through the Extra cache tip,
-            about block 912723.
+            One run checked this node against Bitcoin Core through about
+            block 912723.
           </p>
           <p className="gate-limit">
-            It is not a continuous attestation of every later mainnet tip.
+            Later blocks were not part of that run.
           </p>
           <ol className="gate-track">
             {GATES.map((gate) => (

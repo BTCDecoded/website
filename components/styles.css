@@ -2544,6 +2544,39 @@ code {
   margin-bottom: 0.5rem;
 }
 
+/* ── Why-BLVM grid ── */
+.why-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  margin: 2rem 0;
+  max-width: 42rem;
+}
+
+.why-card {
+  border: 1px solid var(--panel-warm-border);
+  border-radius: 12px;
+  padding: 1.25rem 1.35rem;
+  background: var(--panel-warm);
+}
+
+.why-card h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--text-primary);
+}
+
+.why-card p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  margin: 0;
+  line-height: 1.6;
+}
+
+.why-card code {
+  white-space: nowrap;
+}
+
 /* ── Plug-and-play tabs ── */
 .platform-tabs {
   display: flex;

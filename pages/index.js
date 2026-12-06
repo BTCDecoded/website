@@ -61,7 +61,11 @@ export default function IndexPage() {
             <h2 id="node-heading">BLVM</h2>
             <p className="fund-lede">
               A Bitcoin full node with the consensus rules written down. Same
-              chain as Bitcoin Core — not a new coin.
+              chain as Bitcoin Core — not a new coin. Bitcoin Core defines the
+              rules in practice. This node targets the{" "}
+              <a href="https://thebitcoincommons.org/orange-paper.html">
+                Orange Paper
+              </a>.
             </p>
             <div className="home-ctas">
               <Link href="/install/" className="btn btn-primary">

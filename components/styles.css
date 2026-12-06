@@ -2588,7 +2588,7 @@ code {
 .gate-track li {
   display: grid;
   grid-template-columns: 1.6rem 1fr auto;
-  align-items: center;
+  align-items: start;
   gap: 0.45rem;
   margin: 0;
   padding: 0.28rem 0;
@@ -2599,6 +2599,7 @@ code {
   font-size: 0.72rem;
   font-weight: 700;
   color: var(--text-muted);
+  padding-top: 0.2rem;
 }
 
 .gate-track li[data-state="met"] .gate-num {
@@ -2610,12 +2611,22 @@ code {
   color: var(--text-primary);
 }
 
+.gate-detail {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.8rem;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+
 .gate-state {
   font-size: 0.68rem;
   font-weight: 600;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--text-muted);
+  padding-top: 0.2rem;
 }
 
 .gate-track li[data-state="met"] .gate-state {

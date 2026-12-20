@@ -6,9 +6,11 @@ name: Deploy site to GitHub Pages
 on:
   push:
     branches: ["main"]
+  schedule:
+    - cron: "45 */6 * * *"
   workflow_dispatch:
   repository_dispatch:
-    types: [blvm-release]
+    types: [blvm-release, blvm-ui-release]
 
 permissions:
   contents: read

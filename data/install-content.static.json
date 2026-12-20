@@ -88,6 +88,6 @@
     "packageUrl": "https://github.com/BTCDecoded/blvm/pkgs/container/blvm",
     "packageLinkLabel": "View on GHCR →"
   },
-  "comingSoonNote": "Umbrel App Store: https://github.com/BTCDecoded/commons-umbrel-store (app 0.2.3).",
+  "comingSoonNote": "Commons Node 0.2.5 (https://github.com/BTCDecoded/blvm-ui/releases/latest) · Umbrel App Store: https://github.com/BTCDecoded/commons-umbrel-store (app 0.2.5).",
   "markdownDoc": {}
 }

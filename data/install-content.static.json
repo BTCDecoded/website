@@ -2,14 +2,15 @@
   "version": 2,
   "releaseRepo": "BTCDecoded/blvm",
   "page": {
-    "title": "Install blvm",
-    "lead": "Pre-built binaries and Linux packages from GitHub Releases, with checksums.sha256 on every release. Verify before running.",
+    "title": "Install",
+    "lead": "Pick the desktop GUI or the command-line node. Both verify the same Bitcoin chain.",
     "verificationGuideUrl": "https://docs.btcdecoded.org/blvm/getting-started/installation.html",
-    "buildFromSourceUrl": "https://github.com/BTCDecoded/blvm"
+    "buildFromSourceUrl": "https://github.com/BTCDecoded/blvm",
+    "commonsNodeSourceUrl": "https://github.com/BTCDecoded/blvm-ui"
   },
   "packageGroups": [
-    { "id": "linux-pkg", "title": "Linux package managers" },
-    { "id": "binaries", "title": "Standalone binaries" }
+    { "id": "linux-pkg", "title": "Linux packages" },
+    { "id": "archives", "title": "Release archives" }
   ],
   "packageSlots": [
     {
@@ -18,9 +19,11 @@
       "label": "Debian / Ubuntu",
       "ext": ".deb",
       "icon": "fa-brands fa-debian",
-      "description": "Ubuntu 22.04+, Debian 11+, and any dpkg-based distro. Installs the systemd unit and leaves it disabled.",
-      "pick": { "suffix": ".deb", "includes": ["amd64"] },
+      "description": "Ubuntu 22.04+, Debian 11+, and dpkg-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
+      "pick": { "suffix": ".deb", "includes": ["amd64"], "excludes": ["experimental"] },
+      "altPick": { "label": "ARM64 (.deb)", "suffix": ".deb", "includes": ["arm64"], "excludes": ["experimental"] },
       "installCmdTemplate": "sudo dpkg -i {{FILENAME}}\nsudo apt-get install -f    # pull in any missing deps",
+      "runCmdTemplate": "sudo systemctl enable --now blvm",
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
@@ -29,9 +32,11 @@
       "label": "Fedora / RHEL",
       "ext": ".rpm",
       "icon": "fa-brands fa-fedora",
-      "description": "Fedora 38+, RHEL 9, CentOS Stream 9, and RPM-based distros. Installs the systemd unit and leaves it disabled.",
+      "description": "Fedora 38+, RHEL 9, CentOS Stream 9, and RPM-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
       "pick": { "suffix": ".rpm", "includes": ["x86_64"] },
+      "altPick": { "label": "ARM64 (.rpm)", "suffix": ".rpm", "includes": ["aarch64"] },
       "installCmdTemplate": "sudo rpm -i {{FILENAME}}\n# or via dnf:\nsudo dnf install ./{{FILENAME}}",
+      "runCmdTemplate": "sudo systemctl enable --now blvm",
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
@@ -40,54 +45,139 @@
       "label": "Arch Linux",
       "ext": ".pkg.tar.gz",
       "icon": "fa-solid fa-cubes",
-      "description": "Arch and other pacman-based distros (x86_64). Installs the systemd unit and leaves it disabled.",
+      "description": "Arch and other pacman-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
       "pick": { "suffix": ".pkg.tar.gz", "includes": ["x86_64"] },
+      "altPick": { "label": "ARM64 (.pkg.tar.gz)", "suffix": ".pkg.tar.gz", "includes": ["aarch64"] },
       "installCmdTemplate": "sudo pacman -U {{FILENAME}}",
+      "runCmdTemplate": "sudo systemctl enable --now blvm",
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
       "id": "linux-x86_64",
-      "group": "binaries",
+      "group": "archives",
       "label": "Linux x86_64",
-      "ext": "binary",
+      "ext": ".tar.gz",
       "icon": "fa-solid fa-microchip",
-      "description": "64-bit Linux binary (glibc). Default release features. No package manager and no service unit.",
-      "pick": { "suffix": "-linux-x86_64", "includes": [] },
-      "installCmdTemplate": "chmod +x {{FILENAME}}\nsudo mv {{FILENAME}} /usr/local/bin/blvm",
+      "description": "64-bit Linux archive with blvm, the mainnet IBD example config, and scripts/start-ibd-mainnet.sh.",
+      "pick": { "suffix": ".tar.gz", "includes": ["linux-x86_64"], "excludes": ["verification"] },
+      "installCmdTemplate": "tar -xzf {{FILENAME}}\nchmod +x blvm",
+      "runCmdTemplate": "./blvm --config ./blvm-mainnet-ibd.toml.example --network mainnet --data-dir ~/.local/share/blvm-mainnet",
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
       "id": "linux-aarch64",
-      "group": "binaries",
+      "group": "archives",
       "label": "ARM64 Linux",
-      "ext": "binary",
+      "ext": ".tar.gz",
       "icon": "fa-brands fa-raspberry-pi",
-      "description": "64-bit ARM Linux binary (Raspberry Pi 4/5 with 64-bit OS, Apple Silicon Linux VMs). The binary only.",
-      "pick": { "suffix": "-linux-aarch64", "includes": [] },
-      "installCmdTemplate": "chmod +x {{FILENAME}}\nsudo mv {{FILENAME}} /usr/local/bin/blvm",
+      "description": "64-bit ARM Linux archive for Raspberry Pi 4/5 and ARM Linux. Includes blvm and the mainnet IBD example config.",
+      "pick": { "suffix": ".tar.gz", "includes": ["linux-aarch64"], "excludes": ["verification"] },
+      "installCmdTemplate": "tar -xzf {{FILENAME}}\nchmod +x blvm",
+      "runCmdTemplate": "./blvm --config ./blvm-mainnet-ibd.toml.example --network mainnet --data-dir ~/.local/share/blvm-mainnet",
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
-      "id": "exe",
-      "group": "binaries",
+      "id": "windows-zip",
+      "group": "archives",
       "label": "Windows",
-      "ext": ".exe",
+      "ext": ".zip",
       "icon": "fa-brands fa-windows",
-      "description": "Portable Windows 10 / 11 build (64-bit). The download is the binary. The WinSW sample is in the blvm repository under contrib/init/, not in this download.",
-      "pick": { "suffix": ".exe", "includes": ["windows"] },
-      "installCmdTemplate": "",
+      "description": "Portable Windows 10 / 11 archive with blvm.exe and the mainnet IBD example config.",
+      "pick": { "suffix": ".zip", "includes": ["windows-x86_64"] },
+      "installCmdTemplate": "# PowerShell\nExpand-Archive {{FILENAME}} -DestinationPath .",
+      "runCmdTemplate": ".\\blvm.exe --config .\\blvm-mainnet-ibd.toml.example --network mainnet --data-dir $env:USERPROFILE\\.local\\share\\blvm-mainnet",
       "verifyTemplate": ""
     }
   ],
   "docker": {
     "title": "Docker",
     "icon": "fa-brands fa-docker",
-    "description": "Image on GHCR for this tag. It runs as uid 61100 and stores data in /var/lib/blvm. RPC stays on loopback, so the command does not publish 8332. chown the host directory to 61100:61100 before the first start.",
+    "description": "Runs as uid 61100 with data in /var/lib/blvm. The image starts mainnet with the IBD config. RPC stays on loopback.",
     "pullCmd": "docker pull ghcr.io/btcdecoded/blvm:{{VERSION}}",
-    "runCmd": "mkdir -p blvm-data && sudo chown 61100:61100 blvm-data\ndocker run -d --name blvm --stop-timeout 240 \\\n  -p 8333:8333 \\\n  -v \"$PWD/blvm-data:/var/lib/blvm\" \\\n  ghcr.io/btcdecoded/blvm:{{VERSION}} \\\n  --network mainnet --listen-addr 0.0.0.0:8333",
+    "runCmd": "mkdir -p blvm-data && sudo chown 61100:61100 blvm-data\ndocker run -d --name blvm --stop-timeout 240 \\\n  -p 8333:8333 \\\n  -v \"$PWD/blvm-data:/var/lib/blvm\" \\\n  ghcr.io/btcdecoded/blvm:{{VERSION}}",
     "packageUrl": "https://github.com/BTCDecoded/blvm/pkgs/container/blvm",
     "packageLinkLabel": "View on GHCR →"
   },
-  "comingSoonNote": "Commons Node 0.2.5 (https://github.com/BTCDecoded/blvm-ui/releases/latest) · Umbrel App Store: https://github.com/BTCDecoded/commons-umbrel-store (app 0.2.5).",
+  "commonsNodePackageGroups": [
+    { "id": "linux-pkg", "title": "Linux packages" },
+    { "id": "archives", "title": "Portable archives" }
+  ],
+  "commonsNodePackageSlots": [
+    {
+      "id": "ui-deb",
+      "group": "linux-pkg",
+      "label": "Debian / Ubuntu",
+      "ext": ".deb",
+      "icon": "fa-brands fa-debian",
+      "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
+      "pick": { "suffix": ".deb", "includes": ["amd64"] },
+      "altPick": { "label": "ARM64 (.deb)", "suffix": ".deb", "includes": ["arm64"] },
+      "installCmdTemplate": "sudo dpkg -i {{FILENAME}}\nsudo apt-get install -f    # pull in any missing deps",
+      "runCmdTemplate": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
+    },
+    {
+      "id": "ui-rpm",
+      "group": "linux-pkg",
+      "label": "Fedora / RHEL",
+      "ext": ".rpm",
+      "icon": "fa-brands fa-fedora",
+      "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
+      "pick": { "suffix": ".rpm", "includes": ["x86_64"] },
+      "altPick": { "label": "ARM64 (.rpm)", "suffix": ".rpm", "includes": ["aarch64"] },
+      "installCmdTemplate": "sudo rpm -i {{FILENAME}}\n# or via dnf:\nsudo dnf install ./{{FILENAME}}",
+      "runCmdTemplate": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
+    },
+    {
+      "id": "ui-pacman",
+      "group": "linux-pkg",
+      "label": "Arch Linux",
+      "ext": ".pkg.tar.gz",
+      "icon": "fa-solid fa-cubes",
+      "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
+      "pick": { "suffix": ".pkg.tar.gz", "includes": ["x86_64"] },
+      "altPick": { "label": "ARM64 (.pkg.tar.gz)", "suffix": ".pkg.tar.gz", "includes": ["aarch64"] },
+      "installCmdTemplate": "sudo pacman -U {{FILENAME}}",
+      "runCmdTemplate": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
+    },
+    {
+      "id": "ui-linux-x86_64",
+      "group": "archives",
+      "label": "Linux x86_64",
+      "ext": ".tar.gz",
+      "icon": "fa-solid fa-microchip",
+      "description": "Self-contained desktop bundle with the console, web UI, and GeoIP peer map. No installer required.",
+      "pick": { "suffix": ".tar.gz", "includes": ["linux-x86_64"] },
+      "installCmdTemplate": "tar -xzf {{FILENAME}}\ncd blvm-ui-{{TAG}}-linux-x86_64",
+      "runCmdTemplate": "./blvm-ui-next\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
+    },
+    {
+      "id": "ui-linux-aarch64",
+      "group": "archives",
+      "label": "ARM64 Linux",
+      "ext": ".tar.gz",
+      "icon": "fa-brands fa-raspberry-pi",
+      "description": "Self-contained ARM64 bundle for Raspberry Pi 4/5 and ARM Linux. Includes console, web UI, and GeoIP map.",
+      "pick": { "suffix": ".tar.gz", "includes": ["linux-aarch64"] },
+      "installCmdTemplate": "tar -xzf {{FILENAME}}\ncd blvm-ui-{{TAG}}-linux-aarch64",
+      "runCmdTemplate": "./blvm-ui-next\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
+    },
+    {
+      "id": "windows-zip",
+      "group": "archives",
+      "label": "Windows",
+      "ext": ".zip",
+      "icon": "fa-brands fa-windows",
+      "description": "Portable 64-bit Windows bundle with blvm-ui-next.exe, web UI, and GeoIP peer map. Unzip and run.",
+      "pick": { "suffix": ".zip", "includes": ["windows-x86_64"] },
+      "installCmdTemplate": "# PowerShell\nExpand-Archive {{FILENAME}} -DestinationPath .\ncd blvm-ui-{{TAG}}-windows-x86_64",
+      "runCmdTemplate": ".\\blvm-ui-next.exe\n# then open http://127.0.0.1:3849",
+      "verifyTemplate": ""
+    }
+  ],
   "markdownDoc": {}
 }

@@ -43,16 +43,29 @@ function semverFromTag(tag) {
   return tag.startsWith("v") ? tag.slice(1) : tag;
 }
 
-function pickAsset(assets, slot) {
-  const { suffix, includes } = slot.pick;
+function matchAsset(assets, pick) {
+  if (!pick) return null;
+  const { suffix, includes = [], excludes = [] } = pick;
   const candidates = assets.filter((a) => {
     const n = a.name.toLowerCase();
     if (!n.endsWith(suffix.toLowerCase())) return false;
-    return includes.every((frag) => n.includes(frag.toLowerCase()));
+    if (!includes.every((frag) => n.includes(frag.toLowerCase()))) return false;
+    if (excludes.some((frag) => n.includes(frag.toLowerCase()))) return false;
+    return true;
   });
-  if (candidates.length > 0) return candidates[0];
+  return candidates[0] ?? null;
+}
 
-  const loose = assets.filter((a) => a.name.toLowerCase().endsWith(suffix.toLowerCase()));
+function pickAsset(assets, slot) {
+  const exact = matchAsset(assets, slot.pick);
+  if (exact) return exact;
+
+  const { suffix, excludes = [] } = slot.pick;
+  const loose = assets.filter((a) => {
+    const n = a.name.toLowerCase();
+    if (!n.endsWith(suffix.toLowerCase())) return false;
+    return !excludes.some((frag) => n.includes(frag.toLowerCase()));
+  });
   return loose[0] ?? null;
 }
 
@@ -78,7 +91,7 @@ function verifyForPackage(slot, filename, assets, verifyTemplate, repo, tag) {
   const aggregate = aggregateChecksumFilename(assets);
   const checksumsName = aggregate ?? "checksums.sha256";
 
-  if (slot.id === "exe" || slot.id === "zip") {
+  if (slot.id === "exe" || slot.id === "zip" || slot.id === "windows-zip" || slot.id === "windows-node-zip") {
     const checksumsUrl = releaseDownloadUrl(repo, tag, checksumsName);
     return (
       `# PowerShell — same folder as ${filename}\n` +
@@ -108,22 +121,32 @@ function verifyForPackage(slot, filename, assets, verifyTemplate, repo, tag) {
   );
 }
 
-function installForPackage(slot, filename, downloadUrl) {
-  if (slot.id === "exe" || slot.id === "zip") {
-    return null;
-  }
-  return slot.installCmdTemplate.replaceAll("{{FILENAME}}", filename);
+function fillTemplate(template, filename, tag) {
+  if (!template) return null;
+  return template
+    .replaceAll("{{FILENAME}}", filename)
+    .replaceAll("{{TAG}}", tag)
+    .replaceAll("{{VERSION}}", semverFromTag(tag));
 }
 
-function runForPackage(slot, filename) {
-  if (slot.id === "exe") {
-    return `# PowerShell — after download + verify\n.\\${filename} --help`;
+function installForPackage(slot, filename, tag) {
+  if (slot.installCmdTemplate) {
+    return fillTemplate(slot.installCmdTemplate, filename, tag);
   }
   return null;
 }
 
-// docker.runCmd is the image in the blvm tree: uid 61100, data in /var/lib/blvm.
-// The Linux .deb, .rpm, and Arch packages install blvm.service and do not enable it.
+function runForPackage(slot, filename, tag) {
+  if (slot.runCmdTemplate) {
+    return fillTemplate(slot.runCmdTemplate, filename, tag);
+  }
+  return null;
+}
+
+// docker.runCmd is the image in the blvm tree: uid 61100, data in /var/lib/blvm,
+// and the mainnet IBD config at /etc/blvm/blvm.toml.
+// The Linux packages install blvm.service, copy that config on first install,
+// and leave the unit disabled.
 function substituteDocker(docker, semver) {
   if (!docker) return null;
   const sub = (s) => (s ?? "").replaceAll("{{VERSION}}", semver);
@@ -134,9 +157,9 @@ function substituteDocker(docker, semver) {
   };
 }
 
-function buildPackages(staticData, assets, repo, tag, requireAll) {
+function buildPackages(slots, assets, repo, tag, requireAll) {
   const packages = [];
-  for (const slot of staticData.packageSlots) {
+  for (const slot of slots) {
     const asset = pickAsset(assets, slot);
     if (!asset) {
       if (slot.optional || !requireAll) continue;
@@ -144,8 +167,18 @@ function buildPackages(staticData, assets, repo, tag, requireAll) {
     }
     const filename = asset.name;
     const verify = verifyForPackage(slot, filename, assets, slot.verifyTemplate, repo, tag);
-    const installCmd = installForPackage(slot, filename, asset.browser_download_url);
-    const runCmd = runForPackage(slot, filename);
+    const installCmd = installForPackage(slot, filename, tag);
+    const runCmd = runForPackage(slot, filename, tag);
+
+    const altAsset = slot.altPick ? matchAsset(assets, slot.altPick) : null;
+    const altArch = altAsset
+      ? {
+          label: slot.altPick.label,
+          filename: altAsset.name,
+          downloadUrl: altAsset.browser_download_url,
+          sizeBytes: typeof altAsset.size === "number" ? altAsset.size : null,
+        }
+      : null;
 
     packages.push({
       id: slot.id,
@@ -155,7 +188,9 @@ function buildPackages(staticData, assets, repo, tag, requireAll) {
       group: slot.group ?? null,
       description: slot.description,
       filename,
+      sizeBytes: typeof asset.size === "number" ? asset.size : null,
       downloadUrl: asset.browser_download_url,
+      altArch,
       installCmd,
       runCmd,
       verify,
@@ -167,28 +202,29 @@ function buildPackages(staticData, assets, repo, tag, requireAll) {
   return packages;
 }
 
-async function fetchCommonsNodeMeta(fallbackNote) {
+async function fetchCommonsNode(staticData, requireAll) {
   const uiRepo = "BTCDecoded/blvm-ui";
   const umbrelRepo = "BTCDecoded/commons-umbrel-store";
   const umbrelStoreUrl = `https://github.com/${umbrelRepo}`;
-  let uiTag = null;
-  let uiSemver = null;
-  let uiUrl = `https://github.com/${uiRepo}/releases/latest`;
-  let umbrelVer = null;
-
-  try {
-    const uiLatest = await ghFetch(`https://api.github.com/repos/${uiRepo}/releases/latest`);
-    if (uiLatest && typeof uiLatest.tag_name === "string" && uiLatest.tag_name.trim()) {
-      uiTag = uiLatest.tag_name.trim();
-      uiSemver = semverFromTag(uiTag);
-      if (typeof uiLatest.html_url === "string" && uiLatest.html_url) {
-        uiUrl = uiLatest.html_url;
-      }
-    }
-  } catch (e) {
-    console.warn("fetch-blvm-release: could not fetch blvm-ui latest release:", e.message ?? e);
+  const uiLatest = await ghFetch(`https://api.github.com/repos/${uiRepo}/releases/latest`);
+  const uiTag = typeof uiLatest?.tag_name === "string" ? uiLatest.tag_name.trim() : "";
+  if (!uiTag) {
+    throw new Error("No published Commons Node GitHub release to display");
   }
+  const uiSemver = semverFromTag(uiTag);
+  const uiUrl =
+    typeof uiLatest.html_url === "string" && uiLatest.html_url
+      ? uiLatest.html_url
+      : `https://github.com/${uiRepo}/releases/tag/${uiTag}`;
+  const packages = buildPackages(
+    staticData.commonsNodePackageSlots ?? [],
+    uiLatest.assets ?? [],
+    uiRepo,
+    uiTag,
+    requireAll,
+  );
 
+  let umbrelVer = null;
   try {
     const res = await fetch(
       `https://raw.githubusercontent.com/${umbrelRepo}/main/btc-commons-node-view/umbrel-app.yml`,
@@ -202,23 +238,35 @@ async function fetchCommonsNodeMeta(fallbackNote) {
     console.warn("fetch-blvm-release: could not fetch commons-umbrel-store version:", e.message ?? e);
   }
 
-  const effectiveUmbrel = umbrelVer ?? uiSemver;
-  let comingSoonNote = fallbackNote ?? "";
-  if (uiSemver && effectiveUmbrel) {
-    comingSoonNote = `Commons Node ${uiSemver} (${uiUrl}) · Umbrel App Store: ${umbrelStoreUrl} (app ${effectiveUmbrel}).`;
-  } else if (effectiveUmbrel) {
-    comingSoonNote = `Umbrel App Store: ${umbrelStoreUrl} (app ${effectiveUmbrel}).`;
+  let releaseHistory = [];
+  try {
+    const uiList = await ghFetch(`https://api.github.com/repos/${uiRepo}/releases?per_page=8`);
+    if (Array.isArray(uiList)) {
+      releaseHistory = uiList
+        .filter((r) => r && !r.draft && typeof r.tag_name === "string" && r.tag_name.trim())
+        .slice(0, 6)
+        .map((r) => ({
+          tag: r.tag_name.trim(),
+          name: `Commons Node ${r.tag_name.trim()}`,
+          url: typeof r.html_url === "string" ? r.html_url : "",
+          publishedAt: r.published_at ?? "",
+          prerelease: r.prerelease === true,
+        }));
+    }
+  } catch (e) {
+    console.warn("fetch-blvm-release: could not fetch blvm-ui release history:", e.message ?? e);
   }
 
   return {
-    comingSoonNote,
-    commonsNode: {
-      tag: uiTag,
-      semver: uiSemver,
-      releasesUrl: uiUrl,
-      umbrelAppVersion: effectiveUmbrel,
-      umbrelStoreUrl,
-    },
+    tag: uiTag,
+    semver: uiSemver,
+    releasesUrl: uiUrl,
+    allReleasesUrl: `https://github.com/${uiRepo}/releases`,
+    umbrelAppVersion: umbrelVer ?? uiSemver,
+    umbrelStoreUrl,
+    packageGroups: staticData.commonsNodePackageGroups ?? [],
+    packages,
+    releaseHistory,
   };
 }
 
@@ -275,8 +323,14 @@ async function main() {
           }
         : null;
 
-    const packages = buildPackages(staticData, assets, repo, tag, picked.phase === "release");
-    const { comingSoonNote, commonsNode } = await fetchCommonsNodeMeta(staticData.comingSoonNote);
+    const packages = buildPackages(
+      staticData.packageSlots,
+      assets,
+      repo,
+      tag,
+      picked.phase === "release",
+    );
+    const commonsNode = await fetchCommonsNode(staticData, true);
 
     const out = {
       version: 3,
@@ -296,7 +350,6 @@ async function main() {
       page: staticData.page,
       packages,
       docker: substituteDocker(staticData.docker, semver),
-      comingSoonNote,
       markdownDoc: staticData.markdownDoc ?? {},
     };
 
@@ -305,7 +358,7 @@ async function main() {
     fs.writeFileSync(DEST, body, "utf8");
     fs.writeFileSync(FALLBACK, body, "utf8");
     console.log(
-      `fetch-blvm-release: wrote ${DEST} and ${FALLBACK} (tag ${tag}, ${packages.length} packages)`,
+      `fetch-blvm-release: wrote ${DEST} and ${FALLBACK} (tag ${tag}, ${packages.length} packages, Commons Node ${commonsNode.semver}, ${commonsNode.packages.length} packages)`,
     );
   } catch (e) {
     console.error("fetch-blvm-release:", e.message ?? e);

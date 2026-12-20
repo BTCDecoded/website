@@ -1,6 +1,6 @@
 # BTCDecoded
 
-> Cited search over Bitcoin’s public coordination record (Intelligence), plus the BLVM full node. Same chain as Bitcoin Core — not a new coin.
+> The cited record of Bitcoin. Search. Read. Verify. BTCDecoded builds Intelligence (cited search over Bitcoin’s public record) and BLVM (an independent Bitcoin full node that implements the Bitcoin Commons spec). Same chain as Bitcoin Core, not a new coin.
 
 BTCDecoded’s **main offering** is [Intelligence](https://btcdecoded.org/intelligence/): a cited index of IRC, mailing lists, GitHub, Reddit, project-repo discussions, Delving, Bitcointalk, Nostr notes, Satoshi, BIPs, Core source, Stack Exchange, Core announcements and security advisories, and podcast transcripts (~3.77M contemporaneous passages) plus a curated ~33k passages of specs, maps, textbooks, research, academic papers, Nostr NIPs, Stratum V2, Lightning extras, and tooling docs. Pay with Lightning. Connect over MCP at `https://mcp.btcdecoded.org/mcp`. Claude uses OAuth; Cursor and other clients use a Bearer key. Sign in with GitHub or Nostr, then pay on this site so the key stays on the account.
 
@@ -49,10 +49,10 @@ The **node** is [BLVM](https://btcdecoded.org/install/): a Bitcoin full node wit
 ## Optional
 
 - [Homepage](https://btcdecoded.org/)
-- [Logo](https://btcdecoded.org/assets/logo.png): Wordmark (₿ + Decoded), transparent PNG
-- [Logo (dark)](https://btcdecoded.org/assets/logo-white.png): Same wordmark, white type
+- [Lockup for light backgrounds](https://btcdecoded.org/assets/brand/btcdecoded-stacked-lockup-on-light.svg): Stacked three-layer mark, orange, with near-black BTCDecoded wordmark
+- [Lockup for dark backgrounds](https://btcdecoded.org/assets/brand/btcdecoded-stacked-lockup-on-dark.svg): Stacked three-layer mark, orange, with light BTCDecoded wordmark
+- [Mark](https://btcdecoded.org/assets/brand/btcdecoded-stacked-mark.svg): Stacked three-layer mark, orange, transparent SVG
 - [Share image](https://btcdecoded.org/assets/og.jpg): Opaque 1200×630 card for unfurlers
-- [Mark](https://btcdecoded.org/assets/logo-mark.png): Orange ₿ circle, transparent PNG
 - [Favicon](https://btcdecoded.org/favicon.ico)
 - [robots.txt](https://btcdecoded.org/robots.txt)
 - [Bitcoin Commons llms.txt](https://thebitcoincommons.org/llms.txt): Normative spec site

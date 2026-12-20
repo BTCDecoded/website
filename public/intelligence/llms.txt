@@ -74,7 +74,6 @@ Human pages: [Docs](https://docs.btcdecoded.org/intelligence/), [Plans](https://
 - Bitcoin Commons whitepaper
 - Bitcoin whitepaper
 - Commons ecosystem vision
-- Commons Pool docs
 - Review intelligence and expectations
 
 ## Roles
@@ -82,7 +81,7 @@ Human pages: [Docs](https://docs.btcdecoded.org/intelligence/), [Plans](https://
 - source: cite as evidence (record dumps; named precursor papers under `source=articles` with author, date, URL; academic papers under `source=papers` with author, year, DOI or arXiv)
 - spec: cite as canonical text (whitepaper, Orange Paper, BLVM spec, BIP text)
 - analysis: findings, maps, Commons book, argument map, open textbooks — label as analysis / textbook
-- product: BLVM / Commons / Pool docs
+- product: BLVM / Commons docs
 - internal: training, epistemology, ops, discourse games, review expectations — do not cite as history
 
 ## Behavior

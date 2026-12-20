@@ -565,3 +565,13 @@
     visibility: visible;
   }
 }
+
+/* Keep the live canvas behind the opening headline at every width. */
+.intro {
+  isolation: auto;
+}
+@media (min-width: 741px) {
+  .stage {
+    width: min(62vw, 995px);
+  }
+}

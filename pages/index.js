@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect } from "react";
+import FlagshipArtwork from "../components/FlagshipArtwork";
 import styles from "../components/FlagshipStack.module.css";
 
 const chapters = [
@@ -48,166 +49,27 @@ const chapters = [
   },
 ];
 
-const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-
-function useStackMotion(root, canvas) {
+function useChapterReveal() {
   useEffect(() => {
-    const story = root.current;
-    const target = canvas.current;
-    if (!story || !target) return undefined;
-    const scenes = [...story.querySelectorAll("[data-scene]")];
-    const steps = [...story.querySelectorAll("[data-rail-link]")];
-    const layer = story.querySelector("[data-stack-layer]");
-    const motion = matchMedia("(prefers-reduced-motion: reduce)");
-    const fine = matchMedia("(pointer: fine)");
-    const mobile = matchMedia("(max-width: 740px)");
-    const introArt = scenes[0].querySelector("img");
-    const data = navigator.connection;
-    let renderer = null,
-      frame = 0,
-      disposed = false,
-      pending = false;
-    let x = 0,
-      y = 0,
-      active = -1,
-      inView = true;
-
-    function queue() {
-      if (!frame && !disposed && !document.hidden)
-        frame = requestAnimationFrame(update);
-    }
-
-    function mount() {
-      if (renderer || pending || motion.matches || data?.saveData || !inView)
-        return;
-      pending = true;
-      import("../lib/flagshipStack")
-        .then(({ mountStack }) => {
-          if (!disposed && !motion.matches && inView)
-            renderer = mountStack(target);
-        })
-        .catch(() => {})
-        .finally(() => {
-          pending = false;
-          queue();
-        });
-    }
-
-    function update() {
-      frame = 0;
-      if (!inView) return;
-      const height = window.innerHeight;
-      const aim = height * 0.48;
-      const rects = scenes.map((s) => s.getBoundingClientRect());
-      const mids = rects.map((r) => r.top + r.height * 0.48);
-      if (mobile.matches && introArt) {
-        const figure = introArt.parentElement.getBoundingClientRect();
-        layer.style.setProperty(
-          "--mobile-stage-top",
-          figure.top - rects[0].top + "px",
-        );
-      }
-      let p = 0;
-      for (let i = 0; i < mids.length - 1; i++) {
-        p += clamp((aim - mids[i]) / Math.max(1, mids[i + 1] - mids[i]));
-      }
-      const next = Math.round(p);
-      if (next !== active) {
-        active = next;
-        story.dataset.active = String(active);
-        steps.forEach((link, i) => {
-          if (i === active) link.setAttribute("aria-current", "location");
-          else link.removeAttribute("aria-current");
-        });
-      }
-      if (motion.matches) return;
-      rects.forEach((r, i) => {
-        scenes[i].style.setProperty(
-          "--travel",
-          (clamp((r.top + r.height / 2 - aim) / height, -1, 1) * -31).toFixed(
-            1,
-          ) + "px",
-        );
-      });
-      layer.style.setProperty(
-        "--scene-opacity",
-        (0.4 * Math.pow(Math.sin(Math.PI * p), 4)).toFixed(3),
-      );
-      if (mobile.matches && next !== 0) return;
-      if (renderer?.render(p, x, y)) story.dataset.webgl = "on";
-      else delete story.dataset.webgl;
-    }
-
-    function preference() {
-      if (motion.matches) {
-        renderer?.dispose();
-        renderer = null;
-        delete story.dataset.webgl;
-        scenes.forEach((s) => s.style.removeProperty("--travel"));
-        layer.style.removeProperty("--scene-opacity");
-      } else mount();
-      queue();
-    }
-    function pointer(event) {
-      if (!fine.matches || event.pointerType === "touch" || motion.matches)
-        return;
-      x = clamp((event.clientX / innerWidth) * 2 - 1, -1, 1);
-      y = clamp((event.clientY / innerHeight) * 2 - 1, -1, 1);
-      queue();
-    }
-    function resetPointer() {
-      x = 0;
-      y = 0;
-      queue();
-    }
-    function lost(event) {
-      event.preventDefault();
-      delete story.dataset.webgl;
-    }
-    function restored() {
-      renderer?.dispose();
-      renderer = null;
-      mount();
-    }
-
-    const observer =
-      typeof IntersectionObserver !== "undefined"
-        ? new IntersectionObserver(
-            ([entry]) => {
-              inView = entry.isIntersecting;
-              if (inView) {
-                mount();
-                queue();
-              }
-            },
-            { rootMargin: "64px" },
-          )
-        : null;
-    observer?.observe(story);
-    window.addEventListener("scroll", queue, { passive: true });
-    window.addEventListener("resize", queue);
-    document.addEventListener("visibilitychange", queue);
-    story.addEventListener("pointermove", pointer, { passive: true });
-    story.addEventListener("pointerleave", resetPointer);
-    target.addEventListener("webglcontextlost", lost);
-    target.addEventListener("webglcontextrestored", restored);
-    motion.addEventListener?.("change", preference);
-    preference();
-    return () => {
-      disposed = true;
-      if (frame) cancelAnimationFrame(frame);
-      observer?.disconnect();
-      renderer?.dispose();
-      window.removeEventListener("scroll", queue);
-      window.removeEventListener("resize", queue);
-      document.removeEventListener("visibilitychange", queue);
-      story.removeEventListener("pointermove", pointer);
-      story.removeEventListener("pointerleave", resetPointer);
-      target.removeEventListener("webglcontextlost", lost);
-      target.removeEventListener("webglcontextrestored", restored);
-      motion.removeEventListener?.("change", preference);
-    };
-  }, [root, canvas]);
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver !== "function"
+    )
+      return;
+    const nodes = [...document.querySelectorAll("[data-chapter-motion]")];
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries)
+          if (entry.isIntersecting) {
+            entry.target.dataset.entered = "true";
+            observer.unobserve(entry.target);
+          }
+      },
+      { threshold: 0.17 },
+    );
+    nodes.forEach((node) => observer.observe(node));
+    return () => observer.disconnect();
+  }, []);
 }
 
 function Action({ item, primary = false }) {
@@ -232,9 +94,7 @@ function Action({ item, primary = false }) {
 }
 
 export default function IndexPage() {
-  const root = useRef(null);
-  const canvas = useRef(null);
-  useStackMotion(root, canvas);
+  useChapterReveal();
   return (
     <>
       <Head>
@@ -252,12 +112,7 @@ export default function IndexPage() {
           media="(max-width: 740px)"
         />
       </Head>
-      <div className={styles.story} ref={root} data-active="0">
-        <div className={styles.pin} aria-hidden="true">
-          <div className={styles.stage} data-stack-layer>
-            <canvas ref={canvas} className={styles.canvas} />
-          </div>
-        </div>
+      <div className={styles.story}>
         <section
           className={`${styles.scene} ${styles.intro}`}
           id="stack"
@@ -270,55 +125,27 @@ export default function IndexPage() {
                 Meet the stack
               </h1>
             </div>
-            <div className={styles.figure} aria-hidden="true">
-              <picture>
-                <source
-                  media="(max-width: 740px)"
-                  srcSet="/assets/stack/meet-the-stack-mobile.webp"
-                />
-                <img
-                  className={styles.openingArt}
-                  src="/assets/stack/meet-the-stack.webp"
-                  width="1500"
-                  height="1000"
-                  alt=""
-                  fetchPriority="high"
-                />
-              </picture>
-            </div>
+            <FlagshipArtwork
+              opening
+              src="/assets/stack/meet-the-stack.webp"
+              mobileSrc="/assets/stack/meet-the-stack-mobile.webp"
+            />
           </div>
           <a
-            className={styles.scrollCue}
+            className={styles.exploreCue}
             href="#node"
             aria-label="Continue to BLVM"
           >
             <span aria-hidden="true">↓</span>
           </a>
         </section>
-        <div className={styles.railWrap}>
-          <nav className={styles.rail} aria-label="Chapter navigation">
-            {[
-              ["stack", "00", "Overview"],
-              ...chapters.map((c) => [c.id, c.number, c.name]),
-            ].map(([id, n, name], i) => (
-              <a
-                data-rail-link
-                key={id}
-                aria-current={i === 0 ? "location" : undefined}
-                aria-label={name}
-                href={`#${id}`}
-              >
-                {n}
-              </a>
-            ))}
-          </nav>
-        </div>
         {chapters.map((chapter) => (
           <section
             className={`${styles.scene} ${styles.chapter} ${chapter.id === "funding" ? styles.violet : ""}`}
             key={chapter.id}
             id={chapter.id}
             data-scene
+            data-chapter-motion
             aria-labelledby={`${chapter.id}-heading`}
           >
             <div className={`flagship-frame ${styles.inner}`}>
@@ -361,16 +188,7 @@ export default function IndexPage() {
                   </a>
                 )}
               </div>
-              <div className={styles.figure} aria-hidden="true">
-                <img
-                  src={chapter.art}
-                  width="1200"
-                  height="800"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <FlagshipArtwork src={chapter.art} />
             </div>
             <div className={`flagship-frame ${styles.chapterFoot}`}>
               <span>{chapter.number} / 03</span>

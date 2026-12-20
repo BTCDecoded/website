@@ -1,7 +1,6 @@
 import Head from "next/head";
 import { useRouter } from "next/router";
 import {
-  OG_IMAGE,
   ORG_LOGO,
   SITE_NAME,
   SITE_ORIGIN,
@@ -78,8 +77,8 @@ export default function SiteHead() {
       <meta property="og:title" content={meta.title} />
       <meta property="og:description" content={meta.description} />
       <meta property="og:url" content={meta.url} />
-      <meta property="og:image" content={OG_IMAGE} />
-      <meta property="og:image:alt" content={SITE_NAME} />
+      <meta property="og:image" content={meta.image} />
+      <meta property="og:image:alt" content={meta.imageAlt} />
       <meta property="og:image:type" content="image/jpeg" />
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
@@ -87,8 +86,8 @@ export default function SiteHead() {
       <meta name="twitter:site" content="@DecodeBitcoin" />
       <meta name="twitter:title" content={meta.title} />
       <meta name="twitter:description" content={meta.description} />
-      <meta name="twitter:image" content={OG_IMAGE} />
-      <meta name="twitter:image:alt" content={SITE_NAME} />
+      <meta name="twitter:image" content={meta.image} />
+      <meta name="twitter:image:alt" content={meta.imageAlt} />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

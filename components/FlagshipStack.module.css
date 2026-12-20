@@ -575,3 +575,109 @@
     width: min(62vw, 995px);
   }
 }
+
+/* Opening scene: one line, one sculpture, and a quiet cue. */
+.intro .copy {
+  z-index: 3;
+  max-width: 100%;
+}
+.intro .display {
+  max-width: 11ch;
+  font-size: clamp(74px, 8.6vw, 140px);
+  text-wrap: balance;
+}
+.intro .figure {
+  inset: 0 0 0 auto;
+  width: 83%;
+}
+.intro .figure .openingArt {
+  object-fit: cover;
+  object-position: 63% 52%;
+}
+.intro .figure::after {
+  display: block;
+  background:
+    linear-gradient(90deg, var(--field), #08080747 25%, transparent 58%),
+    linear-gradient(
+      0deg,
+      var(--field),
+      transparent 19%,
+      transparent 91%,
+      #08080780
+    );
+}
+.scrollCue {
+  display: grid;
+  place-items: center;
+  position: absolute;
+  z-index: 5;
+  bottom: 27px;
+  left: 50%;
+  margin-left: -24px;
+  width: 48px;
+  height: 48px;
+  border: 1px solid #d1baa650;
+  border-radius: 50%;
+  background: #0b0a09b0;
+  color: #ead8c6;
+  font-size: 18px;
+  line-height: 1;
+  text-decoration: none;
+}
+.scrollCue:hover {
+  color: var(--beat);
+  border-color: var(--beat);
+  text-decoration: none;
+}
+.violet .signature img.wordmark {
+  width: 120px;
+  height: auto;
+  border-radius: 0;
+}
+@media (max-width: 740px) {
+  .intro {
+    min-height: max(515px, calc(93svh - 61px));
+    display: grid;
+    align-items: end;
+  }
+  .intro .inner {
+    position: static;
+    padding-block: 0 112px;
+  }
+  .intro .figure {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    width: 100%;
+    margin: 0;
+  }
+  .intro .figure .openingArt {
+    inset: 0;
+    height: 100%;
+    object-fit: contain;
+    object-position: center 28%;
+  }
+  .intro .figure::after {
+    background: linear-gradient(
+      0deg,
+      var(--field) 5%,
+      #080807b0 21%,
+      transparent 56%,
+      transparent 90%,
+      #08080777
+    );
+  }
+  .intro .display {
+    font-size: clamp(51px, 11vw, 82px);
+    max-width: none;
+    text-wrap: nowrap;
+  }
+  .scrollCue {
+    left: var(--flagship-page);
+    margin-left: 0;
+    bottom: 38px;
+  }
+  .violet .signature img.wordmark {
+    width: 104px;
+  }
+}

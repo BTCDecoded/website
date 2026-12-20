@@ -37,7 +37,7 @@ const chapters = [
     number: "03",
     name: "Plebly",
     role: "The funding",
-    mark: "/assets/stack/plebly-logo.jpeg",
+    mark: "/assets/stack/plebly-wordmark.png",
     art: "/assets/stack/plebly-funding.webp",
     title: ["Fund open", "Bitcoin work."],
     description:
@@ -131,10 +131,7 @@ function useStackMotion(root, canvas) {
       });
       layer.style.setProperty(
         "--scene-opacity",
-        (p < 0.44
-          ? 1 - p * 1.68
-          : 0.08 + 0.37 * Math.pow(Math.sin(Math.PI * p), 4)
-        ).toFixed(3),
+        (0.4 * Math.pow(Math.sin(Math.PI * p), 4)).toFixed(3),
       );
       if (mobile.matches && next !== 0) return;
       if (renderer?.render(p, x, y)) story.dataset.webgl = "on";
@@ -244,8 +241,15 @@ export default function IndexPage() {
         <meta name="theme-color" content="#0b0b0b" />
         <link
           rel="preload"
-          href="/assets/stack/stack-fallback.svg"
+          href="/assets/stack/meet-the-stack.webp"
           as="image"
+          media="(min-width: 741px)"
+        />
+        <link
+          rel="preload"
+          href="/assets/stack/meet-the-stack-mobile.webp"
+          as="image"
+          media="(max-width: 740px)"
         />
       </Head>
       <div className={styles.story} ref={root} data-active="0">
@@ -262,46 +266,34 @@ export default function IndexPage() {
         >
           <div className={`flagship-frame ${styles.inner}`}>
             <div className={styles.copy}>
-              <p className={styles.kicker}>
-                BTCDecoded <i /> Independent Bitcoin software
-              </p>
               <h1 className={styles.display} id="stack-heading">
-                <span>Bitcoin,</span>
-                <span>layer by layer.</span>
+                Meet the stack
               </h1>
-              <p className={styles.deck}>
-                Verify the chain. Search the public record. Fund the work that
-                moves Bitcoin forward.
-              </p>
-              <a className={styles.primary} href="#node">
-                Explore the stack <span aria-hidden="true">↓</span>
-              </a>
             </div>
             <div className={styles.figure} aria-hidden="true">
-              <img
-                className={styles.fallback}
-                src="/assets/stack/stack-fallback.svg"
-                width="760"
-                height="560"
-                alt=""
-                fetchPriority="high"
-              />
+              <picture>
+                <source
+                  media="(max-width: 740px)"
+                  srcSet="/assets/stack/meet-the-stack-mobile.webp"
+                />
+                <img
+                  className={styles.openingArt}
+                  src="/assets/stack/meet-the-stack.webp"
+                  width="1500"
+                  height="1000"
+                  alt=""
+                  fetchPriority="high"
+                />
+              </picture>
             </div>
           </div>
-          <nav
-            className={`flagship-frame ${styles.overview}`}
-            aria-label="Explore the three layers"
+          <a
+            className={styles.scrollCue}
+            href="#node"
+            aria-label="Continue to BLVM"
           >
-            {chapters.map((chapter) => (
-              <a href={`#${chapter.id}`} key={chapter.id}>
-                <span>
-                  {chapter.number} / {chapter.role}
-                </span>
-                <strong>{chapter.name}</strong>
-                <b aria-hidden="true">↘</b>
-              </a>
-            ))}
-          </nav>
+            <span aria-hidden="true">↓</span>
+          </a>
         </section>
         <div className={styles.railWrap}>
           <nav className={styles.rail} aria-label="Chapter navigation">
@@ -335,8 +327,20 @@ export default function IndexPage() {
                   {chapter.number} <i /> {chapter.role}
                 </p>
                 <div className={styles.signature}>
-                  <img src={chapter.mark} alt="" width="32" height="32" />
-                  <span>{chapter.name}</span>
+                  {chapter.id === "funding" ? (
+                    <img
+                      className={styles.wordmark}
+                      src={chapter.mark}
+                      alt="Plebly"
+                      width="120"
+                      height="54"
+                    />
+                  ) : (
+                    <>
+                      <img src={chapter.mark} alt="" width="32" height="32" />
+                      <span>{chapter.name}</span>
+                    </>
+                  )}
                 </div>
                 <h2 className={styles.display} id={`${chapter.id}-heading`}>
                   {chapter.title.map((line) => (

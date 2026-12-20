@@ -10,6 +10,7 @@ const chapters = [
     title: "BLVM",
     role: "The node",
     mark: "/assets/blvm-node-mark.svg",
+    art: "/assets/blvm-glasswave.webp",
     links: [
       ["Install", "/install/"],
       ["Why BLVM?", "/whyblvm/"],
@@ -24,6 +25,7 @@ const chapters = [
     title: "Intelligence",
     role: "The index",
     mark: "/assets/stack/intelligence-mark.svg",
+    art: "/assets/stack/intelligence-archive.webp",
     links: [
       ["Overview", "/intelligence/"],
       ["Docs", "https://docs.btcdecoded.org/intelligence/"],
@@ -37,6 +39,7 @@ const chapters = [
     title: "Plebly",
     role: "The funding",
     mark: "/assets/stack/plebly-wordmark.png",
+    art: "/assets/stack/plebly-funding.webp",
     links: [
       ["Browse projects", "https://plebly.fund/#projects"],
       ["How Plebly works", "https://plebly.fund/about"],
@@ -74,35 +77,51 @@ function Destination({ href, children, ...props }) {
   );
 }
 export function FlagshipHeader({ account = "Account" }) {
-  const [open, setOpen] = useState(false),
-    [current, setCurrent] = useState(null);
-  const root = useRef(null),
-    toggle = useRef(null);
+  const [open, setOpen] = useState(false);
+  const [current, setCurrent] = useState("stack");
+  const root = useRef(null);
+  const toggle = useRef(null);
   const close = () => setOpen(false);
+  const location = chapters.find((c) => c.id === current);
+
   useEffect(() => {
-    if (typeof IntersectionObserver === "undefined") return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        for (const e of entries) if (e.isIntersecting) setCurrent(e.target.id);
-      },
-      { rootMargin: "-33% 0px -50% 0px" },
-    );
-    for (const id of ["stack", ...chapters.map((c) => c.id)]) {
-      const el = document.getElementById(id);
-      if (el) io.observe(el);
+    const targets = ["stack", ...chapters.map((c) => c.id)]
+      .map((id) => document.getElementById(id))
+      .filter(Boolean);
+    let frame = 0;
+    function update() {
+      frame = 0;
+      const marker = window.innerHeight * 0.42;
+      const here = targets.find((target) => {
+        const bounds = target.getBoundingClientRect();
+        return bounds.top <= marker && bounds.bottom > marker;
+      });
+      if (here) setCurrent(here.id);
     }
-    return () => io.disconnect();
+    function queue() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    update();
+    window.addEventListener("scroll", queue, { passive: true });
+    window.addEventListener("resize", queue);
+    window.addEventListener("hashchange", queue);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", queue);
+      window.removeEventListener("resize", queue);
+      window.removeEventListener("hashchange", queue);
+    };
   }, []);
+
   useEffect(() => {
     if (!open) return;
-    const key = (e) => {
-      if (e.key === "Escape") {
-        setOpen(false);
-        toggle.current?.focus();
-      }
+    const key = (event) => {
+      if (event.key !== "Escape") return;
+      close();
+      toggle.current?.focus();
     };
-    const outside = (e) => {
-      if (!root.current?.contains(e.target)) setOpen(false);
+    const outside = (event) => {
+      if (!root.current?.contains(event.target)) close();
     };
     document.addEventListener("keydown", key);
     document.addEventListener("pointerdown", outside);
@@ -111,22 +130,32 @@ export function FlagshipHeader({ account = "Account" }) {
       document.removeEventListener("pointerdown", outside);
     };
   }, [open]);
+
   return (
-    <header className={s.header} ref={root}>
-      <nav className={`flagship-frame ${s.bar}`} aria-label="Main navigation">
+    <header
+      className={s.header}
+      ref={root}
+      data-location={current}
+      data-open={open}
+    >
+      <nav
+        className={`flagship-frame ${s.bar}`}
+        aria-label="Main navigation"
+        onBlur={(e) => {
+          if (
+            open &&
+            e.relatedTarget &&
+            !e.currentTarget.contains(e.relatedTarget)
+          )
+            close();
+        }}
+      >
         <SiteBrand dark onClick={close} />
         <div className={s.dock}>
-          <a
-            href="#stack"
-            onClick={close}
-            aria-current={current === "stack" ? "location" : undefined}
-          >
-            Overview
-          </a>
           {chapters.map((c) => (
             <a
-              href={`#${c.id}`}
               key={c.id}
+              href={`#${c.id}`}
               onClick={close}
               aria-current={current === c.id ? "location" : undefined}
             >
@@ -136,95 +165,117 @@ export function FlagshipHeader({ account = "Account" }) {
           ))}
         </div>
         <div className={s.tools}>
+          <span className={s.location} aria-hidden="true">
+            <span>{location ? location.n : "00"}</span>
+            <i />
+            03
+          </span>
           <button
             type="button"
             ref={toggle}
             className={s.toggle}
             aria-expanded={open}
             aria-controls="btc-stack-directory"
-            onClick={() => setOpen((x) => !x)}
+            onClick={() => setOpen((value) => !value)}
           >
+            <span>{open ? "Close" : "Menu"}</span>
             <svg
-              width="17"
-              height="17"
-              viewBox="0 0 20 20"
+              width="22"
+              height="18"
+              viewBox="0 0 22 18"
               fill="none"
               aria-hidden="true"
             >
               <path
-                d={open ? "M4 4l12 12M16 4L4 16" : "M2 5h16M5 10h13M8 15h10"}
+                d={open ? "M5 3l12 12M17 3L5 15" : "M1 6h20M10 12h11"}
                 stroke="currentColor"
-                strokeWidth="1.3"
-                strokeLinecap="round"
+                strokeWidth="1.35"
+                strokeLinecap="square"
               />
             </svg>
-            {open ? "Close" : "Menu"}
           </button>
-          <Link
-            href="/account/"
-            className={s.account}
-            title={account}
-            onClick={close}
-          >
-            {account}
-          </Link>
+        </div>
+        <div className={s.track} aria-hidden="true">
+          {chapters.map((c) => (
+            <span key={c.id} data-lit={current === c.id} />
+          ))}
         </div>
         <div id="btc-stack-directory" className={s.directory} hidden={!open}>
-          <div className={s.directoryBar}>
-            <a href="#stack" onClick={close}>
-              Meet the stack ↑
-            </a>
-            <a onClick={close} href="https://docs.btcdecoded.org/">
-              Documentation ↗
-            </a>
-          </div>
-          <div className={s.directoryGrid}>
-            {chapters.map((c) => (
-              <div className={s.chapter} key={c.id}>
-                <a className={s.destination} href={`#${c.id}`} onClick={close}>
-                  <span className={s.descriptor}>
-                    {c.n} / {c.role}
-                  </span>
-                  <span className={s.destinationName}>
-                    {c.id === "funding" ? (
-                      <img
-                        className={s.plebly}
-                        src={c.mark}
-                        alt="Plebly"
-                        width="79"
-                        height="35"
-                      />
-                    ) : (
-                      <>
-                        <img src={c.mark} alt="" width="25" height="23" />
-                        {c.title}
-                      </>
-                    )}
-                    <span aria-hidden="true" className={s.arrow}>
-                      ↘
-                    </span>
-                  </span>
+          {open && (
+            <>
+              <div className={s.directoryHead}>
+                <a className={s.directoryHeading} href="#stack" onClick={close}>
+                  The stack<span aria-hidden="true"> ↗</span>
                 </a>
-                <ul className={s.links}>
-                  {c.links.map(([label, href]) => (
-                    <li key={href}>
-                      <Destination href={href} onClick={close}>
-                        {label}
-                        {href.startsWith("https:") && (
-                          <span aria-hidden="true">↗</span>
-                        )}
-                      </Destination>
-                    </li>
-                  ))}
-                </ul>
+                <span className={s.directoryLabel}>01 — 03</span>
               </div>
-            ))}
-          </div>
+              <div className={s.directoryGrid}>
+                {chapters.map((c) => (
+                  <div className={s.chapter} key={c.id} data-layer={c.id}>
+                    <a
+                      className={s.destination}
+                      href={`#${c.id}`}
+                      onClick={close}
+                      aria-current={current === c.id ? "location" : undefined}
+                    >
+                      <img
+                        className={s.chapterArt}
+                        src={c.art}
+                        alt=""
+                        loading="lazy"
+                        decoding="async"
+                      />
+                      <span className={s.descriptor}>
+                        {c.n} <i /> {c.role}
+                      </span>
+                      <span className={s.destinationName}>
+                        {c.id === "funding" ? (
+                          <img
+                            className={s.plebly}
+                            src={c.mark}
+                            alt="Plebly"
+                            width="88"
+                            height="40"
+                          />
+                        ) : (
+                          <>
+                            <img src={c.mark} alt="" width="24" height="23" />
+                            {c.title}
+                          </>
+                        )}
+                      </span>
+                      <span aria-hidden="true" className={s.arrow}>
+                        ↘
+                      </span>
+                    </a>
+                    <ul className={s.links}>
+                      {c.links.map(([label, href]) => (
+                        <li key={href}>
+                          <Destination href={href} onClick={close}>
+                            {label}
+                          </Destination>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+              <div className={s.directoryUtility}>
+                <a href="https://docs.btcdecoded.org/" onClick={close}>
+                  Documentation <span aria-hidden="true">↗</span>
+                </a>
+                <Link href="/account/" title={account} onClick={close}>
+                  {account} <span aria-hidden="true">↗</span>
+                </Link>
+              </div>
+            </>
+          )}
         </div>
       </nav>
     </header>
   );
 }
+
 export function FlagshipFooter() {
   return (
     <footer className={s.footer}>

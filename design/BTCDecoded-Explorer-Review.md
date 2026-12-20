@@ -1,27 +1,20 @@
-# Stack explorer: review notes
+# BTCDecoded motion direction
 
-The homepage keeps the “Meet the stack” opener and the existing BLVM, Intelligence,
-and Plebly chapters. **Enter the stack** now leads to a real interactive 3D model,
-not a muted decorative overlay. On a sufficiently tall screen, native scroll
-changes the selected slab while the model stays in view for a short distance.
-Nothing intercepts wheel or vertical touch scrolling.
+The separate simulator, generic slabs, and zoom/assemble/reset controls were
+removed in response to review. The same approved BLVM glasswave, Intelligence
+archive and purple Plebly artwork now carry the experience in place.
+No new artwork substitutions or controls. Desktop and touch-native scrolling
+give the art an optical push. Pointer movement and horizontal touch drag
+change the perspective on the artwork itself. These are textured 2.5D planes,
+not full 3D reconstructions and not alternate assets.
 
-- Pick a layer or tap its geometry. Drag to orbit. Arrow keys also rotate.
-  Zoom, Separate/Assemble, and Reset change the actual WebGL view.
-- A loaded GPU model labels itself Interactive 3D, never before WebGL succeeds.
-  If WebGL is unavailable, users can still inspect every layer and follow
-  its chapter link. Reduced motion skips the scroll reveal and automatic 3D;
-  explicitly choosing a layer works without tweening.
-- A sticky, homepage-only menu keeps real chapter and product destinations.
-  Footer quick links stay visible; Resources is a native disclosure for
-  the long tail. Inner pages and account behavior are not replaced.
-- Plebly remains an independent funding platform; the violet scene and official
-  purple wordmark remain in its chapter.
-
-## Browser QA
-Verified in Chromium at 320, 390, 768, and 1440 CSS px. Verified scroll focus,
-touch/desktop drag with before/after GPU renders, explicit layer selection,
-layer separation/reset, menu dismissal, footer disclosure, reduced motion, and
-the no-WebGL fallback. A real device Safari sweep is still recommended
-before calling iPhone Safari verified. The Next.js static build and existing
-test suite ran without changing deployment configuration.
+- The artwork begins as an HTML image. A successful WebGL frame replaces the
+  static rendering with that exact image as texture, with no color processing.
+  Reduced motion, data-saving preference, older devices, WebGL loss and image
+  decode failure leave the static page intact. The mobile opening composition is
+  intentionally the approved still; the product chapters are interactive.
+- Normal scroll is never blocked. Interactions are decorative and no product
+  navigation requires gestures or canvas. Existing install, Intelligence, funding,
+  account, documentation and support actions still use links.
+- Retain the simplified unboxed chapter menu and compact Resources footer.
+  Plebly remains independent and keeps its original purple wordmark.

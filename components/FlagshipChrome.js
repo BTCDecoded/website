@@ -87,7 +87,7 @@ export function FlagshipHeader({ account = "Account" }) {
       },
       { rootMargin: "-33% 0px -50% 0px" },
     );
-    for (const id of ["stack", "explore", ...chapters.map((c) => c.id)]) {
+    for (const id of ["stack", ...chapters.map((c) => c.id)]) {
       const el = document.getElementById(id);
       if (el) io.observe(el);
     }
@@ -117,11 +117,11 @@ export function FlagshipHeader({ account = "Account" }) {
         <SiteBrand dark onClick={close} />
         <div className={s.dock}>
           <a
-            href="#explore"
+            href="#stack"
             onClick={close}
-            aria-current={current === "explore" ? "location" : undefined}
+            aria-current={current === "stack" ? "location" : undefined}
           >
-            <span aria-hidden="true">✧</span>Explorer
+            Overview
           </a>
           {chapters.map((c) => (
             <a
@@ -171,8 +171,8 @@ export function FlagshipHeader({ account = "Account" }) {
         </div>
         <div id="btc-stack-directory" className={s.directory} hidden={!open}>
           <div className={s.directoryBar}>
-            <a href="#explore" onClick={close}>
-              Stack explorer ↓
+            <a href="#stack" onClick={close}>
+              Meet the stack ↑
             </a>
             <a onClick={close} href="https://docs.btcdecoded.org/">
               Documentation ↗

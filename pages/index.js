@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect } from "react";
-import StackExplorer from "../components/StackExplorer";
+import FlagshipArtwork from "../components/FlagshipArtwork";
 import styles from "../components/FlagshipStack.module.css";
 
 const chapters = [
@@ -125,28 +125,20 @@ export default function IndexPage() {
                 Meet the stack
               </h1>
             </div>
-            <div className={styles.figure} aria-hidden="true">
-              <picture>
-                <source
-                  media="(max-width: 740px)"
-                  srcSet="/assets/stack/meet-the-stack-mobile.webp"
-                />
-                <img
-                  className={styles.openingArt}
-                  src="/assets/stack/meet-the-stack.webp"
-                  width="1500"
-                  height="1000"
-                  alt=""
-                  fetchPriority="high"
-                />
-              </picture>
-            </div>
+            <FlagshipArtwork
+              opening
+              src="/assets/stack/meet-the-stack.webp"
+              mobileSrc="/assets/stack/meet-the-stack-mobile.webp"
+            />
           </div>
-          <a className={styles.exploreCue} href="#explore">
-            Enter the stack <span aria-hidden="true">↓</span>
+          <a
+            className={styles.exploreCue}
+            href="#node"
+            aria-label="Continue to BLVM"
+          >
+            <span aria-hidden="true">↓</span>
           </a>
         </section>
-        <StackExplorer chapters={chapters} />
         {chapters.map((chapter) => (
           <section
             className={`${styles.scene} ${styles.chapter} ${chapter.id === "funding" ? styles.violet : ""}`}
@@ -196,16 +188,7 @@ export default function IndexPage() {
                   </a>
                 )}
               </div>
-              <div className={styles.figure} aria-hidden="true">
-                <img
-                  src={chapter.art}
-                  width="1200"
-                  height="800"
-                  alt=""
-                  loading="lazy"
-                  decoding="async"
-                />
-              </div>
+              <FlagshipArtwork src={chapter.art} />
             </div>
             <div className={`flagship-frame ${styles.chapterFoot}`}>
               <span>{chapter.number} / 03</span>

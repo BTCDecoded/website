@@ -19,11 +19,11 @@ const SubstackIcon = (
   </svg>
 );
 
-export default function Footer() {
+export default function Footer({ dark = false }) {
   return (
-    <footer className="footer">
-      <div className="container">
-        <SiteBrand className="footer-brand" />
+    <footer className={`footer${dark ? " footer--flagship" : ""}`}>
+      <div className={dark ? "flagship-frame" : "container"}>
+        <SiteBrand dark={dark} className="footer-brand" />
 
         <nav className="footer-nav" aria-label="Footer">
           <div className="footer-col">

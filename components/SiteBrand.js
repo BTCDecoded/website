@@ -1,6 +1,25 @@
 import Link from "next/link";
 
-export default function SiteBrand({ className = "", onClick }) {
+export default function SiteBrand({ className = "", onClick, dark = false }) {
+  if (dark) {
+    return (
+      <Link
+        href="/"
+        className={`site-brand site-brand--flagship${className ? ` ${className}` : ""}`}
+        aria-label="BTCDecoded home"
+        onClick={onClick}
+      >
+        <img
+          src="/assets/btcdecoded-lockup-dark.svg"
+          alt=""
+          className="site-brand__img site-brand__img--flagship"
+          width={174}
+          height={29}
+        />
+      </Link>
+    );
+  }
+
   return (
     <Link
       href="/"

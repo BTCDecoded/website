@@ -51,15 +51,15 @@ function groupIsActive(pathname, items) {
   );
 }
 
-function accountLabel(user) {
-  if (!user) return "Sign in";
+function accountLabel(user, dark = false) {
+  if (!user) return dark ? "Account" : "Sign in";
   if (user.github) return `@${user.github}`;
   if (user.nostr_name) return user.nostr_name;
   if (user.nostr) return `npub ${user.nostr.slice(0, 8)}`;
   return "Account";
 }
 
-export default function NavBar() {
+export default function NavBar({ dark = false }) {
   const router = useRouter();
   const rootRef = useRef(null);
   const [drawer, setDrawer] = useState(false);
@@ -116,104 +116,182 @@ export default function NavBar() {
     setOpenMenu((cur) => (cur === id ? null : id));
   }
 
-  return (
-    <nav
-      ref={rootRef}
-      className={`nav${drawer ? " is-open" : ""}`}
-      aria-label="Primary"
-    >
-      <div className="nav-bar">
-        <div className="nav-logo">
-          <SiteBrand onClick={() => setDrawer(false)} />
-        </div>
+  if (dark) {
+    return (
+      <header className="flagship-header">
+        <nav
+          ref={rootRef}
+          className="flagship-frame flagship-nav"
+          aria-label="Main navigation"
+        >
+          <SiteBrand
+            dark
+            className="flagship-brand"
+            onClick={() => setOpenMenu(null)}
+          />
+          <div className="flagship-navlinks">
+            {NAV_GROUPS.map((group) => {
+              const expanded = openMenu === group.id;
+              const isNode = group.id === "node";
+              return (
+                <div
+                  key={group.id}
+                  className={`flagship-nav-item${expanded ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className={`flagship-nav-btn${isNode ? " is-active" : ""}`}
+                    aria-expanded={expanded}
+                    onClick={() => toggleMenu(group.id)}
+                  >
+                    {group.title}
+                  </button>
+                  <div className="flagship-submenu">
+                    {group.items.map((item) =>
+                      item.external ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenMenu(null)}
+                        >
+                          {item.title}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setOpenMenu(null)}
+                        >
+                          {item.title}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            <a
+              className="flagship-navlink flagship-navlink--secondary"
+              href="https://docs.btcdecoded.org/"
+            >
+              Docs
+            </a>
+            <Link
+              href="/account/"
+              className="flagship-navlink flagship-navlink--account"
+              aria-current={
+                isActivePath(router.pathname, "/account") ? "page" : undefined
+              }
+              onClick={() => setOpenMenu(null)}
+            >
+              {accountLabel(user, true)}
+            </Link>
+          </div>
+        </nav>
+      </header>
+    );
+  }
 
+  return (
+    <header>
+      <nav
+        ref={rootRef}
+        className={`nav${drawer ? " is-open" : ""}`}
+        aria-label="Primary"
+      >
+        <div className="nav-bar">
+          <div className="nav-logo">
+            <SiteBrand onClick={() => setDrawer(false)} />
+          </div>
+
+          <button
+            type="button"
+            className={`nav-toggle${drawer ? " is-open" : ""}`}
+            aria-expanded={drawer}
+            aria-controls="site-nav-links"
+            onClick={() => {
+              setDrawer((value) => !value);
+              setOpenMenu(null);
+            }}
+          >
+            <span className="nav-toggle__bars" aria-hidden="true" />
+            <span className="visually-hidden">
+              {drawer ? "Close menu" : "Open menu"}
+            </span>
+          </button>
+
+          <div
+            id="site-nav-links"
+            className={`nav-links${drawer ? " is-open" : ""}`}
+          >
+            {NAV_GROUPS.map((group) => {
+              const expanded = openMenu === group.id;
+              const current = groupIsActive(router.pathname, group.items);
+              return (
+                <div
+                  key={group.id}
+                  className={`nav-item nav-item--menu${expanded ? " is-open" : ""}`}
+                >
+                  <button
+                    type="button"
+                    className="nav-item__btn"
+                    aria-expanded={expanded}
+                    aria-current={current ? "true" : undefined}
+                    onClick={() => toggleMenu(group.id)}
+                  >
+                    {group.title}
+                    <span className="nav-item__chev" aria-hidden="true" />
+                  </button>
+                  <div className="nav-submenu">
+                    {group.items.map((item) =>
+                      item.external ? (
+                        <a
+                          key={item.href}
+                          href={item.href}
+                          onClick={() => setDrawer(false)}
+                        >
+                          {item.title}
+                        </a>
+                      ) : (
+                        <Link
+                          key={item.href}
+                          href={item.href}
+                          aria-current={
+                            isActivePath(router.pathname, item.href)
+                              ? "page"
+                              : undefined
+                          }
+                          onClick={() => setDrawer(false)}
+                        >
+                          {item.title}
+                        </Link>
+                      ),
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+            <Link
+              href="/account/"
+              className="nav-signin"
+              aria-current={
+                isActivePath(router.pathname, "/account") ? "page" : undefined
+              }
+              onClick={() => setDrawer(false)}
+            >
+              {accountLabel(user)}
+            </Link>
+          </div>
+        </div>
         <button
           type="button"
-          className={`nav-toggle${drawer ? " is-open" : ""}`}
-          aria-expanded={drawer}
-          aria-controls="site-nav-links"
-          onClick={() => {
-            setDrawer((value) => !value);
-            setOpenMenu(null);
-          }}
-        >
-          <span className="nav-toggle__bars" aria-hidden="true" />
-          <span className="visually-hidden">
-            {drawer ? "Close menu" : "Open menu"}
-          </span>
-        </button>
-
-        <div
-          id="site-nav-links"
-          className={`nav-links${drawer ? " is-open" : ""}`}
-        >
-          {NAV_GROUPS.map((group) => {
-            const expanded = openMenu === group.id;
-            const current = groupIsActive(router.pathname, group.items);
-            return (
-              <div
-                key={group.id}
-                className={`nav-item nav-item--menu${expanded ? " is-open" : ""}`}
-              >
-                <button
-                  type="button"
-                  className="nav-item__btn"
-                  aria-expanded={expanded}
-                  aria-current={current ? "true" : undefined}
-                  onClick={() => toggleMenu(group.id)}
-                >
-                  {group.title}
-                  <span className="nav-item__chev" aria-hidden="true" />
-                </button>
-                <div className="nav-submenu">
-                  {group.items.map((item) =>
-                    item.external ? (
-                      <a
-                        key={item.href}
-                        href={item.href}
-                        onClick={() => setDrawer(false)}
-                      >
-                        {item.title}
-                      </a>
-                    ) : (
-                      <Link
-                        key={item.href}
-                        href={item.href}
-                        aria-current={
-                          isActivePath(router.pathname, item.href)
-                            ? "page"
-                            : undefined
-                        }
-                        onClick={() => setDrawer(false)}
-                      >
-                        {item.title}
-                      </Link>
-                    ),
-                  )}
-                </div>
-              </div>
-            );
-          })}
-          <Link
-            href="/account/"
-            className="nav-signin"
-            aria-current={
-              isActivePath(router.pathname, "/account") ? "page" : undefined
-            }
-            onClick={() => setDrawer(false)}
-          >
-            {accountLabel(user)}
-          </Link>
-        </div>
-      </div>
-      <button
-        type="button"
-        className={`nav-backdrop${drawer ? " is-open" : ""}`}
-        tabIndex={drawer ? 0 : -1}
-        aria-hidden={!drawer}
-        aria-label="Close menu"
-        onClick={() => setDrawer(false)}
-      />
-    </nav>
+          className={`nav-backdrop${drawer ? " is-open" : ""}`}
+          tabIndex={drawer ? 0 : -1}
+          aria-hidden={!drawer}
+          aria-label="Close menu"
+          onClick={() => setDrawer(false)}
+        />
+      </nav>
+    </header>
   );
 }

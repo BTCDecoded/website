@@ -6,6 +6,8 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export default function FlagshipArtwork({
   src,
   mobileSrc,
+  largeSrc,
+  defer = false,
   opening = false,
   stillImage = false,
 }) {
@@ -204,6 +206,7 @@ export default function FlagshipArtwork({
     >
       <picture>
         {mobileSrc && <source media="(max-width: 740px)" srcSet={mobileSrc} />}
+        {largeSrc && <source media="(min-width: 1800px)" srcSet={largeSrc} />}
         <img
           ref={image}
           className={opening ? css.openingArt : undefined}
@@ -211,7 +214,7 @@ export default function FlagshipArtwork({
           width={opening ? 1500 : 1200}
           height={opening ? 1000 : 800}
           alt=""
-          loading={opening || stillImage ? "eager" : "lazy"}
+          loading={(opening || stillImage) && !defer ? "eager" : "lazy"}
           fetchPriority={opening ? "high" : "auto"}
           decoding="async"
         />

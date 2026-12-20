@@ -1,9 +1,19 @@
 import Head from "next/head";
 import Link from "next/link";
-import { useEffect } from "react";
 import GlassPassage from "../components/GlassPassage";
 import FlagshipArtwork from "../components/FlagshipArtwork";
 import styles from "../components/FlagshipStack.module.css";
+
+const hires = "/assets/stack/hires/";
+const hiresTextures = {
+  stack: {
+    desktop: hires + "meet-the-stack-4k.webp",
+    mobile: hires + "meet-the-stack-mobile-2560.webp",
+  },
+  node: hires + "blvm-glasswave-4k.webp",
+  index: hires + "intelligence-archive-4k.webp",
+  funding: hires + "plebly-funding-4k.webp",
+};
 
 const chapters = [
   {
@@ -50,29 +60,6 @@ const chapters = [
   },
 ];
 
-function useChapterReveal() {
-  useEffect(() => {
-    if (
-      matchMedia("(prefers-reduced-motion: reduce)").matches ||
-      typeof IntersectionObserver !== "function"
-    )
-      return;
-    const nodes = [...document.querySelectorAll("[data-chapter-motion]")];
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries)
-          if (entry.isIntersecting) {
-            entry.target.dataset.entered = "true";
-            observer.unobserve(entry.target);
-          }
-      },
-      { threshold: 0.17 },
-    );
-    nodes.forEach((node) => observer.observe(node));
-    return () => observer.disconnect();
-  }, []);
-}
-
 function Action({ item, primary = false }) {
   const [href, label] = item;
   const cls = primary ? styles.primary : styles.secondary;
@@ -95,7 +82,6 @@ function Action({ item, primary = false }) {
 }
 
 export default function IndexPage() {
-  useChapterReveal();
   return (
     <>
       <Head>
@@ -104,7 +90,7 @@ export default function IndexPage() {
           rel="preload"
           href="/assets/stack/meet-the-stack.webp"
           as="image"
-          media="(min-width: 741px)"
+          media="(min-width: 741px) and (max-width: 1799px)"
         />
         <link
           rel="preload"
@@ -112,9 +98,15 @@ export default function IndexPage() {
           as="image"
           media="(max-width: 740px)"
         />
+        <link
+          rel="preload"
+          href={hiresTextures.stack.desktop}
+          as="image"
+          media="(min-width: 1800px)"
+        />
       </Head>
       <div className={styles.story}>
-        <GlassPassage />
+        <GlassPassage textureSources={hiresTextures} />
         <section
           className={`${styles.scene} ${styles.intro}`}
           id="stack"
@@ -132,6 +124,7 @@ export default function IndexPage() {
               stillImage
               src="/assets/stack/meet-the-stack.webp"
               mobileSrc="/assets/stack/meet-the-stack-mobile.webp"
+              largeSrc={hiresTextures.stack.desktop}
             />
           </div>
           <a
@@ -148,7 +141,6 @@ export default function IndexPage() {
             key={chapter.id}
             id={chapter.id}
             data-scene
-            data-chapter-motion={chapter.id !== "node" || undefined}
             aria-labelledby={`${chapter.id}-heading`}
           >
             <div className={`flagship-frame ${styles.inner}`}>
@@ -193,7 +185,9 @@ export default function IndexPage() {
               </div>
               <FlagshipArtwork
                 src={chapter.art}
-                stillImage={chapter.id === "node"}
+                largeSrc={hiresTextures[chapter.id]}
+                stillImage
+                defer={chapter.id !== "node"}
               />
             </div>
             <div className={`flagship-frame ${styles.chapterFoot}`}>

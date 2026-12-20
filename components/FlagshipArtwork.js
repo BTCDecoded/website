@@ -3,7 +3,12 @@ import css from "./FlagshipStack.module.css";
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 
-export default function FlagshipArtwork({ src, mobileSrc, opening = false }) {
+export default function FlagshipArtwork({
+  src,
+  mobileSrc,
+  opening = false,
+  stillImage = false,
+}) {
   const ref = useRef(null),
     canvas = useRef(null),
     image = useRef(null);
@@ -11,7 +16,7 @@ export default function FlagshipArtwork({ src, mobileSrc, opening = false }) {
     const root = ref.current,
       surface = canvas.current,
       source = image.current;
-    if (!root || !surface || !source) return;
+    if (stillImage || !root || !surface || !source) return;
     const reduce = matchMedia("(prefers-reduced-motion: reduce)");
     const small = matchMedia("(max-width: 740px)");
     const still = () => reduce.matches || (opening && small.matches);
@@ -189,7 +194,7 @@ export default function FlagshipArtwork({ src, mobileSrc, opening = false }) {
       small.removeEventListener?.("change", adapt);
       source.removeEventListener("load", schedule);
     };
-  }, [opening]);
+  }, [opening, stillImage]);
   return (
     <div
       ref={ref}
@@ -206,12 +211,14 @@ export default function FlagshipArtwork({ src, mobileSrc, opening = false }) {
           width={opening ? 1500 : 1200}
           height={opening ? 1000 : 800}
           alt=""
-          loading={opening ? "eager" : "lazy"}
+          loading={opening || stillImage ? "eager" : "lazy"}
           fetchPriority={opening ? "high" : "auto"}
           decoding="async"
         />
       </picture>
-      <canvas className={css.artCanvas} ref={canvas} aria-hidden="true" />
+      {!stillImage && (
+        <canvas className={css.artCanvas} ref={canvas} aria-hidden="true" />
+      )}
     </div>
   );
 }

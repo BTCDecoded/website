@@ -2111,6 +2111,18 @@ code {
 /* ── Install page ── */
 .install-page {
   padding-top: 1.5rem;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.install-page .container,
+.install-workspace,
+.install-detail,
+.install-secondary-card,
+.install-code-block,
+.install-code-pre {
+  min-width: 0;
+  max-width: 100%;
 }
 
 .install-header {
@@ -2127,6 +2139,7 @@ code {
   grid-template-columns: 1fr;
   gap: 1rem;
   margin: 0 0 2rem;
+  min-width: 0;
 }
 
 @media (min-width: 860px) {
@@ -2145,6 +2158,8 @@ code {
   border: 1.5px solid var(--border);
   border-radius: 16px;
   background: var(--background);
+  min-width: 0;
+  max-width: 100%;
   transition: border-color 0.16s ease, box-shadow 0.16s ease, transform 0.16s ease, background 0.16s ease;
 }
 
@@ -2270,6 +2285,8 @@ code {
   position: relative;
   aspect-ratio: 16 / 10;
   width: 100%;
+  min-width: 0;
+  max-width: 100%;
   border-radius: 11px;
   overflow: hidden;
   border: 1px solid #26262b;
@@ -2322,6 +2339,7 @@ code {
   font-size: clamp(0.74rem, 1.05vw, 0.83rem);
   line-height: 1.45;
   overflow: hidden;
+  min-width: 0;
 }
 
 .install-cli-line {
@@ -2331,6 +2349,7 @@ code {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  min-width: 0;
 }
 
 .install-cli-gap {
@@ -2345,6 +2364,9 @@ code {
 .install-cli-cmd {
   color: #fafafa;
   font-weight: 600;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .install-cli-lvl {
@@ -3110,17 +3132,33 @@ code {
 }
 
 @media (max-width: 640px) {
+  .install-page .container {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
   .install-dl-btn {
     width: 100%;
   }
 
   .install-workspace {
-    padding: 1.25rem 1rem 1.35rem;
+    padding: 1.1rem 0.7rem 1.2rem;
+    border-radius: 12px;
   }
 
   .install-detail,
   .install-secondary-card {
-    padding: 1.15rem 1rem 1.05rem;
+    padding: 0.9rem 0.7rem 0.85rem;
+  }
+
+  .install-code-block .code-header {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .install-code-block pre,
+  .install-code-pre {
+    padding: 0.7rem 0.65rem;
+    font-size: 0.76rem;
   }
 }
 .install-section-divider {

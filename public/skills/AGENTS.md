@@ -12,6 +12,11 @@ Install: https://btcdecoded.org/skills/
 Order: search or the matching find_* tool first; get_passage before quoting;
 verify_claim before a specific factual or historical claim; analyze_pr or
 analyze_issue for any GitHub URL. Those two do not post comments. Cite
-snapshot_id and as_of. If the index has no passage, stop. Do not treat Bitcoin
-Core's current behavior as the spec. A contributor profile with found=false
-is unknown, not a verdict.
+snapshot_id and as_of. If the index has no passage, stop. If results came back
+and did not answer the question, flag_gap. gap_log is for corpus maintenance.
+suggest_source and suggest_passage let a connected user propose a primary
+source or a short quoted passage for manual review. Submissions stay out of
+the index until a maintainer accepts them and the ingest pipeline confirms
+them. Do not promise acceptance or indexing. There is no public status lookup
+for a receipt id. Do not treat Bitcoin Core's current behavior as the spec. A
+contributor profile with found=false is unknown, not a verdict.

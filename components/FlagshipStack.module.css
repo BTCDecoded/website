@@ -609,26 +609,39 @@
   visibility: hidden;
   opacity: 0;
 }
-.story[data-passage-active] > :global(#node) {
+.story[data-passage-active] > [data-passage-incoming] {
   isolation: auto;
 }
 .story[data-passage-active] .intro .exploreCue {
   opacity: var(--passage-cue);
 }
-.story[data-passage-active] .intro .copy {
+.story[data-passage-active] > [data-passage-outgoing] .copy {
   opacity: var(--passage-intro);
 }
-.story[data-passage-active] > :global(#node) .copy > * {
+.story[data-passage-active]
+  > [data-passage-outgoing]
+  :is(.copy:focus-within, .chapterFoot:focus-within) {
+  opacity: 1;
+}
+.story[data-passage-active] > .chapter[data-passage-outgoing] {
+  isolation: auto;
+}
+.story[data-passage-active]
+  > .chapter[data-passage-outgoing]
+  .chapterFoot:not(:focus-within) {
+  opacity: var(--passage-cue);
+}
+.story[data-passage-active] > [data-passage-incoming] .copy > * {
   opacity: var(--passage-body);
 }
-.story[data-passage-active] > :global(#node) .copy > .kicker,
-.story[data-passage-active] > :global(#node) .copy > .signature,
-.story[data-passage-active] > :global(#node) .chapterFoot {
+.story[data-passage-active] > [data-passage-incoming] .copy > .kicker,
+.story[data-passage-active] > [data-passage-incoming] .copy > .signature,
+.story[data-passage-active] > [data-passage-incoming] .chapterFoot {
   opacity: var(--passage-label);
 }
 .story[data-passage-active] .copy:focus-within > *,
 .story[data-passage-active] .exploreCue:focus-visible,
-.story[data-passage-active] > :global(#node) .copy:focus-within > * {
+.story[data-passage-active] > [data-passage-incoming] .copy:focus-within > * {
   opacity: 1;
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
@@ -638,5 +651,15 @@
 }
 
 .story[data-passage-active] .intro .copy {
+  transform: translateY(var(--passage-title-offset, 0px));
+}
+
+/* Once the registered edge has crossed, don't let departing art show
+   through the incoming copy during the release into native scrolling. */
+.story[data-passage-handoff="done"] > [data-passage-outgoing] .figure {
+  visibility: hidden;
+}
+.story[data-passage-active="archive"] > [data-passage-outgoing] .copy,
+.story[data-passage-active="funding"] > [data-passage-outgoing] .copy {
   transform: translateY(var(--passage-title-offset, 0px));
 }

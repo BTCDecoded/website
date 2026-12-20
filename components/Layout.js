@@ -1,7 +1,7 @@
-export default function Layout({ children }) {
+export default function Layout({ children, dark = false }) {
   return (
-    <div className="layout-root">
-      <main className="layout-main">{children}</main>
+    <div className={`layout-root${dark ? " layout-root--flagship" : ""}`}>
+      {children}
     </div>
   );
 }

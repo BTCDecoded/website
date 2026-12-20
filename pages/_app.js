@@ -1,4 +1,5 @@
 import Head from "next/head";
+import { useRouter } from "next/router";
 import Layout from "../components/Layout";
 import NavBar from "../components/NavBar";
 import SiteHead from "../components/SiteHead";
@@ -6,6 +7,9 @@ import Footer from "../components/Footer";
 import "../components/styles.css";
 
 export default function MyApp({ Component, pageProps }) {
+  const router = useRouter();
+  const isFlagship = router.pathname === "/";
+
   return (
     <>
       <Head>
@@ -33,10 +37,12 @@ export default function MyApp({ Component, pageProps }) {
         />
       </Head>
       <SiteHead />
-      <Layout>
-        <NavBar />
-        <Component {...pageProps} />
-        <Footer />
+      <Layout dark={isFlagship}>
+        <NavBar dark={isFlagship} />
+        <main className={`layout-main${isFlagship ? " layout-main--flagship" : ""}`}>
+          <Component {...pageProps} />
+        </main>
+        <Footer dark={isFlagship} />
       </Layout>
     </>
   );

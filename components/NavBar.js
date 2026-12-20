@@ -1,10 +1,8 @@
+import { FlagshipHeader } from "./FlagshipChrome";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import {
-  consumeSessionFromHash,
-  fetchMe,
-} from "../lib/auth";
+import { consumeSessionFromHash, fetchMe } from "../lib/auth";
 import SiteBrand from "./SiteBrand";
 
 const NAV_GROUPS = [
@@ -116,81 +114,7 @@ export default function NavBar({ dark = false }) {
     setOpenMenu((cur) => (cur === id ? null : id));
   }
 
-  if (dark) {
-    return (
-      <header className="flagship-header">
-        <nav
-          ref={rootRef}
-          className="flagship-frame flagship-nav"
-          aria-label="Main navigation"
-        >
-          <SiteBrand
-            dark
-            className="flagship-brand"
-            onClick={() => setOpenMenu(null)}
-          />
-          <div className="flagship-navlinks">
-            {NAV_GROUPS.map((group) => {
-              const expanded = openMenu === group.id;
-              const isNode = group.id === "node";
-              return (
-                <div
-                  key={group.id}
-                  className={`flagship-nav-item${expanded ? " is-open" : ""}`}
-                >
-                  <button
-                    type="button"
-                    className={`flagship-nav-btn${isNode ? " is-active" : ""}`}
-                    aria-expanded={expanded}
-                    onClick={() => toggleMenu(group.id)}
-                  >
-                    {group.title}
-                  </button>
-                  <div className="flagship-submenu">
-                    {group.items.map((item) =>
-                      item.external ? (
-                        <a
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          {item.title}
-                        </a>
-                      ) : (
-                        <Link
-                          key={item.href}
-                          href={item.href}
-                          onClick={() => setOpenMenu(null)}
-                        >
-                          {item.title}
-                        </Link>
-                      ),
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-            <a
-              className="flagship-navlink flagship-navlink--secondary"
-              href="https://docs.btcdecoded.org/"
-            >
-              Docs
-            </a>
-            <Link
-              href="/account/"
-              className="flagship-navlink flagship-navlink--account"
-              aria-current={
-                isActivePath(router.pathname, "/account") ? "page" : undefined
-              }
-              onClick={() => setOpenMenu(null)}
-            >
-              {accountLabel(user, true)}
-            </Link>
-          </div>
-        </nav>
-      </header>
-    );
-  }
+  if (dark) return <FlagshipHeader account={accountLabel(user, true)} />;
 
   return (
     <header>

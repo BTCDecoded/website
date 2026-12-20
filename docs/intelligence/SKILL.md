@@ -26,6 +26,7 @@ MCP: `POST https://mcp.btcdecoded.org/mcp` (Streamable HTTP). Never call TypeSaf
 1. Sign in at https://btcdecoded.org/account/ (GitHub or Nostr). Pay on Checkout so the key stays on that account.
 2. Cursor and other Bearer clients: `Authorization: Bearer` plus the key from Account. Claude.ai uses OAuth fields from Account — do not paste the Bearer key there.
 3. Trial/researcher cannot call `find_*` or `analyze_*`. Developer/internal can. `get_snapshot` is on the researcher set.
+4. `suggest_source` and `suggest_passage` let a connected user propose a primary source or a short quoted passage for manual review. Submissions stay out of the index until a maintainer accepts them and the ingest pipeline confirms them. Do not promise acceptance or indexing. There is no public status lookup for a receipt id. `flag_gap` records a query that returned results but did not answer the question. `gap_log` lists those gaps by hit count. It is for the person maintaining the corpus.
 
 ## Actor
 

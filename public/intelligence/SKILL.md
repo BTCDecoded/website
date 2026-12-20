@@ -20,9 +20,10 @@ Do not invent employment, merge verdicts, or disposition labels. Do not treat Bi
 ## Connect
 
 1. Pay on https://btcdecoded.org/subscribe/ so the key stays on the account.
-2. Trial/researcher: `search`, `assess_argument`, `get_contributor_profile`, `get_passage`, `verify_claim`, `get_snapshot`. Developer: also `find_*` and `analyze_*`.
+2. Trial/researcher: `search`, `assess_argument`, `get_contributor_profile`, `get_passage`, `verify_claim`, `get_snapshot`, `flag_gap`, `gap_log`, `suggest_source`, `suggest_passage`. Developer: also `find_*` and `analyze_*`.
 3. `hold` is public (no key). It is not a record search.
-4. Cost: most tools 1 query; `analyze_pr` / `analyze_issue` / `analyze_submission` 10; `get_snapshot` and `hold` 0. At zero sats, calls stop.
+4. A call needs a paid key. `suggest_source` and `suggest_passage` let a connected user propose a primary source or a short quoted passage for manual review. Submissions stay out of the index until a maintainer accepts them and the ingest pipeline confirms them. Do not promise acceptance or indexing. There is no public status lookup for a receipt id.
+5. Cost: most tools 1 query; `analyze_pr` / `analyze_issue` / `analyze_submission` 10; `get_snapshot`, `hold`, `suggest_source`, and `suggest_passage` 0. `flag_gap` and `gap_log` cost 1. At zero sats, record calls stop.
 
 ## Workflow by trigger
 
@@ -38,8 +39,14 @@ Do not invent employment, merge verdicts, or disposition labels. Do not treat Bi
 | GitHub login | `get_contributor_profile` | `found=false` is unknown, not a verdict |
 | Discourse game / fallacy | `assess_argument` | Product policy, not the historical record |
 | Replay a dated report | `get_snapshot` | Free. Same key |
+| Results came back and did not answer the question | `flag_gap` | A recorded gap |
+| Corpus maintenance | `gap_log` | Gaps sorted by hit count |
 
 If `ok` is false or the index has no passage, stop.
+
+## Suggest a source
+
+`suggest_source` takes `url` and `why_it_matters`. Optional `title`, `related_claim_or_entity`, `submitter_contact`. `suggest_passage` takes `source_url`, `excerpt`, `locator`, and `why_it_matters`. Optional `supports_or_contradicts`, `submitter_contact`. The URL is not fetched automatically. The receipt is `suggestion_id` and `status: received`. Review is manual. Nothing is added to the corpus or the index automatically, and acceptance is not guaranteed. There is no status check.
 
 ## PR review (must match the GitHub App)
 

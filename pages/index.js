@@ -1,6 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useEffect } from "react";
+import GlassPassage from "../components/GlassPassage";
 import FlagshipArtwork from "../components/FlagshipArtwork";
 import styles from "../components/FlagshipStack.module.css";
 
@@ -113,6 +114,7 @@ export default function IndexPage() {
         />
       </Head>
       <div className={styles.story}>
+        <GlassPassage />
         <section
           className={`${styles.scene} ${styles.intro}`}
           id="stack"
@@ -127,6 +129,7 @@ export default function IndexPage() {
             </div>
             <FlagshipArtwork
               opening
+              stillImage
               src="/assets/stack/meet-the-stack.webp"
               mobileSrc="/assets/stack/meet-the-stack-mobile.webp"
             />
@@ -145,7 +148,7 @@ export default function IndexPage() {
             key={chapter.id}
             id={chapter.id}
             data-scene
-            data-chapter-motion
+            data-chapter-motion={chapter.id !== "node" || undefined}
             aria-labelledby={`${chapter.id}-heading`}
           >
             <div className={`flagship-frame ${styles.inner}`}>
@@ -188,7 +191,10 @@ export default function IndexPage() {
                   </a>
                 )}
               </div>
-              <FlagshipArtwork src={chapter.art} />
+              <FlagshipArtwork
+                src={chapter.art}
+                stillImage={chapter.id === "node"}
+              />
             </div>
             <div className={`flagship-frame ${styles.chapterFoot}`}>
               <span>{chapter.number} / 03</span>

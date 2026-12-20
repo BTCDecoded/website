@@ -14,7 +14,7 @@ export default function IndexPage() {
               <p className="intel-hero__kicker">The index</p>
               <h2 id="intel-feature-heading">Intelligence</h2>
               <p className="intel-hero__claim">
-                Cited answers from Bitcoin’s public record.
+                The cited record of Bitcoin. Search. Read. Verify.
               </p>
               <p className="intel-hero__lede">
                 Search IRC, mailing lists, GitHub, Core announcements, papers,
@@ -60,9 +60,9 @@ export default function IndexPage() {
             <p className="fund-kicker">The node</p>
             <h2 id="node-heading">BLVM</h2>
             <p className="fund-lede">
-              A Bitcoin full node with the consensus rules written down. Same
-              chain as Bitcoin Core — not a new coin. Bitcoin Core defines the
-              rules in practice. This node targets the{" "}
+              An independent Bitcoin full node that implements the Bitcoin
+              Commons spec. Same chain as Bitcoin Core, not a new coin. Bitcoin
+              Core defines the rules in practice. This node targets the{" "}
               <a href="https://thebitcoincommons.org/orange-paper.html">
                 Orange Paper
               </a>.

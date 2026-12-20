@@ -68,7 +68,11 @@ p {
 
 /* Colors */
 :root {
-  --bitcoin-orange: #f7931a;
+  /* BTCDecoded media kit refresh 2026-12-20: one orange, #FC6A00. */
+  --bitcoin-orange: #fc6a00;
+  --brand-near-black: #0b0b0b;
+  --brand-charcoal: #1a1a1a;
+  --brand-light: #e6e6e6;
   /* Text on an orange fill: #111 on #f7931a = 8.22:1, on #e6820a = 6.80:1 (white was 2.29:1). */
   --on-orange: #111111;
   /* Orange text on #fff / #fff8f0 / #f5f5f5: 5.49:1 / 5.21:1 / 5.04:1
@@ -743,8 +747,9 @@ html.auto-dark .site-brand__img--forced-dark {
 }
 
 .btn-primary:hover {
-  background: #e6820a;
-  border-color: #e6820a;
+  background: var(--brand-charcoal);
+  border-color: var(--brand-charcoal);
+  color: var(--brand-light);
   transform: translateY(-2px);
 }
 
@@ -1157,7 +1162,7 @@ html.auto-dark .site-brand__img--forced-dark {
 }
 
 .book-cover {
-  background: linear-gradient(135deg, var(--bitcoin-orange) 0%, #e6820a 100%);
+  background: var(--bitcoin-orange);
   color: var(--on-orange);
   padding: 3rem 2rem;
   border-radius: 8px;
@@ -2333,7 +2338,7 @@ code {
 }
 
 .install-cli-prompt {
-  color: #f7931a;
+  color: #fc6a00;
   font-weight: 700;
 }
 

@@ -4,7 +4,7 @@ export default function Document() {
   return (
     <Html lang="en">
       <Head>
-        <meta name="theme-color" content="#f7931a" />
+        <meta name="theme-color" content="#0b0b0b" />
         <meta name="color-scheme" content="only light" />
         {/* Chrome Auto Dark inverts canvas, not images. Probe canvas with
             `only light` — `color-scheme:light` is already dark on a dark OS

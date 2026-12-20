@@ -29,9 +29,10 @@ export default function ProblemContentPage() {
               around whichever client wins the narrative.
             </p>
             <p>
-              <strong>BTCDecoded</strong> targets both: an Orange Paper
-              specification, with spec-lock annotations on blvm-consensus,
-              plus the{" "}
+              Bitcoin Commons publishes the spec and its governance model.
+              BTCDecoded builds BLVM, an independent Bitcoin full node that
+              implements the Bitcoin Commons spec, with spec-lock annotations
+              on blvm-consensus. The{" "}
               <a
                 href="https://thebitcoincommons.org"
                 target="_blank"
@@ -39,7 +40,7 @@ export default function ProblemContentPage() {
               >
                 Bitcoin Commons
               </a>{" "}
-              model: published tiers and multisig thresholds in a public
+              governance model publishes tiers and multisig thresholds in a public
               repository. blvm-commons is the GitHub App. Same Bitcoin rules,
               with the process written down so it can be reviewed or forked.
             </p>

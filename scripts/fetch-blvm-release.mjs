@@ -167,6 +167,61 @@ function buildPackages(staticData, assets, repo, tag, requireAll) {
   return packages;
 }
 
+async function fetchCommonsNodeMeta(fallbackNote) {
+  const uiRepo = "BTCDecoded/blvm-ui";
+  const umbrelRepo = "BTCDecoded/commons-umbrel-store";
+  const umbrelStoreUrl = `https://github.com/${umbrelRepo}`;
+  let uiTag = null;
+  let uiSemver = null;
+  let uiUrl = `https://github.com/${uiRepo}/releases/latest`;
+  let umbrelVer = null;
+
+  try {
+    const uiLatest = await ghFetch(`https://api.github.com/repos/${uiRepo}/releases/latest`);
+    if (uiLatest && typeof uiLatest.tag_name === "string" && uiLatest.tag_name.trim()) {
+      uiTag = uiLatest.tag_name.trim();
+      uiSemver = semverFromTag(uiTag);
+      if (typeof uiLatest.html_url === "string" && uiLatest.html_url) {
+        uiUrl = uiLatest.html_url;
+      }
+    }
+  } catch (e) {
+    console.warn("fetch-blvm-release: could not fetch blvm-ui latest release:", e.message ?? e);
+  }
+
+  try {
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${umbrelRepo}/main/btc-commons-node-view/umbrel-app.yml`,
+    );
+    if (res.ok) {
+      const yml = await res.text();
+      const m = yml.match(/^version:\s*["']?([^"'\s#]+)["']?/m);
+      if (m && m[1]) umbrelVer = m[1].trim();
+    }
+  } catch (e) {
+    console.warn("fetch-blvm-release: could not fetch commons-umbrel-store version:", e.message ?? e);
+  }
+
+  const effectiveUmbrel = umbrelVer ?? uiSemver;
+  let comingSoonNote = fallbackNote ?? "";
+  if (uiSemver && effectiveUmbrel) {
+    comingSoonNote = `Commons Node ${uiSemver} (${uiUrl}) · Umbrel App Store: ${umbrelStoreUrl} (app ${effectiveUmbrel}).`;
+  } else if (effectiveUmbrel) {
+    comingSoonNote = `Umbrel App Store: ${umbrelStoreUrl} (app ${effectiveUmbrel}).`;
+  }
+
+  return {
+    comingSoonNote,
+    commonsNode: {
+      tag: uiTag,
+      semver: uiSemver,
+      releasesUrl: uiUrl,
+      umbrelAppVersion: effectiveUmbrel,
+      umbrelStoreUrl,
+    },
+  };
+}
+
 async function main() {
   if (!fs.existsSync(STATIC)) {
     console.error("fetch-blvm-release: missing", STATIC);
@@ -221,6 +276,7 @@ async function main() {
         : null;
 
     const packages = buildPackages(staticData, assets, repo, tag, picked.phase === "release");
+    const { comingSoonNote, commonsNode } = await fetchCommonsNodeMeta(staticData.comingSoonNote);
 
     const out = {
       version: 3,
@@ -233,13 +289,14 @@ async function main() {
         releasesTagUrl,
         body: primary.body ?? "",
       },
+      commonsNode,
       releaseHistory,
       prerelease,
       packageGroups: staticData.packageGroups ?? [],
       page: staticData.page,
       packages,
       docker: substituteDocker(staticData.docker, semver),
-      comingSoonNote: staticData.comingSoonNote ?? "",
+      comingSoonNote,
       markdownDoc: staticData.markdownDoc ?? {},
     };
 

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="560" viewBox="0 0 760 560">
+<defs>
+<radialGradient id="glow"><stop stop-color="#ae4b18" stop-opacity=".34"/><stop offset="1" stop-color="#0b0b0b" stop-opacity="0"/></radialGradient>
+<linearGradient id="top" x2=".8" y2="1"><stop stop-color="#31201a"/><stop offset=".57" stop-color="#121010"/><stop offset="1" stop-color="#211710"/></linearGradient>
+<linearGradient id="warm" x2=".1" y2="1"><stop stop-color="#53301b"/><stop offset=".43" stop-color="#f18d3b"/><stop offset="1" stop-color="#67331a"/></linearGradient>
+<linearGradient id="violet" x2="1" y2="1"><stop stop-color="#1b1327"/><stop offset=".63" stop-color="#af8fe9"/><stop offset="1" stop-color="#2a1e40"/></linearGradient>
+<pattern id="grid" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="matrix(1 .44 -1 .44 0 0)"><circle cx="4" cy="4" r=".84" fill="#ff9d56" opacity=".45"/></pattern>
+<clipPath id="face"><path d="M76 210 356 70Q366 65 379 71L681 203Q695 209 681 216L400 360Q389 366 378 360L76 223Q63 217 76 210Z"/></clipPath>
+<path id="slab" d="M76 210 356 70Q366 65 379 71L681 203Q695 209 681 216L400 360Q389 366 378 360L76 223Q63 217 76 210Z"/>
+<path id="edge" d="M69 218 378 360Q389 366 400 360L688 213V231L400 378Q389 384 378 378L69 234Z"/>
+</defs>
+<ellipse cx="388" cy="309" rx="370" ry="247" fill="url(#glow)"/>
+<g transform="translate(0 122)"><use href="#slab" fill="#171120" stroke="url(#violet)" stroke-width="2"/><use href="#edge" fill="#1e1429" stroke="url(#violet)" stroke-width="2"/></g>
+<g transform="translate(0 61)"><use href="#slab" fill="url(#top)" stroke="url(#warm)" stroke-width="2"/><use href="#edge" fill="#2c190e" stroke="url(#warm)" stroke-width="2"/></g>
+<use href="#edge" fill="#2c190e" stroke="url(#warm)" stroke-width="2"/>
+<use href="#slab" fill="url(#top)" stroke="url(#warm)" stroke-width="3"/>
+<g clip-path="url(#face)"><path d="M10 243Q180 139 320 224T686 169L724 257Q482 321 335 262T20 294Z" fill="url(#grid)"/><path d="M88 250Q210 134 348 237T703 173" stroke="#f4a173" stroke-width="1.6" fill="none" opacity=".45"/></g>
+</svg>

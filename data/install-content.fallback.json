@@ -1,20 +1,20 @@
 {
   "version": 3,
-  "generatedAt": "2026-12-20T08:27:54.149Z",
+  "generatedAt": "2026-12-22T04:44:54.703Z",
   "source": "github://BTCDecoded/blvm",
   "release": {
-    "tag": "v0.3.0-rc.7",
-    "semver": "0.3.0-rc.7",
-    "releasesLatestUrl": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.7",
-    "releasesTagUrl": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.7",
-    "body": "## [0.3.0-rc.7]\n\nPrevious tag: v0.3.0-rc.6\nDIFFERENTIAL_RECORD_ID: f2a1df5699c5bfa8168cd38e7b44c5c7d42c1c0d\n\n### Linked crates\n\nVersions read from `Cargo.lock` at this revision.\n\n- `blvm-node` 0.3.40\n- `blvm-consensus` 0.1.97\n- `blvm-protocol` 0.1.61\n- `blvm-sdk` 0.1.33\n- `blvm-primitives` 0.1.48\n- `blvm-secp256k1` 0.1.25\n\n### Checksums\n\n- No checksum file at this revision.\n\n### Consensus\n\n- None in this range.\n\n### Breaking changes\n\n- None in this range.\n\n### Security\n\n- None in this range.\n\n### Features\n\n- None in this range.\n\n### Fixes\n\n- None in this range.\n\n### Internal\n\n- chore(deps): lock blvm-node 0.3.29 and blvm-primitives 0.1.46 (#58) ([6e9e374ecfc3](https://github.com/BTCDecoded/blvm/commit/6e9e374ecfc3fbc249b5a24b54f8925a61e1c60e))\n- chore(deps): lock blvm-node 0.3.40, blvm-primitives 0.1.48, and blvm-consensus 0.1.97 (#59) ([2e734c93b17e](https://github.com/BTCDecoded/blvm/commit/2e734c93b17ea511d911619f82ff9d438c29ef79))\n\n"
+    "tag": "v0.3.0-rc.10",
+    "semver": "0.3.0-rc.10",
+    "releasesLatestUrl": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.10",
+    "releasesTagUrl": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.10",
+    "body": "## [0.3.0-rc.10] - 2026-12-21\n\nPrevious tag: v0.3.0-rc.9\nDIFFERENTIAL_RECORD_ID: f2a1df5699c5bfa8168cd38e7b44c5c7d42c1c0d\n\n### Linked crates\n\nVersions read from `Cargo.lock` at this revision.\n\n- `blvm-node` 0.3.52\n- `blvm-consensus` 0.1.103\n- `blvm-protocol` 0.1.63\n- `blvm-sdk` 0.1.34\n- `blvm-primitives` 0.1.49\n- `blvm-secp256k1` 0.1.26\n\n### Checksums\n\n- No checksum file at this revision.\n\n### Consensus\n\n- None in this range.\n\n### Breaking changes\n\n- None in this range.\n\n### Security\n\n- None in this range.\n\n### Features\n\n- None in this range.\n\n### Fixes\n\n- None in this range.\n\n### Internal\n\n- ci(release): stop the extra test compile and keep targets off tmpfs ([0f2b6c0ec27e](https://github.com/BTCDecoded/blvm/commit/0f2b6c0ec27eacaacb03a812d57ba7e8415ed537))\n- docs(release): accumulate the v0.3.0-rc.9 notes section ([fa062de82b96](https://github.com/BTCDecoded/blvm/commit/fa062de82b96eef5dad1c2ad8e0ff68f772401cf))\n\n"
   },
   "commonsNode": {
-    "tag": "v0.2.7",
-    "semver": "0.2.7",
-    "releasesUrl": "https://github.com/BTCDecoded/blvm-ui/releases/tag/v0.2.7",
+    "tag": "v0.2.8",
+    "semver": "0.2.8",
+    "releasesUrl": "https://github.com/BTCDecoded/blvm-ui/releases/tag/v0.2.8",
     "allReleasesUrl": "https://github.com/BTCDecoded/blvm-ui/releases",
-    "umbrelAppVersion": "0.2.8",
+    "umbrelAppVersion": "0.2.9",
     "umbrelStoreUrl": "https://github.com/BTCDecoded/commons-umbrel-store",
     "packageGroups": [
       {
@@ -24,6 +24,10 @@
       {
         "id": "archives",
         "title": "Portable archives"
+      },
+      {
+        "id": "windows",
+        "title": "Windows"
       }
     ],
     "packages": [
@@ -34,18 +38,18 @@
         "icon": "fa-brands fa-debian",
         "group": "linux-pkg",
         "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
-        "filename": "blvm-ui_0.2.7_amd64.deb",
-        "sizeBytes": 7734394,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui_0.2.7_amd64.deb",
+        "filename": "blvm-ui_0.2.8_amd64.deb",
+        "sizeBytes": 7754180,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui_0.2.8_amd64.deb",
         "altArch": {
           "label": "ARM64 (.deb)",
-          "filename": "blvm-ui_0.2.7_arm64.deb",
-          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui_0.2.7_arm64.deb",
-          "sizeBytes": 7678974
+          "filename": "blvm-ui_0.2.8_arm64.deb",
+          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui_0.2.8_arm64.deb",
+          "sizeBytes": 7696186
         },
-        "installCmd": "sudo dpkg -i blvm-ui_0.2.7_amd64.deb\nsudo apt-get install -f    # pull in any missing deps",
+        "installCmd": "sudo dpkg -i blvm-ui_0.2.8_amd64.deb\nsudo apt-get install -f    # pull in any missing deps",
         "runCmd": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
-        "verify": "# Run in the folder where you saved blvm-ui_0.2.7_amd64.deb\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256\ngrep 'blvm-ui_0.2.7_amd64.deb' checksums.sha256 | sha256sum --check"
+        "verify": "# Run in the folder where you saved blvm-ui_0.2.8_amd64.deb\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256\ngrep 'blvm-ui_0.2.8_amd64.deb' checksums.sha256 | sha256sum --check"
       },
       {
         "id": "ui-rpm",
@@ -54,18 +58,18 @@
         "icon": "fa-brands fa-fedora",
         "group": "linux-pkg",
         "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
-        "filename": "blvm-ui-0.2.7-1.x86_64.rpm",
-        "sizeBytes": 7741866,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-0.2.7-1.x86_64.rpm",
+        "filename": "blvm-ui-0.2.8-1.x86_64.rpm",
+        "sizeBytes": 7761376,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-0.2.8-1.x86_64.rpm",
         "altArch": {
           "label": "ARM64 (.rpm)",
-          "filename": "blvm-ui-0.2.7-1.aarch64.rpm",
-          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-0.2.7-1.aarch64.rpm",
-          "sizeBytes": 7691077
+          "filename": "blvm-ui-0.2.8-1.aarch64.rpm",
+          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-0.2.8-1.aarch64.rpm",
+          "sizeBytes": 7710134
         },
-        "installCmd": "sudo rpm -i blvm-ui-0.2.7-1.x86_64.rpm\n# or via dnf:\nsudo dnf install ./blvm-ui-0.2.7-1.x86_64.rpm",
+        "installCmd": "sudo rpm -i blvm-ui-0.2.8-1.x86_64.rpm\n# or via dnf:\nsudo dnf install ./blvm-ui-0.2.8-1.x86_64.rpm",
         "runCmd": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
-        "verify": "# Run in the folder where you saved blvm-ui-0.2.7-1.x86_64.rpm\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256\ngrep 'blvm-ui-0.2.7-1.x86_64.rpm' checksums.sha256 | sha256sum --check"
+        "verify": "# Run in the folder where you saved blvm-ui-0.2.8-1.x86_64.rpm\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256\ngrep 'blvm-ui-0.2.8-1.x86_64.rpm' checksums.sha256 | sha256sum --check"
       },
       {
         "id": "ui-pacman",
@@ -74,18 +78,18 @@
         "icon": "fa-solid fa-cubes",
         "group": "linux-pkg",
         "description": "Installs the Commons Node console (blvm-ui-next) and a disabled systemd service. Opens in your browser at http://127.0.0.1:3849.",
-        "filename": "blvm-ui-0.2.7-x86_64.pkg.tar.gz",
-        "sizeBytes": 9499792,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-0.2.7-x86_64.pkg.tar.gz",
+        "filename": "blvm-ui-0.2.8-x86_64.pkg.tar.gz",
+        "sizeBytes": 9515921,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-0.2.8-x86_64.pkg.tar.gz",
         "altArch": {
           "label": "ARM64 (.pkg.tar.gz)",
-          "filename": "blvm-ui-0.2.7-aarch64.pkg.tar.gz",
-          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-0.2.7-aarch64.pkg.tar.gz",
-          "sizeBytes": 9497255
+          "filename": "blvm-ui-0.2.8-aarch64.pkg.tar.gz",
+          "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-0.2.8-aarch64.pkg.tar.gz",
+          "sizeBytes": 9535088
         },
-        "installCmd": "sudo pacman -U blvm-ui-0.2.7-x86_64.pkg.tar.gz",
+        "installCmd": "sudo pacman -U blvm-ui-0.2.8-x86_64.pkg.tar.gz",
         "runCmd": "sudo systemctl enable --now blvm-ui\n# then open http://127.0.0.1:3849",
-        "verify": "# Run in the folder where you saved blvm-ui-0.2.7-x86_64.pkg.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256\ngrep 'blvm-ui-0.2.7-x86_64.pkg.tar.gz' checksums.sha256 | sha256sum --check"
+        "verify": "# Run in the folder where you saved blvm-ui-0.2.8-x86_64.pkg.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256\ngrep 'blvm-ui-0.2.8-x86_64.pkg.tar.gz' checksums.sha256 | sha256sum --check"
       },
       {
         "id": "ui-linux-x86_64",
@@ -94,13 +98,13 @@
         "icon": "fa-solid fa-microchip",
         "group": "archives",
         "description": "Self-contained desktop bundle with the console, web UI, and GeoIP peer map. No installer required.",
-        "filename": "blvm-ui-v0.2.7-linux-x86_64.tar.gz",
-        "sizeBytes": 9501732,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-v0.2.7-linux-x86_64.tar.gz",
+        "filename": "blvm-ui-v0.2.8-linux-x86_64.tar.gz",
+        "sizeBytes": 9517478,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-v0.2.8-linux-x86_64.tar.gz",
         "altArch": null,
-        "installCmd": "tar -xzf blvm-ui-v0.2.7-linux-x86_64.tar.gz\ncd blvm-ui-v0.2.7-linux-x86_64",
+        "installCmd": "tar -xzf blvm-ui-v0.2.8-linux-x86_64.tar.gz\ncd blvm-ui-v0.2.8-linux-x86_64",
         "runCmd": "./blvm-ui-next\n# then open http://127.0.0.1:3849",
-        "verify": "# Run in the folder where you saved blvm-ui-v0.2.7-linux-x86_64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256\ngrep 'blvm-ui-v0.2.7-linux-x86_64.tar.gz' checksums.sha256 | sha256sum --check"
+        "verify": "# Run in the folder where you saved blvm-ui-v0.2.8-linux-x86_64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256\ngrep 'blvm-ui-v0.2.8-linux-x86_64.tar.gz' checksums.sha256 | sha256sum --check"
       },
       {
         "id": "ui-linux-aarch64",
@@ -109,31 +113,38 @@
         "icon": "fa-brands fa-raspberry-pi",
         "group": "archives",
         "description": "Self-contained ARM64 bundle for Raspberry Pi 4/5 and ARM Linux. Includes console, web UI, and GeoIP map.",
-        "filename": "blvm-ui-v0.2.7-linux-aarch64.tar.gz",
-        "sizeBytes": 9498033,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-v0.2.7-linux-aarch64.tar.gz",
+        "filename": "blvm-ui-v0.2.8-linux-aarch64.tar.gz",
+        "sizeBytes": 9534791,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/blvm-ui-v0.2.8-linux-aarch64.tar.gz",
         "altArch": null,
-        "installCmd": "tar -xzf blvm-ui-v0.2.7-linux-aarch64.tar.gz\ncd blvm-ui-v0.2.7-linux-aarch64",
+        "installCmd": "tar -xzf blvm-ui-v0.2.8-linux-aarch64.tar.gz\ncd blvm-ui-v0.2.8-linux-aarch64",
         "runCmd": "./blvm-ui-next\n# then open http://127.0.0.1:3849",
-        "verify": "# Run in the folder where you saved blvm-ui-v0.2.7-linux-aarch64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256\ngrep 'blvm-ui-v0.2.7-linux-aarch64.tar.gz' checksums.sha256 | sha256sum --check"
+        "verify": "# Run in the folder where you saved blvm-ui-v0.2.8-linux-aarch64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256\ngrep 'blvm-ui-v0.2.8-linux-aarch64.tar.gz' checksums.sha256 | sha256sum --check"
       },
       {
-        "id": "windows-zip",
+        "id": "windows-setup",
         "label": "Windows",
-        "ext": ".zip",
+        "ext": ".exe",
         "icon": "fa-brands fa-windows",
-        "group": "archives",
-        "description": "Portable 64-bit Windows bundle with blvm-ui-next.exe, web UI, and GeoIP peer map. Unzip and run.",
-        "filename": "blvm-ui-v0.2.7-windows-x86_64.zip",
-        "sizeBytes": 8949638,
-        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/blvm-ui-v0.2.7-windows-x86_64.zip",
+        "group": "windows",
+        "description": "Native Windows desktop app with a system tray icon. Installs Commons Node for this user, with no administrator prompt.",
+        "filename": "CommonsNode-0.2.8-windows-x86_64-setup.exe",
+        "sizeBytes": 8862076,
+        "downloadUrl": "https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/CommonsNode-0.2.8-windows-x86_64-setup.exe",
         "altArch": null,
-        "installCmd": "# PowerShell\nExpand-Archive blvm-ui-v0.2.7-windows-x86_64.zip -DestinationPath .\ncd blvm-ui-v0.2.7-windows-x86_64",
-        "runCmd": ".\\blvm-ui-next.exe\n# then open http://127.0.0.1:3849",
-        "verify": "# PowerShell — same folder as blvm-ui-v0.2.7-windows-x86_64.zip\nInvoke-WebRequest -Uri 'https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.7/checksums.sha256' -OutFile checksums.sha256\n$expected = ((Get-Content checksums.sha256 | Select-String -SimpleMatch 'blvm-ui-v0.2.7-windows-x86_64.zip').Line -split '\\s+')[0]\n$actual = (Get-FileHash blvm-ui-v0.2.7-windows-x86_64.zip -Algorithm SHA256).Hash\nif ($expected.ToUpper() -eq $actual) { 'Checksum OK' } else { throw 'Checksum MISMATCH' }"
+        "installCmd": "# PowerShell\nStart-Process .\\CommonsNode-0.2.8-windows-x86_64-setup.exe",
+        "runCmd": "& \"$env:LOCALAPPDATA\\Programs\\Commons Node\\commons-node.exe\"",
+        "verify": "# PowerShell — same folder as CommonsNode-0.2.8-windows-x86_64-setup.exe\nInvoke-WebRequest -Uri 'https://github.com/BTCDecoded/blvm-ui/releases/download/v0.2.8/checksums.sha256' -OutFile checksums.sha256\n$expected = ((Get-Content checksums.sha256 | Select-String -SimpleMatch 'CommonsNode-0.2.8-windows-x86_64-setup.exe').Line -split '\\s+')[0]\n$actual = (Get-FileHash CommonsNode-0.2.8-windows-x86_64-setup.exe -Algorithm SHA256).Hash\nif ($expected.ToUpper() -eq $actual) { 'Checksum OK' } else { throw 'Checksum MISMATCH' }"
       }
     ],
     "releaseHistory": [
+      {
+        "tag": "v0.2.8",
+        "name": "Commons Node v0.2.8",
+        "url": "https://github.com/BTCDecoded/blvm-ui/releases/tag/v0.2.8",
+        "publishedAt": "2026-12-22T03:32:39Z",
+        "prerelease": false
+      },
       {
         "tag": "v0.2.7",
         "name": "Commons Node v0.2.7",
@@ -168,17 +179,24 @@
         "url": "https://github.com/BTCDecoded/blvm-ui/releases/tag/v0.2.3",
         "publishedAt": "2026-10-14T16:45:01Z",
         "prerelease": false
-      },
-      {
-        "tag": "v0.2.2",
-        "name": "Commons Node v0.2.2",
-        "url": "https://github.com/BTCDecoded/blvm-ui/releases/tag/v0.2.2",
-        "publishedAt": "2026-10-13T22:44:05Z",
-        "prerelease": false
       }
     ]
   },
   "releaseHistory": [
+    {
+      "tag": "v0.3.0-rc.10",
+      "name": "blvm v0.3.0-rc.10",
+      "url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.10",
+      "publishedAt": "2026-12-22T01:24:48Z",
+      "prerelease": true
+    },
+    {
+      "tag": "v0.3.0-rc.8",
+      "name": "blvm v0.3.0-rc.8",
+      "url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.8",
+      "publishedAt": "2026-12-21T11:58:42Z",
+      "prerelease": true
+    },
     {
       "tag": "v0.3.0-rc.7",
       "name": "blvm v0.3.0-rc.7",
@@ -220,20 +238,6 @@
       "url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.2",
       "publishedAt": "2026-12-09T00:23:38Z",
       "prerelease": true
-    },
-    {
-      "tag": "v0.3.0-rc.1",
-      "name": "blvm v0.3.0-rc.1",
-      "url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-rc.1",
-      "publishedAt": "2026-12-04T01:44:03Z",
-      "prerelease": true
-    },
-    {
-      "tag": "v0.3.0-beta.9",
-      "name": "blvm v0.3.0-beta.9",
-      "url": "https://github.com/BTCDecoded/blvm/releases/tag/v0.3.0-beta.9",
-      "publishedAt": "2026-11-24T15:00:55Z",
-      "prerelease": true
     }
   ],
   "prerelease": null,
@@ -262,13 +266,18 @@
       "icon": "fa-brands fa-debian",
       "group": "linux-pkg",
       "description": "Ubuntu 22.04+, Debian 11+, and dpkg-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
-      "filename": "blvm_0.3.0-rc.7_amd64.deb",
-      "sizeBytes": 14695212,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm_0.3.0-rc.7_amd64.deb",
-      "altArch": null,
-      "installCmd": "sudo dpkg -i blvm_0.3.0-rc.7_amd64.deb\nsudo apt-get install -f    # pull in any missing deps",
+      "filename": "blvm_0.3.0-rc.10_amd64.deb",
+      "sizeBytes": 14737476,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm_0.3.0-rc.10_amd64.deb",
+      "altArch": {
+        "label": "ARM64 (.deb)",
+        "filename": "blvm_0.3.0-rc.10_arm64.deb",
+        "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm_0.3.0-rc.10_arm64.deb",
+        "sizeBytes": 10789000
+      },
+      "installCmd": "sudo dpkg -i blvm_0.3.0-rc.10_amd64.deb\nsudo apt-get install -f    # pull in any missing deps",
       "runCmd": "sudo systemctl enable --now blvm",
-      "verify": "# Run in the folder where you saved blvm_0.3.0-rc.7_amd64.deb\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256\ngrep 'blvm_0.3.0-rc.7_amd64.deb' checksums.sha256 | sha256sum --check"
+      "verify": "# Run in the folder where you saved blvm_0.3.0-rc.10_amd64.deb\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256\ngrep 'blvm_0.3.0-rc.10_amd64.deb' checksums.sha256 | sha256sum --check"
     },
     {
       "id": "rpm",
@@ -277,13 +286,18 @@
       "icon": "fa-brands fa-fedora",
       "group": "linux-pkg",
       "description": "Fedora 38+, RHEL 9, CentOS Stream 9, and RPM-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
-      "filename": "blvm-0.3.0-rc.7-1.x86_64.rpm",
-      "sizeBytes": 15509264,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm-0.3.0-rc.7-1.x86_64.rpm",
-      "altArch": null,
-      "installCmd": "sudo rpm -i blvm-0.3.0-rc.7-1.x86_64.rpm\n# or via dnf:\nsudo dnf install ./blvm-0.3.0-rc.7-1.x86_64.rpm",
+      "filename": "blvm-0.3.0-rc.10-1.x86_64.rpm",
+      "sizeBytes": 15589576,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-0.3.0-rc.10-1.x86_64.rpm",
+      "altArch": {
+        "label": "ARM64 (.rpm)",
+        "filename": "blvm-0.3.0-rc.10-1.aarch64.rpm",
+        "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-0.3.0-rc.10-1.aarch64.rpm",
+        "sizeBytes": 12233845
+      },
+      "installCmd": "sudo rpm -i blvm-0.3.0-rc.10-1.x86_64.rpm\n# or via dnf:\nsudo dnf install ./blvm-0.3.0-rc.10-1.x86_64.rpm",
       "runCmd": "sudo systemctl enable --now blvm",
-      "verify": "# Run in the folder where you saved blvm-0.3.0-rc.7-1.x86_64.rpm\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256\ngrep 'blvm-0.3.0-rc.7-1.x86_64.rpm' checksums.sha256 | sha256sum --check"
+      "verify": "# Run in the folder where you saved blvm-0.3.0-rc.10-1.x86_64.rpm\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256\ngrep 'blvm-0.3.0-rc.10-1.x86_64.rpm' checksums.sha256 | sha256sum --check"
     },
     {
       "id": "pacman",
@@ -292,13 +306,18 @@
       "icon": "fa-solid fa-cubes",
       "group": "linux-pkg",
       "description": "Arch and other pacman-based distros. Installs blvm, the mainnet IBD config, and a disabled systemd unit.",
-      "filename": "blvm-0.3.0-rc.7-x86_64.pkg.tar.gz",
-      "sizeBytes": 26108207,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm-0.3.0-rc.7-x86_64.pkg.tar.gz",
-      "altArch": null,
-      "installCmd": "sudo pacman -U blvm-0.3.0-rc.7-x86_64.pkg.tar.gz",
+      "filename": "blvm-0.3.0-rc.10-x86_64.pkg.tar.gz",
+      "sizeBytes": 26181524,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-0.3.0-rc.10-x86_64.pkg.tar.gz",
+      "altArch": {
+        "label": "ARM64 (.pkg.tar.gz)",
+        "filename": "blvm-0.3.0-rc.10-aarch64.pkg.tar.gz",
+        "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-0.3.0-rc.10-aarch64.pkg.tar.gz",
+        "sizeBytes": 21708742
+      },
+      "installCmd": "sudo pacman -U blvm-0.3.0-rc.10-x86_64.pkg.tar.gz",
       "runCmd": "sudo systemctl enable --now blvm",
-      "verify": "# Run in the folder where you saved blvm-0.3.0-rc.7-x86_64.pkg.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256\ngrep 'blvm-0.3.0-rc.7-x86_64.pkg.tar.gz' checksums.sha256 | sha256sum --check"
+      "verify": "# Run in the folder where you saved blvm-0.3.0-rc.10-x86_64.pkg.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256\ngrep 'blvm-0.3.0-rc.10-x86_64.pkg.tar.gz' checksums.sha256 | sha256sum --check"
     },
     {
       "id": "linux-x86_64",
@@ -307,13 +326,13 @@
       "icon": "fa-solid fa-microchip",
       "group": "archives",
       "description": "64-bit Linux archive with blvm, the mainnet IBD example config, and scripts/start-ibd-mainnet.sh.",
-      "filename": "blvm-v0.3.0-rc.7-linux-x86_64.tar.gz",
-      "sizeBytes": 40848260,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm-v0.3.0-rc.7-linux-x86_64.tar.gz",
+      "filename": "blvm-v0.3.0-rc.10-linux-x86_64.tar.gz",
+      "sizeBytes": 40949857,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-v0.3.0-rc.10-linux-x86_64.tar.gz",
       "altArch": null,
-      "installCmd": "tar -xzf blvm-v0.3.0-rc.7-linux-x86_64.tar.gz\nchmod +x blvm",
+      "installCmd": "tar -xzf blvm-v0.3.0-rc.10-linux-x86_64.tar.gz\nchmod +x blvm",
       "runCmd": "./blvm --config ./blvm-mainnet-ibd.toml.example --network mainnet --data-dir ~/.local/share/blvm-mainnet",
-      "verify": "# Run in the folder where you saved blvm-v0.3.0-rc.7-linux-x86_64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256\ngrep 'blvm-v0.3.0-rc.7-linux-x86_64.tar.gz' checksums.sha256 | sha256sum --check"
+      "verify": "# Run in the folder where you saved blvm-v0.3.0-rc.10-linux-x86_64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256\ngrep 'blvm-v0.3.0-rc.10-linux-x86_64.tar.gz' checksums.sha256 | sha256sum --check"
     },
     {
       "id": "linux-aarch64",
@@ -322,13 +341,13 @@
       "icon": "fa-brands fa-raspberry-pi",
       "group": "archives",
       "description": "64-bit ARM Linux archive for Raspberry Pi 4/5 and ARM Linux. Includes blvm and the mainnet IBD example config.",
-      "filename": "blvm-v0.3.0-rc.7-linux-aarch64.tar.gz",
-      "sizeBytes": 21650364,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm-v0.3.0-rc.7-linux-aarch64.tar.gz",
+      "filename": "blvm-v0.3.0-rc.10-linux-aarch64.tar.gz",
+      "sizeBytes": 21711966,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-v0.3.0-rc.10-linux-aarch64.tar.gz",
       "altArch": null,
-      "installCmd": "tar -xzf blvm-v0.3.0-rc.7-linux-aarch64.tar.gz\nchmod +x blvm",
+      "installCmd": "tar -xzf blvm-v0.3.0-rc.10-linux-aarch64.tar.gz\nchmod +x blvm",
       "runCmd": "./blvm --config ./blvm-mainnet-ibd.toml.example --network mainnet --data-dir ~/.local/share/blvm-mainnet",
-      "verify": "# Run in the folder where you saved blvm-v0.3.0-rc.7-linux-aarch64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256\ngrep 'blvm-v0.3.0-rc.7-linux-aarch64.tar.gz' checksums.sha256 | sha256sum --check"
+      "verify": "# Run in the folder where you saved blvm-v0.3.0-rc.10-linux-aarch64.tar.gz\ncurl -LO https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256\ngrep 'blvm-v0.3.0-rc.10-linux-aarch64.tar.gz' checksums.sha256 | sha256sum --check"
     },
     {
       "id": "windows-zip",
@@ -337,21 +356,21 @@
       "icon": "fa-brands fa-windows",
       "group": "archives",
       "description": "Portable Windows 10 / 11 archive with blvm.exe and the mainnet IBD example config.",
-      "filename": "blvm-v0.3.0-rc.7-windows-x86_64.zip",
-      "sizeBytes": 64711430,
-      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/blvm-v0.3.0-rc.7-windows-x86_64.zip",
+      "filename": "blvm-v0.3.0-rc.10-windows-x86_64.zip",
+      "sizeBytes": 136942910,
+      "downloadUrl": "https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/blvm-v0.3.0-rc.10-windows-x86_64.zip",
       "altArch": null,
-      "installCmd": "# PowerShell\nExpand-Archive blvm-v0.3.0-rc.7-windows-x86_64.zip -DestinationPath .",
+      "installCmd": "# PowerShell\nExpand-Archive blvm-v0.3.0-rc.10-windows-x86_64.zip -DestinationPath .",
       "runCmd": ".\\blvm.exe --config .\\blvm-mainnet-ibd.toml.example --network mainnet --data-dir $env:USERPROFILE\\.local\\share\\blvm-mainnet",
-      "verify": "# PowerShell — same folder as blvm-v0.3.0-rc.7-windows-x86_64.zip\nInvoke-WebRequest -Uri 'https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.7/checksums.sha256' -OutFile checksums.sha256\n$expected = ((Get-Content checksums.sha256 | Select-String -SimpleMatch 'blvm-v0.3.0-rc.7-windows-x86_64.zip').Line -split '\\s+')[0]\n$actual = (Get-FileHash blvm-v0.3.0-rc.7-windows-x86_64.zip -Algorithm SHA256).Hash\nif ($expected.ToUpper() -eq $actual) { 'Checksum OK' } else { throw 'Checksum MISMATCH' }"
+      "verify": "# PowerShell — same folder as blvm-v0.3.0-rc.10-windows-x86_64.zip\nInvoke-WebRequest -Uri 'https://github.com/BTCDecoded/blvm/releases/download/v0.3.0-rc.10/checksums.sha256' -OutFile checksums.sha256\n$expected = ((Get-Content checksums.sha256 | Select-String -SimpleMatch 'blvm-v0.3.0-rc.10-windows-x86_64.zip').Line -split '\\s+')[0]\n$actual = (Get-FileHash blvm-v0.3.0-rc.10-windows-x86_64.zip -Algorithm SHA256).Hash\nif ($expected.ToUpper() -eq $actual) { 'Checksum OK' } else { throw 'Checksum MISMATCH' }"
     }
   ],
   "docker": {
     "title": "Docker",
     "icon": "fa-brands fa-docker",
     "description": "Runs as uid 61100 with data in /var/lib/blvm. The image starts mainnet with the IBD config. RPC stays on loopback.",
-    "pullCmd": "docker pull ghcr.io/btcdecoded/blvm:0.3.0-rc.7",
-    "runCmd": "mkdir -p blvm-data && sudo chown 61100:61100 blvm-data\ndocker run -d --name blvm --stop-timeout 240 \\\n  -p 8333:8333 \\\n  -v \"$PWD/blvm-data:/var/lib/blvm\" \\\n  ghcr.io/btcdecoded/blvm:0.3.0-rc.7",
+    "pullCmd": "docker pull ghcr.io/btcdecoded/blvm:0.3.0-rc.10",
+    "runCmd": "mkdir -p blvm-data && sudo chown 61100:61100 blvm-data\ndocker run -d --name blvm --stop-timeout 240 \\\n  -p 8333:8333 \\\n  -v \"$PWD/blvm-data:/var/lib/blvm\" \\\n  ghcr.io/btcdecoded/blvm:0.3.0-rc.10",
     "packageUrl": "https://github.com/BTCDecoded/blvm/pkgs/container/blvm",
     "packageLinkLabel": "View on GHCR →"
   },

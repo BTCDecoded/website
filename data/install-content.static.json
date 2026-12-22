@@ -100,7 +100,8 @@
   },
   "commonsNodePackageGroups": [
     { "id": "linux-pkg", "title": "Linux packages" },
-    { "id": "archives", "title": "Portable archives" }
+    { "id": "archives", "title": "Portable archives" },
+    { "id": "windows", "title": "Windows" }
   ],
   "commonsNodePackageSlots": [
     {
@@ -167,15 +168,15 @@
       "verifyTemplate": "sha256sum --check {{CHECKFILE}}"
     },
     {
-      "id": "windows-zip",
-      "group": "archives",
+      "id": "windows-setup",
+      "group": "windows",
       "label": "Windows",
-      "ext": ".zip",
+      "ext": ".exe",
       "icon": "fa-brands fa-windows",
-      "description": "Portable 64-bit Windows bundle with blvm-ui-next.exe, web UI, and GeoIP peer map. Unzip and run.",
-      "pick": { "suffix": ".zip", "includes": ["windows-x86_64"] },
-      "installCmdTemplate": "# PowerShell\nExpand-Archive {{FILENAME}} -DestinationPath .\ncd blvm-ui-{{TAG}}-windows-x86_64",
-      "runCmdTemplate": ".\\blvm-ui-next.exe\n# then open http://127.0.0.1:3849",
+      "description": "Native Windows desktop app with a system tray icon. Installs Commons Node for this user, with no administrator prompt.",
+      "pick": { "suffix": ".exe", "includes": ["setup", "windows-x86_64"], "excludes": ["blvm-ui-next", "commons-node-"] },
+      "installCmdTemplate": "# PowerShell\nStart-Process .\\{{FILENAME}}",
+      "runCmdTemplate": "& \"$env:LOCALAPPDATA\\Programs\\Commons Node\\commons-node.exe\"",
       "verifyTemplate": ""
     }
   ],

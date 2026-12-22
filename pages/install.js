@@ -79,7 +79,7 @@ function detectPlatformIndex(allPackages) {
   const findById = (ids) => allPackages.findIndex((p) => ids.includes(p.id));
 
   if (ua.includes("win")) {
-    return findById(["windows-zip", "exe"]);
+    return findById(["windows-setup", "windows-zip", "exe"]);
   }
   if (ua.includes("linux")) {
     if (ua.includes("aarch64") || ua.includes("arm64")) {
@@ -257,9 +257,11 @@ function PackagePicker({ packages: allPackages, groups, fallbackUrl }) {
     steps.push({
       key: `${pkg.id}-run`,
       label:
-        pkg.id.startsWith("ui-") || (pkg.runCmd || "").includes("3849")
-          ? "Launch and open in browser"
-          : "Start",
+        pkg.id === "windows-setup"
+          ? "Launch"
+          : pkg.id.startsWith("ui-") || (pkg.runCmd || "").includes("3849")
+            ? "Launch and open in browser"
+            : "Start",
       code: pkg.runCmd,
       regionLabel: `${pkg.label} run command`,
     });
@@ -612,8 +614,9 @@ export default function Install() {
               <div>
                 <h2>Download Commons Node</h2>
                 <p className="install-workspace-sub">
-                  Opens at <code>http://127.0.0.1:3849</code>. First-run setup
-                  can download and run BLVM.
+                  Linux opens at <code>http://127.0.0.1:3849</code>. Windows
+                  uses the desktop installer. First-run setup can download and
+                  run BLVM.
                 </p>
               </div>
               <div className="install-workspace-links">

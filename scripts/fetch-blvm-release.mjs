@@ -91,7 +91,7 @@ function verifyForPackage(slot, filename, assets, verifyTemplate, repo, tag) {
   const aggregate = aggregateChecksumFilename(assets);
   const checksumsName = aggregate ?? "checksums.sha256";
 
-  if (slot.id === "exe" || slot.id === "zip" || slot.id === "windows-zip" || slot.id === "windows-node-zip") {
+  if (slot.id === "exe" || slot.id === "zip" || slot.id === "windows-zip" || slot.id === "windows-node-zip" || slot.id === "windows-setup") {
     const checksumsUrl = releaseDownloadUrl(repo, tag, checksumsName);
     return (
       `# PowerShell — same folder as ${filename}\n` +

@@ -13,7 +13,7 @@ Order: search or the matching find_* tool first; get_passage before quoting;
 verify_claim before a specific factual or historical claim; analyze_pr or
 analyze_issue for any GitHub URL. Those two do not post comments. Cite
 snapshot_id and as_of. If the index has no passage, stop. If results came back
-and did not answer the question, flag_gap. gap_log is for corpus maintenance.
+and did not answer the question, flag_gap.
 suggest_source and suggest_passage let a connected user propose a primary
 source or a short quoted passage for manual review. Submissions stay out of
 the index until a maintainer accepts them and the ingest pipeline confirms

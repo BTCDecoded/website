@@ -42,13 +42,13 @@ MCP: `POST https://mcp.btcdecoded.org/mcp` (Streamable HTTP). Never call TypeSaf
 
 1. `assess_argument` with the claim or thread excerpt.
 2. Pass through `kind` (`game` | `claim` | `fallacy`) and `pattern` (the stored heading). Filename stays on the cite `doc`.
-3. Pass through cite `uri` and `layer`. Do not invent a game, claim number, or fallacy. Do not call TypeSafe. These files are product policy, not the historical record.
+3. Pass through cite `uri` and `layer`. Quote the returned excerpt. `get_passage` returns `no_passage` for that Band 1 cite. Do not invent a game, claim number, or fallacy. Do not call TypeSafe. These files are product policy, not the historical record.
 
 ## Spec verdict
 
 1. `analyze_submission` with `spec`, `submission`, and `requirements` as **caller clause-id strings** (e.g. `["BIP341-sighash"]`). Those strings become `req_N`. Do not regex headings for clause ids. For a bitcoin/bips preamble / BIP-3 completeness check the caller may pass `["BIP3-bip","BIP3-title","BIP3-authors","BIP3-status","BIP3-type","BIP3-layer","BIP3-created","BIP3-license","BIP3-comments-uri"]` (optional `BIP3-requires`, `BIP3-replaces`). Suggested ids only — the caller still owns `requirements[]`.
 2. `overall` is `met` | `not_met` | `ambiguous`. Empty **or off-topic** cite pack is `ambiguous`. `not_met` only when a packed cite that bears on the spec shows a requirement unmet. `structuredContent.rationale` names met / unmet / unaddressed requirements. It does not paste excerpts. Omit a requirement `score` when no cite bears on that requirement.
-3. Pass through each cite's `uri` and `layer`. `get_passage` with `uri` (intel://) when you need the stored excerpt.
+3. Pass through each cite's `uri` and `layer`. Quote a returned Band 1 excerpt from the tool result. `get_passage` with `uri` (intel://) returns the stored excerpt for a Band 2 or Band 3 cite. Band 0, `source=corpus`, and Band 1 return `no_passage`.
 
 ## PR comment
 

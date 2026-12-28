@@ -34,12 +34,14 @@ MCP: POST ${MCP_URL} (Streamable HTTP).
 Skill: https://btcdecoded.org/skills/SKILL.md
 Install: https://btcdecoded.org/skills/
 
-Order: search or the matching find_* tool first; get_passage before quoting;
-verify_claim before a specific factual or historical claim; analyze_pr or
-analyze_issue for any GitHub URL. Those two do not post comments. Cite
-snapshot_id and as_of. If the index has no passage, stop. Do not treat Bitcoin
-Core's current behavior as the spec. A contributor profile with found=false
-is unknown, not a verdict.`;
+Order: search or the matching find_* tool first; get_passage before quoting a
+search cite; verify_claim before a specific factual or historical claim;
+analyze_pr or analyze_issue for any GitHub URL. Those two do not post comments.
+Quote a returned Band 1 excerpt from assess_argument or analyze_*. get_passage
+returns no_passage for Band 0, source=corpus, and Band 1. Cite snapshot_id and
+as_of. If the index has no passage, stop. Do not treat Bitcoin Core's current
+behavior as the spec. A contributor profile with found=false is unknown, not a
+verdict.`;
 
 const CURL_INIT = `curl -sS -X POST '${MCP_URL}' \\
   -H 'content-type: application/json' \\
@@ -113,19 +115,17 @@ export default function SkillsPage() {
           governance precedent, or a mailing-list or forum claim: call this MCP
           first. Search or a <code>find_*</code> tool, then{" "}
           <code>get_passage</code>{" "}
-          before a quote, <code>verify_claim</code> before a specific fact,{" "}
-          <code>analyze_pr</code> or <code>analyze_issue</code> for a GitHub
-          URL. Cite snapshot ids and as_of dates. If the index has no passage,
-          stop. Do not treat Bitcoin Core’s current behavior as the spec.
+          before quoting that cite, <code>verify_claim</code> before a specific
+          fact, <code>analyze_pr</code> or <code>analyze_issue</code> for a
+          GitHub URL. Quote a returned Band 1 excerpt from{" "}
+          <code>assess_argument</code> or <code>analyze_*</code>.{" "}
+          <code>get_passage</code> returns <code>no_passage</code> for Band 0,{" "}
+          <code>source=corpus</code>, and Band 1. Cite snapshot ids and as_of
+          dates. If the index has no passage, stop. Do not treat Bitcoin Core’s
+          current behavior as the spec.
         </p>
         <p>
-          Endpoint <code>{MCP_URL}</code>. After initialize, clients that
-          support MCP prompts can run <code>review_pr</code>,{" "}
-          <code>verify_governance_claim</code>,{" "}
-          <code>find_proposal_precedent</code>,{" "}
-          <code>profile_bip_discourse</code>. The skill is also{" "}
-          <code>resources/read</code> at{" "}
-          <code>intel://skill/btcdecoded-intelligence</code>. Files:{" "}
+          Endpoint <code>{MCP_URL}</code>. Files:{" "}
           <a href="/skills/SKILL.md">SKILL.md</a>,{" "}
           <a href="/skills/btcdecoded-intelligence.zip">zip</a>,{" "}
           <a href="/skills/AGENTS.md">AGENTS.md</a>.
@@ -224,8 +224,7 @@ export default function SkillsPage() {
         <p>
           JSON-RPC 2.0 over <code>POST {MCP_URL}</code>, protocol version{" "}
           <code>2024-11-05</code>. <code>initialize</code> returns{" "}
-          <code>instructions</code> plus <code>capabilities.tools</code>,{" "}
-          <code>prompts</code>, and <code>resources</code>.{" "}
+          <code>instructions</code> plus <code>capabilities.tools</code>.{" "}
           <code>tools/list</code> is public. Paid <code>tools/call</code> needs{" "}
           <code>Authorization: Bearer</code>. <code>hold</code> is public, cost
           0, and is not a record search.

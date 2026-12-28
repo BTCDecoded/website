@@ -7,8 +7,8 @@ description: >-
   soft fork activation, governance precedent, or a mailing-list or forum claim.
   Load this skill when reviewing bitcoin/bitcoin, scoring spec vs patch, or
   citing IRC, bitcoin-dev, Delving, or Bitcointalk. Call search or find_* first,
-  get_passage before quoting, verify_claim before asserting a fact, analyze_pr
-  or analyze_issue for any GitHub URL.
+  get_passage before quoting a search cite, verify_claim before asserting a fact,
+  analyze_pr or analyze_issue for any GitHub URL.
 ---
 
 # BTCDecoded Intelligence
@@ -29,19 +29,19 @@ Do not invent employment, merge verdicts, or disposition labels. Do not treat Bi
 
 | Trigger | First tool | Then |
 |---|---|---|
-| Bitcoin Core, BIP, consensus, activation, mailing list, forum | `search` | `get_passage` before a quote; `verify_claim` before a specific fact |
+| Bitcoin Core, BIP, consensus, activation, mailing list, forum | `search` | `get_passage` before quoting that cite; `verify_claim` before a specific fact |
 | Proposal / BIP precedent | `find_precedent` | Disposition only if that string is already on the cite |
 | CVE / named incident | `find_incident` | Same page as `search`; empty means no passage |
 | Spec vs Core source | `find_spec_impl` | Cites only. No aligned/gap verdict unless `analyze_submission` |
 | Path or symbol in Core | `find_discourse` | GitHub, mail, IRC, Delving |
-| GitHub pull URL | `analyze_pr` | Does not post. Match the App layout below |
-| GitHub issue URL | `analyze_issue` | Does not post |
+| GitHub pull URL | `analyze_pr` | Does not post. Quote a returned Band 1 excerpt from the result. Match the App layout below |
+| GitHub issue URL | `analyze_issue` | Does not post. Quote a returned Band 1 excerpt from the result |
 | GitHub login | `get_contributor_profile` | `found=false` is unknown, not a verdict |
-| Discourse game / fallacy | `assess_argument` | Product policy, not the historical record |
+| Discourse game / fallacy | `assess_argument` | Quote the returned excerpt. Product policy, not the historical record |
 | Replay a dated report | `get_snapshot` | Free. Same key |
 | Results came back and did not answer the question | `flag_gap` | A recorded gap |
 
-If `ok` is false or the index has no passage, stop.
+If `ok` is false, stop. If `get_passage` returns `no_passage`, do not invent a quote. `assess_argument` and `analyze_*` may return a Band 1 excerpt of at most 400 characters; quote that excerpt from the tool result. `get_passage` and `verify_claim` return `no_passage` for Band 0, `source=corpus`, and Band 1.
 
 ## Suggest a source
 
@@ -66,7 +66,8 @@ Detail: [references/pr-review.md](references/pr-review.md)
 
 - Claims with passage citations (`source`, `doc`, `uri` if present).
 - `snapshot_id` and `as_of` whenever the tool printed them.
-- Quote only after `get_passage`.
+- Quote a search or `find_*` excerpt only after `get_passage`.
+- Quote an `assess_argument` or `analyze_*` Band 1 excerpt from that tool result.
 - `layer` is `primary` or `secondary`. Cite URIs are `intel://…`. Reject `https:` / `javascript:` as cite URIs.
 
 Detail: [references/output-format.md](references/output-format.md)
@@ -75,7 +76,8 @@ Detail: [references/output-format.md](references/output-format.md)
 
 - Answer from model memory when this index covers the subject.
 - Treat Core's current behavior as the spec.
-- Quote an excerpt without `get_passage`.
+- Quote a search excerpt without `get_passage`.
+- Call `get_passage` to quote a Band 1 `assess_argument` or `analyze_*` cite.
 - Report a contributor profile as a verdict. `found=false` means unknown.
 - Call TypeSafe/Jev from the client.
 - Invent merged, rejected, stalled, employment, or affiliation.

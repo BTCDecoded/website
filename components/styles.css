@@ -6066,6 +6066,11 @@ code {
   color: var(--text-muted);
 }
 
+.blvm-rel-note a,
+.blvm-rel-note a:visited {
+  color: var(--orange-text);
+}
+
 .blvm-rel-list {
   list-style: none;
   margin: 1.25rem 0 0;
@@ -6141,6 +6146,20 @@ code {
   align-items: center;
   color: var(--orange-text);
   font-weight: 600;
+}
+
+.blvm-rel-excerpt summary::before {
+  content: "▸";
+  content: "▸" / "";
+  display: inline-block;
+  flex: none;
+  font-size: 0.75rem;
+  margin-right: 0.4rem;
+  transition: transform 0.15s ease;
+}
+
+.blvm-rel-excerpt[open] summary::before {
+  transform: rotate(90deg);
 }
 
 .blvm-rel-excerpt ul {

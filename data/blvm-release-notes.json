@@ -1,0 +1,5 @@
+{
+  "v0.3.0-rc.18": {
+    "note": "It fixes packaging of the x86_64 rpm for hyphenated release candidate versions."
+  }
+}

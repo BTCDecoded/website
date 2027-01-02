@@ -6216,3 +6216,34 @@ code {
   color: var(--orange-text);
   font-weight: 600;
 }
+
+.blvm-rel-changes {
+  margin: 0.5rem 0 0 1.2rem;
+  padding: 0;
+  max-width: 46rem;
+  line-height: 1.6;
+}
+
+.blvm-rel-changes li {
+  margin: 0.25rem 0;
+  overflow-wrap: anywhere;
+}
+
+.blvm-rel-changes a,
+.blvm-rel-changes a:visited {
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--orange-text);
+  text-underline-offset: 0.15em;
+}
+
+.blvm-rel-source {
+  margin: 0.4rem 0 0;
+  font-size: 0.86rem;
+}
+
+.blvm-rel-source a,
+.blvm-rel-source a:visited,
+.blvm-rel-changes a:hover {
+  color: var(--orange-text);
+}

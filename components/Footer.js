@@ -56,6 +56,9 @@ export default function Footer({ dark = false }) {
                 <Link href="/install/">BLVM</Link>
               </li>
               <li>
+                <Link href="/blvm/releases/">BLVM releases</Link>
+              </li>
+              <li>
                 <Link href="/whyblvm/">Why BLVM</Link>
               </li>
               <li>

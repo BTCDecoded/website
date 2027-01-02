@@ -13,6 +13,7 @@ const chapters = [
     art: "/assets/blvm-glasswave.webp",
     links: [
       ["Install", "/install/"],
+      ["Releases", "/blvm/releases/"],
       ["Why BLVM?", "/whyblvm/"],
       ["Architecture", "/architecture/"],
       ["FAQ", "/faq/"],

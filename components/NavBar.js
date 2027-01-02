@@ -12,6 +12,7 @@ const NAV_GROUPS = [
     items: [
       { href: "/whyblvm/", title: "Why BLVM?" },
       { href: "/install/", title: "Install" },
+      { href: "/blvm/releases/", title: "Releases" },
       { href: "/architecture/", title: "Stack" },
       { href: "/faq/", title: "FAQ" },
       {

@@ -5,6 +5,7 @@ import {
   ALL_RELEASES_URL,
   TEXT,
   buildEntries,
+  loadHistory,
   loadReleases,
   statusLine,
 } from "../../lib/blvmReleases.mjs";
@@ -18,11 +19,26 @@ function readJson(rel, fallback) {
 }
 
 export async function getStaticProps() {
-  const snapshot = readJson("data/blvm-releases.snapshot.json", { releases: [] });
-  const summaries = readJson("data/blvm-release-summaries.json", {});
+  const snapshot = readJson("data/blvm-releases.snapshot.json", {
+    releases: [],
+  });
+  const notes = readJson("data/blvm-release-notes.json", {});
+  const savedHistory = readJson("data/blvm-release-history.snapshot.json", {
+    releases: {},
+  });
   const offline = process.env.BLVM_RELEASES_OFFLINE === "1";
   const { raw, fromSnapshot } = await loadReleases({ snapshot, offline });
-  const { entries, skipped, publishedCount } = buildEntries(raw, summaries);
+  const history = await loadHistory({
+    releases: raw,
+    notes,
+    saved: savedHistory.releases || {},
+    offline,
+  });
+  const { entries, skipped, publishedCount } = buildEntries(
+    raw,
+    notes,
+    history,
+  );
   return {
     props: {
       entries,
@@ -32,6 +48,24 @@ export async function getStaticProps() {
       status: statusLine(entries),
     },
   };
+}
+
+function NoteLines({ lines, prose }) {
+  if (!lines.length) return null;
+  if (prose) {
+    return lines.map((l, i) => (
+      <p className="blvm-rel-summary" key={i}>
+        {l.text}
+      </p>
+    ));
+  }
+  return (
+    <ul className="blvm-rel-changes">
+      {lines.map((l, i) => (
+        <li key={i}>{l.url ? <a href={l.url}>{l.text}</a> : l.text}</li>
+      ))}
+    </ul>
+  );
 }
 
 function Entry({ e }) {
@@ -65,52 +99,43 @@ function Entry({ e }) {
     </p>
   );
 
-  if (e.compact) {
-    return (
-      <li className="blvm-rel-item blvm-rel-item--compact">
-        {head}
-        <p className="blvm-rel-summary">{TEXT.noChange}</p>
-        {e.internal.length ? (
-          <details className="blvm-rel-excerpt">
-            <summary>Internal changes listed in the notes</summary>
-            <ul>
-              {e.internal.map((l, i) => (
-                <li key={i}>{l}</li>
-              ))}
-            </ul>
-          </details>
-        ) : null}
-        {links}
-      </li>
-    );
-  }
-
-  const summary = e.summary
-    ? e.summary
-    : e.excerpt.length
-      ? TEXT.noSummary
-      : TEXT.noSummaryNoList;
+  const visible = e.source === "reviewed" ? [] : e.lines.slice(0, 4);
+  const rest = e.source === "reviewed" ? e.lines : e.lines.slice(4);
 
   return (
     <li className="blvm-rel-item">
       {head}
-      <p className="blvm-rel-summary">{summary}</p>
-      {e.excerpt.length ? (
+      {e.note ? <p className="blvm-rel-summary">{e.note}</p> : null}
+      <NoteLines lines={visible} prose={e.prose} />
+      {rest.length ? (
         <details className="blvm-rel-excerpt">
-          <summary>From the release notes</summary>
-          <ul>
-            {e.excerpt.map((l, i) => (
-              <li key={i}>{l}</li>
-            ))}
-          </ul>
+          <summary>
+            {e.source === "reviewed"
+              ? "From the release notes"
+              : "More changes"}
+          </summary>
+          <NoteLines
+            lines={rest}
+            prose={e.source === "reviewed" ? false : e.prose}
+          />
         </details>
+      ) : null}
+      {e.sourceLabel && e.sourceUrl ? (
+        <p className="blvm-rel-source">
+          <a href={e.sourceUrl}>{e.sourceLabel}</a>
+        </p>
       ) : null}
       {links}
     </li>
   );
 }
 
-export default function BlvmReleases({ entries, skippedCount, fromSnapshot, status }) {
+export default function BlvmReleases({
+  entries,
+  skippedCount,
+  fromSnapshot,
+  status,
+}) {
   const newest = entries[0];
   const newestStable = entries.find((e) => !e.prerelease);
   return (
@@ -135,7 +160,10 @@ export default function BlvmReleases({ entries, skippedCount, fromSnapshot, stat
                 <>
                   {" "}
                   Newest listed: <strong>BLVM {newest.tag}</strong>
-                  {newest.prerelease ? " (prerelease, not a stable release)" : ""}.
+                  {newest.prerelease
+                    ? " (prerelease, not a stable release)"
+                    : ""}
+                  .
                 </>
               ) : null}
               {newestStable && newest && newestStable !== newest ? (

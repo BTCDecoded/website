@@ -1,0 +1,2284 @@
+{
+  "capturedAt": "2027-01-02T10:07:36Z",
+  "source": "github://BTCDecoded/blvm",
+  "releases": {
+    "v0.3.0-rc.18": {
+      "base": "v0.3.0-rc.15",
+      "head": "v0.3.0-rc.18",
+      "commit": "6a6b50564928fe836afbd506d041b974aa033129",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "da1303d79d603f7aa53b1bbd59471b4cd1964430",
+          "message": "fix(release): package the x86_64 rpm for hyphenated rc versions"
+        },
+        {
+          "sha": "30ce53275d21aa29682763affa40b5962f9af168",
+          "message": "fix(release): drop unused tracing-subscriber from the minimal allowlist"
+        },
+        {
+          "sha": "5f0db27c40f9e16817bbd1b11be23bc5038439d4",
+          "message": "docs(release): record the rc.16 tag section and refresh unreleased notes"
+        },
+        {
+          "sha": "a62fe7f7544e30ad254717951d7cb9030f75548d",
+          "message": "ci(release): pin Cargo.lock to node 0.4.15, sdk 0.1.39, and current linked crates"
+        },
+        {
+          "sha": "0b0d0fca0be76854a193707538ddbf5208692fe7",
+          "message": "fix(blvm): close config write races and record advisory corrections"
+        },
+        {
+          "sha": "840e078a0ec8c6be342b5160c89fa474fb0d6383",
+          "message": "fix(release): record linked crate notes and publish one rc asset set"
+        }
+      ],
+      "taggedCommit": "Merge pull request #83 from BTCDecoded/release/x86-rpm-rc18",
+      "tagMessage": "Release v0.3.0-rc.18"
+    },
+    "v0.3.0-rc.15": {
+      "base": "v0.3.0-rc.14",
+      "head": "v0.3.0-rc.15",
+      "commit": "ea26328bdbe68c579ba5890e746c6b83451af951",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "3368713887e25bfd4bf7a72d2ebe237d7b821fe9",
+          "message": "chore(deps): lock blvm-node 0.4.1"
+        }
+      ],
+      "taggedCommit": "Merge pull request #78 from BTCDecoded/chore/lock-node-0.4.1",
+      "tagMessage": "Release v0.3.0-rc.15"
+    },
+    "v0.3.0-rc.14": {
+      "base": "v0.3.0-rc.10",
+      "head": "v0.3.0-rc.14",
+      "commit": "64dc9edbec10d856a56a9a980b88ef26a566c300",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "6d46b41ed1277138519152e3742c4b702cd0adf6",
+          "message": "chore(deps): lock blvm-node 0.3.61"
+        },
+        {
+          "sha": "3f0c22310726624ee21164933fa08a7072b12f2f",
+          "message": "chore(deps): lock blvm-secp521r1 0.1.7"
+        },
+        {
+          "sha": "8661f17c6158ede2eb6ebf975433aaef723e093e",
+          "message": "chore(deps): lock node 0.3.60, protocol 0.1.68, and consensus 0.1.108"
+        },
+        {
+          "sha": "f3cfab7b7d63738e5e33e3e144f03bc20e66b518",
+          "message": "fix(cli): keep config set replacements at mode 0600"
+        },
+        {
+          "sha": "1586ec8882d0b75c72e9ce8ef64091887a1a8cc9",
+          "message": "fix(cli): create config temp files with mode 0600"
+        },
+        {
+          "sha": "88e6a7886d64ac7b12d6d866ba9fc2e9598b8826",
+          "message": "docs(release): accumulate the v0.3.0-rc.10 notes section"
+        },
+        {
+          "sha": "86ddf05e688f8ff6e0c72ffd30b69eda44aa6c18",
+          "message": "fix(cli): write config set to the --config path"
+        },
+        {
+          "sha": "d8adc328556780f239fea3b511411fe1d0e9cb44",
+          "message": "fix(cli): honor missing --config, AssumeUTXO byte order, and config mode"
+        }
+      ],
+      "taggedCommit": "Merge pull request #77 from BTCDecoded/chore/lock-node-0.3.61",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.10": {
+      "base": "v0.3.0-rc.8",
+      "head": "v0.3.0-rc.10",
+      "commit": "6b6ceb84eafcdd79175d4094d44d4dbff78b21c5",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "fa062de82b96eef5dad1c2ad8e0ff68f772401cf",
+          "message": "docs(release): accumulate the v0.3.0-rc.9 notes section"
+        },
+        {
+          "sha": "0f2b6c0ec27eacaacb03a812d57ba7e8415ed537",
+          "message": "ci(release): stop the extra test compile and keep targets off tmpfs"
+        },
+        {
+          "sha": "8a0a6d4e0ea32d1774f32deb3fa2e86838fac134",
+          "message": "docs(release): accumulate the v0.3.0-rc.8 notes section"
+        },
+        {
+          "sha": "cf1e54876443da59536dd45b1ff806fd45df0236",
+          "message": "fix(release): stamp the blvm tree that contains the bump script"
+        }
+      ],
+      "taggedCommit": "Merge pull request #72 from BTCDecoded/ci/release-test-and-target-disk",
+      "tagMessage": "Release v0.3.0-rc.10"
+    },
+    "v0.3.0-rc.8": {
+      "base": "v0.3.0-rc.7",
+      "head": "v0.3.0-rc.8",
+      "commit": "41e6adf7f5ab09804506b606eb3ab7e403a3accc",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e0d6691a5edd542bc149ab149acef18128e06d89",
+          "message": "perf(release): eliminate redundant variant rebuilds, raise CARGO_BUILD_JOBS to 6, and use test profile"
+        },
+        {
+          "sha": "134aba626ea529c136b39323d284b44b7e642ac7",
+          "message": "chore(deps): lock blvm-node 0.3.52 for v0.3.0-rc.8"
+        },
+        {
+          "sha": "e51d1791cfbe129005fd9baad39bed74bbc24a2b",
+          "message": "fix(release): avoid pipefail SIGPIPE in .PKGINFO check and refresh minimal direct deps"
+        },
+        {
+          "sha": "3fdf05c451da90af65f3e2c90e9985ff8912e9d0",
+          "message": "fix(release): write the SDK lockfile before the locked build"
+        },
+        {
+          "sha": "520c22432efea7f461d068e26e8775edf628911c",
+          "message": "chore(deps): lock node 0.3.50, sdk 0.1.34, and consensus 0.1.103"
+        },
+        {
+          "sha": "22864e53aec4732b278fd36c7fbc5bb9b5667565",
+          "message": "ci: write the merge commit messages into the skip-token bundle [skip_release]"
+        },
+        {
+          "sha": "0285f34d051f3eef4597f9fb55f5a6429ac8d229",
+          "message": "ci: read skip tokens from the full merge range [skip_release]"
+        },
+        {
+          "sha": "ab266e5bbe9b9e36bb0ec803f34a28c964cfdc6c",
+          "message": "fix(ci): restore release notes and crate publish checks"
+        },
+        {
+          "sha": "9b7e9611e518710c0c0719660333857aafbe4e67",
+          "message": "docs: say the default build compiles rocksdb"
+        },
+        {
+          "sha": "b481eaf1fe86a4b8a5f64fc4e6dbf614f004c33a",
+          "message": "fix(release): ship installable packages and the versioned GHCR image"
+        },
+        {
+          "sha": "b923fec42322b2954a5d879dbc33e553dddb75cb",
+          "message": "feat(pq): add Hashstone and PANIC CLI activation flags"
+        }
+      ],
+      "taggedCommit": "Merge pull request #70 from BTCDecoded/perf/release-pipeline-no-redundant-builds",
+      "tagMessage": "Release v0.3.0-rc.8"
+    },
+    "v0.3.0-rc.7": {
+      "base": "v0.3.0-rc.6",
+      "head": "v0.3.0-rc.7",
+      "commit": "2e734c93b17ea511d911619f82ff9d438c29ef79",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2e734c93b17ea511d911619f82ff9d438c29ef79",
+          "message": "chore(deps): lock blvm-node 0.3.40, blvm-primitives 0.1.48, and blvm-consensus 0.1.97 (#59)"
+        },
+        {
+          "sha": "6e9e374ecfc3fbc249b5a24b54f8925a61e1c60e",
+          "message": "chore(deps): lock blvm-node 0.3.29 and blvm-primitives 0.1.46 (#58)"
+        }
+      ],
+      "taggedCommit": "chore(deps): lock blvm-node 0.3.40, blvm-primitives 0.1.48, and blvm-consensus 0.1.97 (#59)",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.6": {
+      "base": "v0.3.0-rc.5",
+      "head": "v0.3.0-rc.6",
+      "commit": "9b5e8157f31c4acf81954fead5fb46ebe0f71a1f",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e78a39b29c3efdaaa26398702f4af07519be89fb",
+          "message": "chore(deps): lock blvm-node 0.3.22 and blvm-primitives 0.1.45"
+        }
+      ],
+      "taggedCommit": "Merge pull request #57 from BTCDecoded/chore/lock-blvm-node-0.3.22",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.5": {
+      "base": "v0.3.0-rc.4",
+      "head": "v0.3.0-rc.5",
+      "commit": "48c7dcba026ad2182dd1ee1812ae32aacab3df10",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "890b0596ce9c206db4e80507f9dccde11e5b331b",
+          "message": "docs(release): record 0.3.0-rc.4 release notes"
+        },
+        {
+          "sha": "8c3bbad9fded55b6a68e336b4abe2d978b621420",
+          "message": "chore(deps): lock node 0.3.14 and fail release tests on error"
+        }
+      ],
+      "taggedCommit": "Merge pull request #56 from BTCDecoded/chore/rc5-lock-and-hard-test-gate",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.4": {
+      "base": "v0.3.0-rc.3",
+      "head": "v0.3.0-rc.4",
+      "commit": "a353fcf01f270cfb1f3d45601e25c5b7a9b20226",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "238b7d342d29df23a67039381fbb3d2ce4024251",
+          "message": "chore(deps): lock consensus 0.1.96, node 0.3.13, and update CLI help for rc.4"
+        },
+        {
+          "sha": "f968cf46faf402cc0f16ddff169f163e89dfda3d",
+          "message": "docs(release): record 0.3.0-rc.3 release notes"
+        },
+        {
+          "sha": "b439c46494ebce5d56d57554bb054dc84327ba65",
+          "message": "chore(deps): lock Hashcover audit fixes for v0.3.0-rc.4"
+        }
+      ],
+      "taggedCommit": "Merge pull request #55 from BTCDecoded/chore/rc4-lock-and-polish",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.3": {
+      "base": "v0.3.0-rc.2",
+      "head": "v0.3.0-rc.3",
+      "commit": "e4b0e28ec562bd1cdd8a1d31ed2ca4ad41746566",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "25d3aaafdea89ccac763df3e890feef4ab6c1e85",
+          "message": "fix(release): write the attestation bundle from relative artifact paths"
+        },
+        {
+          "sha": "674fdc31a38ed01a41db5cd5ac2db9615d041557",
+          "message": "ci(release): hash regular artifact files for attestation"
+        },
+        {
+          "sha": "cc07e122f6b26ed0ef1827b8c3ebc017b126e3fd",
+          "message": "feat(hashcover): add Hashcover CLI flags and update crates.io lockfile (#51)"
+        },
+        {
+          "sha": "a249bdd765937da375ad9be348973f6edaedb927",
+          "message": "build: lock blvm-node 0.3.9 and blvm-consensus 0.1.93"
+        },
+        {
+          "sha": "b5283dc547625917bc990fa345e24fde379d73d5",
+          "message": "build: record the musl openssl packages in Cargo.lock"
+        },
+        {
+          "sha": "da0270c5d9644908dead1bb58ea0cd9557e7c298",
+          "message": "ci(release): pin artifact actions to SHAs and default spec-lock to 0.1.84"
+        },
+        {
+          "sha": "e56ead88a6e0f1e5dfdeb7bc1b8d99af3bb2dd5e",
+          "message": "ci: run musl and attestation on the official release"
+        },
+        {
+          "sha": "c07448a4859b892632d4d38f3d1be656f5bff387",
+          "message": "feat(release): attestation bundle, spec-lock evidence, musl static builds, Nix flake"
+        },
+        {
+          "sha": "78b6e987c16a4e89ca10a01672b3c3725cec4467",
+          "message": "docs: record the 0.3.0-rc.2 release notes"
+        },
+        {
+          "sha": "e35f02a6ac454e87690fcc6badb76d244288b308",
+          "message": "fix(bin): extend graceful shutdown timeout and exit non-zero on forced kill"
+        }
+      ],
+      "taggedCommit": "Merge pull request #53 from BTCDecoded/fix/release-attestation-bundle-path",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.2": {
+      "base": "v0.3.0-rc.1",
+      "head": "v0.3.0-rc.2",
+      "commit": "ff112acce3aac33424f083ef3afbf5b840f3aff9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "b6ba371ab6ac0a7d6134c9db2e2f02ddc1316ccd",
+          "message": "build: lock the binary to published node 0.3.2"
+        },
+        {
+          "sha": "0fb84a6c5726778a4961d650cea387b88dda3427",
+          "message": "ci: run the official release on a Zeus GPU host"
+        },
+        {
+          "sha": "7c8588c0122d6798181b50c76301587b13b651e1",
+          "message": "build: lock the binary to published node 0.3.1"
+        },
+        {
+          "sha": "64bc65aab00bfa443a89d9b4bf3be31f2e5580cc",
+          "message": "build: keep sibling crates on the 0.1 line"
+        },
+        {
+          "sha": "604d4b78941b2f57639fa848d6ebe34a90a12f4d",
+          "message": "ci: build the prerelease with the release profile"
+        },
+        {
+          "sha": "fc7ed3916d74a1a393629438c02f7ba03b791a8f",
+          "message": "ci: build prerelease candidates from crates.io"
+        },
+        {
+          "sha": "a77049558b2577b551392c957d3041bc319495c9",
+          "message": "ci(release): require dlltool and lock the patched sdk"
+        },
+        {
+          "sha": "3394e3a9fbc9b458651b6a0c328647e28008e6ae",
+          "message": "ci(release): link aarch64 against glibc 2.31 and 16 KiB pages"
+        },
+        {
+          "sha": "01c73464a2ab49779ab79380178ef03fa2958240",
+          "message": "ci(release): keep incremental off when sccache wraps rustc"
+        },
+        {
+          "sha": "8731b5ca00649be55d5ea1458a58dffafe1e965b",
+          "message": "docs(release): cite the differential that still applies"
+        }
+      ],
+      "taggedCommit": "Merge pull request #46 from BTCDecoded/build/lock-node-0.3.2",
+      "tagMessage": ""
+    },
+    "v0.3.0-rc.1": {
+      "base": "v0.3.0-beta.9",
+      "head": "v0.3.0-rc.1",
+      "commit": "b8302ad61ac2836cbe19022dbb179c56099b4851",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "bc10fa2d54db3e60b14184ca283234fa58c9ed48",
+          "message": "fix(release): use Unreleased notes when the tag does not exist yet"
+        },
+        {
+          "sha": "74670fffb5020c990c959969d5b6b7fe4941b796",
+          "message": "ci(blvm): do not drop install packages when the extra test suite fails"
+        },
+        {
+          "sha": "ecdfd6788edde83ca727f904044dfe3716250eda",
+          "message": "ci(blvm): keep the release going when only the SDK rebuild differs"
+        },
+        {
+          "sha": "2c551e53eafc98b3de138921c763509154632c84",
+          "message": "ci(blvm): publish the full install set on pre-releases"
+        },
+        {
+          "sha": "973dbd6a89b3eff89f7ff022b2ee7072f50b44e8",
+          "message": "docs(blvm): pin the 0.3.0-rc.1 release manifest"
+        },
+        {
+          "sha": "2b0c6c9cbb2ca8f9f500aea947de35048144d13b",
+          "message": "chore(blvm): lock the 0.3.0-rc.1 crate set"
+        },
+        {
+          "sha": "af181264930a50b542b73cf37852b861b1da65c8",
+          "message": "test(blvm): compile the config tests without dead helpers"
+        },
+        {
+          "sha": "04d5dcb6306d50f6379db2e46a30801f33b591c2",
+          "message": "fix(blvm): bump rustix to 1.1.6"
+        },
+        {
+          "sha": "d04e2c2f8cb8e74fd613742f2305aee1a073feb2",
+          "message": "fix(blvm): bump curve25519-dalek to 5.1.0"
+        },
+        {
+          "sha": "53dcd77060978af6838ec5caa532b43d5cd1d8f0",
+          "message": "fix(release): write release notes from the commits in that release"
+        },
+        {
+          "sha": "613f877e56498714a331b097dc4323f70834c3a9",
+          "message": "fix(release): build the GHCR image from the release manifest"
+        },
+        {
+          "sha": "38491e0e09282d34f511422a5f3e2708b5ee1a66",
+          "message": "fix(cli): read the RPC cookie for status, peers, sync, and chain"
+        },
+        {
+          "sha": "de0bf73b7fd87fb0522786002eda69600984cd2d",
+          "message": "Mainnet IBD example: restore incremental_prune_during_ibd = true"
+        },
+        {
+          "sha": "3f835c79152740c0c97c347237179f4fcbe9aa5e",
+          "message": "fix(blvm): allow the intentional default-feature break in semver-checks"
+        },
+        {
+          "sha": "0ba511a1fb5430d383202bd1eb997e2abad3bd2f",
+          "message": "fix(blvm): turn on Bitcoin Core import in the default build"
+        },
+        {
+          "sha": "319182af83dd007b8a786cf94e2e710cb9608b8b",
+          "message": "fix(blvm): stay on node features that crates.io already publishes"
+        },
+        {
+          "sha": "9b6bcf513f913d0502510416f3590f0d3a502272",
+          "message": "fix(blvm): install modules without governance and drop unused crypto pins"
+        },
+        {
+          "sha": "b43e518071060c379a5bd15eebde921f53d15d29",
+          "message": "chore(blvm): lock the release candidate to the current crates"
+        },
+        {
+          "sha": "1280a7b2e3171555488189f2a2d3b4ea3823428f",
+          "message": "fix(blvm): bump url to 2.5.9"
+        },
+        {
+          "sha": "895812e46b02c4c5183dbd001fdc5a6ac1e63d73",
+          "message": "fix(release): publish stable notes from the accumulator as a draft"
+        },
+        {
+          "sha": "baeac633346ad9ff55b80ab7b8a55ebe0157d18c",
+          "message": "docs: record the 0.3.0-beta.9 release notes"
+        }
+      ],
+      "taggedCommit": "Merge pull request #38 from BTCDecoded/ci/release-notes-unreleased",
+      "tagMessage": ""
+    },
+    "v0.3.0-beta.9": {
+      "base": "v0.3.0-beta.8",
+      "head": "v0.3.0-beta.9",
+      "commit": "e521c718eed2f8c06853262d3c0953e275774a99",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e521c718eed2f8c06853262d3c0953e275774a99",
+          "message": "docs: manifest and checksums for 0.3.0-beta.9"
+        },
+        {
+          "sha": "817ae6ff74831a7409376ea8c8d6acf1e8a60e68",
+          "message": "chore: lock blvm-sdk 0.1.28"
+        },
+        {
+          "sha": "c065cc0a7c7bcb2d7d7321f3a00a6b3605515f5f",
+          "message": "docs: record the 0.3.0-beta.8 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.9",
+      "tagMessage": "v0.3.0-beta.9"
+    },
+    "v0.3.0-beta.8": {
+      "base": "v0.3.0-beta.7",
+      "head": "v0.3.0-beta.8",
+      "commit": "e10532d499dbcf10a843ab5defb6e930c3655506",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e10532d499dbcf10a843ab5defb6e930c3655506",
+          "message": "docs: manifest and checksums for 0.3.0-beta.8"
+        },
+        {
+          "sha": "b112f3a4f571af11e6362f74ddc462d91aa7254d",
+          "message": "chore: lock blvm-node 0.1.106"
+        },
+        {
+          "sha": "76c491b1b4d49fa3fef2957adef32fd5d0c5f5d2",
+          "message": "docs: set the sample ZMQ config to one endpoint"
+        },
+        {
+          "sha": "8cb6053fccbf2eb2575d5d30cc31be8852879f38",
+          "message": "docs: record the 0.3.0-beta.7 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.8",
+      "tagMessage": "v0.3.0-beta.8"
+    },
+    "v0.3.0-beta.7": {
+      "base": "v0.3.0-beta.6",
+      "head": "v0.3.0-beta.7",
+      "commit": "2337448a471c57caadda4bbd1e08ac0364b8c1ee",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2337448a471c57caadda4bbd1e08ac0364b8c1ee",
+          "message": "docs: manifest and checksums for 0.3.0-beta.7"
+        },
+        {
+          "sha": "2111cec4fb1ee80b1b04c61d6dd5e3ac94efb13f",
+          "message": "chore: lock blvm-node 0.1.105"
+        },
+        {
+          "sha": "80192fc6ab5ae845bc2f8492b430ec23de5352d2",
+          "message": "chore(release): standardize GUI pinentry signing for ceremonies"
+        },
+        {
+          "sha": "ae11f324899e7c327762c114466fe8cd99c461e3",
+          "message": "docs: record the 0.3.0-beta.6 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.7",
+      "tagMessage": "v0.3.0-beta.7"
+    },
+    "v0.3.0-beta.6": {
+      "base": "v0.3.0-beta.5",
+      "head": "v0.3.0-beta.6",
+      "commit": "992c3437b465626e7c27fe638a381358caa2ed9e",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "992c3437b465626e7c27fe638a381358caa2ed9e",
+          "message": "docs: manifest and checksums for 0.3.0-beta.6"
+        },
+        {
+          "sha": "87790ed51726295a8daad4b5371174d4916dddfe",
+          "message": "chore: lock blvm-node 0.1.104 and blvm-primitives 0.1.39"
+        },
+        {
+          "sha": "2222b6f930f1fd50656d79c1e4b5dd31c1aee61f",
+          "message": "docs: record the 0.3.0-beta.5 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.6",
+      "tagMessage": "BLVM 0.3.0-beta.6\n\nNode 0.1.104 Landlock spawn fix. Annotated, not signed."
+    },
+    "v0.3.0-beta.5": {
+      "base": "v0.3.0-beta.4",
+      "head": "v0.3.0-beta.5",
+      "commit": "6d3368be3952440fd718ef55ec6844b95025ccce",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "6d3368be3952440fd718ef55ec6844b95025ccce",
+          "message": "docs: manifest and checksums for 0.3.0-beta.5"
+        },
+        {
+          "sha": "f043b00560dad4b56f5fbe3c1c0e307150510a63",
+          "message": "chore: lock blvm-consensus 0.1.86 and blvm-node 0.1.103"
+        },
+        {
+          "sha": "28def0c1294b485bd1efaee17a91a8cfe95b759e",
+          "message": "docs: record the 0.3.0-beta.4 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.5",
+      "tagMessage": "BLVM 0.3.0-beta.5\n\nNode 0.1.103 and consensus 0.1.86. Annotated, not signed."
+    },
+    "v0.3.0-beta.4": {
+      "base": "v0.3.0-beta.3",
+      "head": "v0.3.0-beta.4",
+      "commit": "90f4849941861ccd9fb1bb6a89f7e364d4dc3a39",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "90f4849941861ccd9fb1bb6a89f7e364d4dc3a39",
+          "message": "docs: manifest and checksums for 0.3.0-beta.4"
+        },
+        {
+          "sha": "66cb5b7c66116610e53e158982f1decf16497669",
+          "message": "chore: lock blvm-consensus 0.1.85"
+        },
+        {
+          "sha": "f32a5b72a4698bbdca2b76ad01798f65aba37a57",
+          "message": "ci: exercise the pinned supply-chain workflow"
+        },
+        {
+          "sha": "b6c2727f59716cec6c634b045c86cadfe3e23e02",
+          "message": "ci: run the pinned supply-chain check"
+        },
+        {
+          "sha": "5648313932b2a78dfcca95d5b46e810f5302c5d8",
+          "message": "ci: pin cargo-deny and cargo-semver-checks to Rust 1.91"
+        },
+        {
+          "sha": "7e721ea9778e77e47ddaacf8af9842e8449d8c7c",
+          "message": "docs: record the 0.3.0-beta.3 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.4",
+      "tagMessage": ""
+    },
+    "v0.3.0-beta.3": {
+      "base": "v0.3.0-beta.2",
+      "head": "v0.3.0-beta.3",
+      "commit": "39971abda5e89169e24ddb4025582be5069b22c9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "39971abda5e89169e24ddb4025582be5069b22c9",
+          "message": "docs: manifest and checksums for 0.3.0-beta.3"
+        },
+        {
+          "sha": "8975c19cc14dbb640fa0b992e03ad38d243aff7e",
+          "message": "chore: lock blvm-node 0.1.102 and blvm-sdk 0.1.27"
+        },
+        {
+          "sha": "4c5ae8892f7c47aa9d7bdf8c111667c202845801",
+          "message": "docs: record the 0.3.0-beta.2 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.3",
+      "tagMessage": "BLVM 0.3.0-beta.3"
+    },
+    "v0.3.0-beta.2": {
+      "base": "v0.3.0-beta.1",
+      "head": "v0.3.0-beta.2",
+      "commit": "aafe5b594670bb3f26f84447f5fd39ec2cd28f77",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "aafe5b594670bb3f26f84447f5fd39ec2cd28f77",
+          "message": "docs: manifest and checksums for 0.3.0-beta.2"
+        },
+        {
+          "sha": "003e217f326cea6e81e36717a784d341cb10ac05",
+          "message": "chore: lock blvm-node 0.1.101"
+        },
+        {
+          "sha": "4e3fe5746c8d2e20eb305e95f42566f54428e963",
+          "message": "docs: record the 0.3.0-beta.1 release notes"
+        }
+      ],
+      "taggedCommit": "docs: manifest and checksums for 0.3.0-beta.2",
+      "tagMessage": "BLVM 0.3.0-beta.2"
+    },
+    "v0.3.0-beta.1": {
+      "base": "v0.2.0-beta.2",
+      "head": "v0.3.0-beta.1",
+      "commit": "65f5d39bdd5692aaa2ffa7d250347dea3cd3eeec",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "65f5d39bdd5692aaa2ffa7d250347dea3cd3eeec",
+          "message": "docs: record the 0.3.0-beta.1 manifest and minimal checksum"
+        },
+        {
+          "sha": "bf06ac407f88d90c2359e6aaafb298c238ca0d8f",
+          "message": "chore(blvm): lock blvm-node 0.1.100"
+        },
+        {
+          "sha": "d817cf12c52744b9eea8e493fb22bcfdd1618cda",
+          "message": "fix(blvm): notify from the release lock and pack the unit everywhere"
+        },
+        {
+          "sha": "2879b667a551a1de9b096306f3b0208e126b56da",
+          "message": "docs(blvm): say the arm64 deb is the binary only"
+        },
+        {
+          "sha": "564219603485e971633fed89f86a59e2fa3ccdfc",
+          "message": "style(blvm): drop the blank lines rustfmt rejects"
+        },
+        {
+          "sha": "7b9ba14cd158e94f2d3dbbd4a0fd7242b28ff344",
+          "message": "style(blvm): collapse the cookie-auth guard"
+        },
+        {
+          "sha": "2e60767877b8c07ec47b6d579bb5603415799a2f",
+          "message": "docs(blvm): describe the disabled unit and the image data directory"
+        },
+        {
+          "sha": "9be7c4086cbdee5d94db401fe72a4239941875ee",
+          "message": "fix(blvm): document the single prune window and accept transport aliases"
+        },
+        {
+          "sha": "9b3aa4fe322fff70a21e7c2f71ada13d1744fd3b",
+          "message": "fix(blvm): ship a disabled systemd unit with the packages"
+        },
+        {
+          "sha": "6f8a8abd11876951034836599079a543d76d87ba",
+          "message": "docs(registry): describe blvm-governance as an optional webhook"
+        },
+        {
+          "sha": "af7898b40fd6d3f4ce20751c88d82f8da497df2b",
+          "message": "docs: record the 0.2.0-beta.2 release notes"
+        }
+      ],
+      "taggedCommit": "docs: record the 0.3.0-beta.1 manifest and minimal checksum",
+      "tagMessage": "v0.3.0-beta.1"
+    },
+    "v0.2.0-beta.2": {
+      "base": "v0.1.81",
+      "head": "v0.2.0-beta.2",
+      "commit": "929bef3a72bba3c83329ec0ec562dab595f6664c",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "929bef3a72bba3c83329ec0ec562dab595f6664c",
+          "message": "docs: sign the 0.2.0-beta.2 minimal binary"
+        },
+        {
+          "sha": "01058e519f342ef53d0e605a68a8e291dd8d95e9",
+          "message": "chore(blvm): lock the published crate stack [skip_release] [skip_docker]"
+        },
+        {
+          "sha": "2e4b35e4a92dc53e17244b2424c84514adac8e8e",
+          "message": "fix(blvm): clear the main clippy, config, and libz-sys failures"
+        },
+        {
+          "sha": "c9bb0d9cc210ff2e15bbd4408536e1b95c21cb09",
+          "message": "ci: check published release notes and refuse a crate tag"
+        },
+        {
+          "sha": "0961e6133227232805417be44e2bc19fa010b326",
+          "message": "docs: accumulate release notes from the previous tag"
+        },
+        {
+          "sha": "9b93aad6b61268df771ef9390bcf6a2efbd81b39",
+          "message": "fix(blvm): pin quinn-proto 0.11.19 on main"
+        },
+        {
+          "sha": "296d0a8b003f266406f6d2c7a8d39dc82c1a782f",
+          "message": "docs: name the supported beta line"
+        },
+        {
+          "sha": "14bf908e08921aeafd256510e9f63235062bc814",
+          "message": "docs: keep the beta checksum file with its signature"
+        },
+        {
+          "sha": "274beb3919addab5d0b79215ccc1ec578bc98036",
+          "message": "docs: sign the 0.2.0-beta.1 checksums"
+        },
+        {
+          "sha": "e065d801988b17420603c7970bf2bdb594622631",
+          "message": "docs: publish the signed advisory record"
+        },
+        {
+          "sha": "b9ddef5a50768a0223fa9ab4331c0e5243fc2047",
+          "message": "docs: publish the security reporting key"
+        },
+        {
+          "sha": "c3ece33a179d6f6fa102e2e272647d0a91c62338",
+          "message": "ci(blvm): accept cargo-deny 0.20 advisory fields"
+        },
+        {
+          "sha": "5a4498bae2209d2de32c99d274c5c07e1340d3ad",
+          "message": "fix(blvm): lock the node that publishes minimal"
+        },
+        {
+          "sha": "d5f19145b2df4379e06eaad5436c46b6c8c766b3",
+          "message": "fix(blvm): start from the local profile and list the catalog"
+        },
+        {
+          "sha": "f4c35587bf2f2f0a7d5f023345cf1cba078a0a7d",
+          "message": "fix(blvm): keep the release checks with the published release"
+        },
+        {
+          "sha": "dd014d62ee8bc71f8331f5d5f973136fec8e5921",
+          "message": "chore: drop the retired script-history module from the registry"
+        },
+        {
+          "sha": "3664c38775990548282d3b36cc4fa225db02994f",
+          "message": "ci(blvm): build the minimal archives only for the final release"
+        },
+        {
+          "sha": "5f5b400d308f1768fa7d832b06030aa4f3739e31",
+          "message": "ci(blvm): pack one minimal archive per platform"
+        },
+        {
+          "sha": "d273e06d3aff8dd5dfa830179a0789348eaa389b",
+          "message": "docs(blvm): list the module-boundary advisories in the dry-run notes"
+        },
+        {
+          "sha": "5119d920715e63cfd90ef3d9a89eee7f96fb4a89",
+          "message": "docs(blvm): list the compact-filter crash in the dry-run notes"
+        },
+        {
+          "sha": "2818a21d71b051d7bfc377cba1b8b0a02297d3bd",
+          "message": "docs(blvm): record the minimal-build audit surface"
+        },
+        {
+          "sha": "790dd7dc6d2d2301b27d03315795c6e3153ae2a8",
+          "message": "fix(blvm): copy advisory ids into the beta release notes"
+        },
+        {
+          "sha": "9b323797a3e14a5c482b34db8618d80aed30d923",
+          "message": "docs(blvm): add the reporting policy and the 0.2.0-beta.1 dry run"
+        },
+        {
+          "sha": "4755275919d30256836b09d9e5c96437237d1327",
+          "message": "feat(blvm): ship blvm-minimal in the release"
+        },
+        {
+          "sha": "a690958711eb07c9b48a627dabb13684bb57ea2a",
+          "message": "feat(blvm): keep assume-valid off the minimal profile"
+        },
+        {
+          "sha": "37d5ea39c661c8ff3f4385c602cf86fa6311d34b",
+          "message": "chore(blvm): bring the release scripts up to the beta tools"
+        },
+        {
+          "sha": "98d2ed5d8f3c9aa320b36361bd763b5e7a5b853c",
+          "message": "fix(blvm): compare getblockcount across the three release artifacts"
+        },
+        {
+          "sha": "d97e18f6295b0f27721904cc4295c0bb6a12f3f0",
+          "message": "fix(blvm): do not report artifact parity before the RPC comparison"
+        },
+        {
+          "sha": "bee45213d6a77ce46e8c870358657f73a02cd19b",
+          "message": "ci(blvm): check commits, advisories, and the release dry run"
+        },
+        {
+          "sha": "cc95e06fa89a8cb5095c96b2272278202beb2b8e",
+          "message": "build(blvm): add the minimal feature set"
+        }
+      ],
+      "taggedCommit": "docs: sign the 0.2.0-beta.2 minimal binary",
+      "tagMessage": "v0.2.0-beta.2"
+    },
+    "v0.1.81": {
+      "base": "v0.1.80",
+      "head": "v0.1.81",
+      "commit": "38ed36753877acd031f927f566caafed8f982fc9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "38ed36753877acd031f927f566caafed8f982fc9",
+          "message": "fix(blvm): lock the node that builds on Windows"
+        },
+        {
+          "sha": "bc07bd2b3f252947ebeea162331f852b458d8334",
+          "message": "fix(blvm): collapse the clippy 1.91 ifs"
+        },
+        {
+          "sha": "3588aa99acae124c2cecc593e0839339e3587532",
+          "message": "fix(blvm): lock the node that left hickory 0.25"
+        },
+        {
+          "sha": "442b7761d2c07dc2ba1bc7a8cf7a5cf1424ae8ed",
+          "message": "docs(blvm): publish the vulnerability reporting policy"
+        },
+        {
+          "sha": "ac7d15678e3274c6871bd65c2733ca3ac73f482c",
+          "message": "test(blvm): reject unknown networks and a missing versions file"
+        },
+        {
+          "sha": "a097b6fd1c346c4995544984362e0956a134a074",
+          "message": "ci(release): ship aarch64 packages and the NixOS flake"
+        },
+        {
+          "sha": "d7741e325bd8e82a389da5249e5f05da52b363f8",
+          "message": "docs: mark release attestation as Designed"
+        }
+      ],
+      "taggedCommit": "fix(blvm): lock the node that builds on Windows",
+      "tagMessage": "Release v0.1.81"
+    },
+    "v0.1.80": {
+      "base": "v0.1.79",
+      "head": "v0.1.80",
+      "commit": "c33f405042c824e6d151b286a156c3283ff0a915",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "c33f405042c824e6d151b286a156c3283ff0a915",
+          "message": "chore(blvm): lock the crates published for this release"
+        }
+      ],
+      "taggedCommit": "chore(blvm): lock the crates published for this release",
+      "tagMessage": "Release v0.1.80"
+    },
+    "v0.1.79": {
+      "base": "v0.1.78",
+      "head": "v0.1.79",
+      "commit": "c911353d428731dbc7fc2319096425ea0612360a",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "c911353d428731dbc7fc2319096425ea0612360a",
+          "message": "chore(blvm): lock the published consensus, node, protocol, and secp crates"
+        },
+        {
+          "sha": "f287b3be35cf63dae5309c982a52c3e1c5435ca2",
+          "message": "docs: fail the release hash check and name the workflows that exist"
+        },
+        {
+          "sha": "55d54da410c6a1cbd50bbec4253d2ff1109a2810",
+          "message": "Compile CUDA kernels into the release binary without linking libcudart."
+        },
+        {
+          "sha": "627a929374937b4ee64ab83eea1163306df74021",
+          "message": "test(blvm): refuse a release whose default modules will not install"
+        }
+      ],
+      "taggedCommit": "chore(blvm): lock the published consensus, node, protocol, and secp crates",
+      "tagMessage": "Release v0.1.79"
+    },
+    "v0.1.78": {
+      "base": "v0.1.77",
+      "head": "v0.1.78",
+      "commit": "202c7f9e365abfc5b723ea6820a1bc22c45ea2e9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "202c7f9e365abfc5b723ea6820a1bc22c45ea2e9",
+          "message": "fix(blvm): load miniscript on a fresh website install"
+        }
+      ],
+      "taggedCommit": "fix(blvm): load miniscript on a fresh website install",
+      "tagMessage": "Release v0.1.78"
+    },
+    "v0.1.77": {
+      "base": "v0.1.76",
+      "head": "v0.1.77",
+      "commit": "1dfb8871274646138c3751ed43fcaea60c09fc0a",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "1dfb8871274646138c3751ed43fcaea60c09fc0a",
+          "message": "fix(blvm): resolve the release feature list to the heed3 default"
+        },
+        {
+          "sha": "789edcb8d18d18f896ae4bc7f2e09e3e419796fa",
+          "message": "fix(blvm): inline the feature-gated format arguments"
+        },
+        {
+          "sha": "823e023fb69a7845f698a963c7c0d67252d75711",
+          "message": "fix(blvm): test BIP158 clearing from the node's default"
+        },
+        {
+          "sha": "e6fe7200c5dc5c250e2b6313dd9bee8d8537410f",
+          "message": "fix(blvm): inline the format arguments clippy rejects"
+        },
+        {
+          "sha": "74a0eb720a7cb2ec54d5ee7d6c6f34ed5dd8fb5a",
+          "message": "style(blvm): format the config writer the way CI rustfmt wants"
+        },
+        {
+          "sha": "cb96064eb849dfa61739a6b042dbbb2a0e138922",
+          "message": "ci(release): pin Cargo.lock to node 0.1.89, sdk 0.1.21, and protocol 0.1.44"
+        },
+        {
+          "sha": "4fe0f7e14047dd1362b21ef5730c5bb37b25a3a1",
+          "message": "feat(blvm): pin blvm-index in the default module set"
+        },
+        {
+          "sha": "3771ecceb9b0de1c60263464bfac93e0612999b3",
+          "message": "Default the release build to heed3 only."
+        },
+        {
+          "sha": "903b7aab9351cfd717cc58e328d386cde7b14793",
+          "message": "Drop blvm-fibre from the module registry until downloads exist."
+        },
+        {
+          "sha": "e013987122023d81d8ad9a525dce0fcb1c0616fd",
+          "message": "fix(blvm): refuse a missing named config and replace the file on write"
+        },
+        {
+          "sha": "89c23a6f198e96e02854c04f95f22e811c2ab4ac",
+          "message": "Lock the data directory and check stored blocks before the node serves."
+        },
+        {
+          "sha": "1c3cbd1e41efd8b3954e02af20e10faa9d22cc29",
+          "message": "fix(blvm): refuse stratum flags when the binary has no stratum feature"
+        },
+        {
+          "sha": "cbe91500baabcf11caaa60bee04789892b859940",
+          "message": "Seed the checked mainnet assume-valid hash from the binary overlay."
+        },
+        {
+          "sha": "45cca791ca27e4f0da997f2960f1df8abab51557",
+          "message": "Pin miniscript, zmq, and the wallet index in the example config."
+        },
+        {
+          "sha": "e03b1671d119dba3b33a0463be2fb099dd9b448a",
+          "message": "Load the wallet index and payment modules by default."
+        },
+        {
+          "sha": "d6bfa7e081be5c2418912c386d9744eb2f00ee26",
+          "message": "fix(blvm): wire testnet4 and the runtime feature flags"
+        },
+        {
+          "sha": "380bb4b30c219891b3cd30cb8c20affd7089be0f",
+          "message": "chore(blvm): pass the ibd-dev feature through and stop jemalloc retain [skip ci]"
+        },
+        {
+          "sha": "8506e962d029bca1f21a09da7b708291f972277b",
+          "message": "peel: jemalloc production path, worker_threads=4, ignore local ELF (S1+S9)"
+        }
+      ],
+      "taggedCommit": "fix(blvm): resolve the release feature list to the heed3 default",
+      "tagMessage": "Release v0.1.77"
+    },
+    "v0.1.76": {
+      "base": "v0.1.75",
+      "head": "v0.1.76",
+      "commit": "0449603ad993ccf7fcd18868e5aef2482a57d256",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "0449603ad993ccf7fcd18868e5aef2482a57d256",
+          "message": "Drop blvm-fibre from the module registry until downloads exist."
+        }
+      ],
+      "taggedCommit": "Drop blvm-fibre from the module registry until downloads exist.",
+      "tagMessage": "Release v0.1.76"
+    },
+    "v0.1.75": {
+      "base": "v0.1.74",
+      "head": "v0.1.75",
+      "commit": "3d39da0adb77ff755ff32dd9a0f00dfc539e09b2",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "3d39da0adb77ff755ff32dd9a0f00dfc539e09b2",
+          "message": "ci(release): pin Cargo.lock to consensus 0.1.76, node 0.1.87, and primitives 0.1.32"
+        }
+      ],
+      "taggedCommit": "ci(release): pin Cargo.lock to consensus 0.1.76, node 0.1.87, and primitives 0.1.32",
+      "tagMessage": "Release v0.1.75"
+    },
+    "v0.1.74": {
+      "base": "v0.1.73",
+      "head": "v0.1.74",
+      "commit": "bbd0c1ccf7ba85847fe0fa2d6fbcbbb7c4c156d9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "bbd0c1ccf7ba85847fe0fa2d6fbcbbb7c4c156d9",
+          "message": "docs: point operator links at the documentation host"
+        }
+      ],
+      "taggedCommit": "docs: point operator links at the documentation host",
+      "tagMessage": "Release v0.1.74"
+    },
+    "v0.1.73": {
+      "base": "v0.1.72",
+      "head": "v0.1.73",
+      "commit": "e37dee1d09e63a92703a87db5ae809cdf7f705de",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e37dee1d09e63a92703a87db5ae809cdf7f705de",
+          "message": "ci(release): pin Cargo.lock to consensus 0.1.75, node 0.1.84, and primitives 0.1.31"
+        },
+        {
+          "sha": "a88f86c2f39deb2d285d66b4f10f3bec59f979c6",
+          "message": "Bring the module pins and CLI feature writes from dens-keep-wip onto main."
+        },
+        {
+          "sha": "85559abd06fd46a46185abc1de7c5d0b7ca5c1f2",
+          "message": "Seed the checked mainnet assume-valid hash from the binary overlay."
+        }
+      ],
+      "taggedCommit": "ci(release): pin Cargo.lock to consensus 0.1.75, node 0.1.84, and primitives 0.1.31",
+      "tagMessage": "Release v0.1.73"
+    },
+    "v0.1.72": {
+      "base": "v0.1.71",
+      "head": "v0.1.72",
+      "commit": "8b9e2b82511ddfc8427c524abfd9cbce672874b3",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "8b9e2b82511ddfc8427c524abfd9cbce672874b3",
+          "message": "ci(release): pin Cargo.lock to consensus 0.1.73"
+        }
+      ],
+      "taggedCommit": "ci(release): pin Cargo.lock to consensus 0.1.73",
+      "tagMessage": "Release v0.1.72"
+    },
+    "v0.1.71": {
+      "base": "v0.1.70",
+      "head": "v0.1.71",
+      "commit": "50c64a6ff9764abdf8b5b0d4c43cabdc7f0e7434",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "50c64a6ff9764abdf8b5b0d4c43cabdc7f0e7434",
+          "message": "ci(audit): ignore wasmtime RUSTSEC-2026-0424 until the SDK pin moves"
+        },
+        {
+          "sha": "59eedba9d7430baca9eb576f82d7f6724aaa9553",
+          "message": "ci(release): pin Cargo.lock to secp 0.1.14, consensus 0.1.72, and node 0.1.83"
+        }
+      ],
+      "taggedCommit": "ci(audit): ignore wasmtime RUSTSEC-2026-0424 until the SDK pin moves",
+      "tagMessage": "Release v0.1.71"
+    },
+    "v0.1.70": {
+      "base": "v0.1.69",
+      "head": "v0.1.70",
+      "commit": "97b3ffb997e7524f59b9c19cdef72fdcdb9ed0ac",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "97b3ffb997e7524f59b9c19cdef72fdcdb9ed0ac",
+          "message": "ci(release): pin Cargo.lock to consensus 0.1.71 and node 0.1.81"
+        }
+      ],
+      "taggedCommit": "ci(release): pin Cargo.lock to consensus 0.1.71 and node 0.1.81",
+      "tagMessage": "Release v0.1.70"
+    },
+    "v0.1.69": {
+      "base": "v0.1.68",
+      "head": "v0.1.69",
+      "commit": "e70a13fab17175644298b7fa6e8805250516de57",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e70a13fab17175644298b7fa6e8805250516de57",
+          "message": "ci(release): pin Cargo.lock to the published crate set"
+        },
+        {
+          "sha": "a76ba42357b1b4519bfe17cb4e29f6ebc378d297",
+          "message": "ci: pin runner-disk-guard to rust-ci d85c57b (fail-fast guard)"
+        },
+        {
+          "sha": "6c9b8e4ee9e63a6dfac617c017c2e5175ae3f650",
+          "message": "ci: pin the release actions, build with --locked, and attest the binaries"
+        },
+        {
+          "sha": "1e85f816204a93bf61b85e13a297425b8b6ac2b1",
+          "message": "ci: run runner-disk-guard as the first step of every self-hosted build job"
+        }
+      ],
+      "taggedCommit": "ci(release): pin Cargo.lock to the published crate set",
+      "tagMessage": "Release v0.1.69"
+    },
+    "v0.1.68": {
+      "base": "v0.1.67",
+      "head": "v0.1.68",
+      "commit": "f764b2c60a7b08d43b6b6dc48b0e16a0e1fb7a84",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "c730ff060086493baa58a865d07cf1d575f6eed5",
+          "message": "ci: set BLVM_SECP256K1_NO_GPU on bundle, nightly and prerelease packaging steps"
+        },
+        {
+          "sha": "dd22d73b1f1cd8cf008499332c3422caff064ff1",
+          "message": "ci: leave the package step's NO_GPU to blvm#10"
+        },
+        {
+          "sha": "25f080f320e55eb476107e4954e8f519cdb22210",
+          "message": "ci: build every Linux binary with BLVM_SECP256K1_NO_GPU=1"
+        },
+        {
+          "sha": "32a94820b130a2156c92c2cd066202e2014b84a2",
+          "message": "ci: stop teardown and test cleanup from deleting concurrent runs' build dirs."
+        },
+        {
+          "sha": "170fee2f401863bb646984864e463aa3ddab5064",
+          "message": "ci(release): test every feature except secp-gpu, which needs CUDA."
+        },
+        {
+          "sha": "5f2e96cd94302016e27e88cbe44ce91c63ce8892",
+          "message": "ci(release): make the release and prerelease test gates fail when cargo fails."
+        }
+      ],
+      "taggedCommit": "Merge pull request #9 from BTCDecoded/ci/release-test-gate-pipefail",
+      "tagMessage": "Release v0.1.68"
+    },
+    "v0.1.67": {
+      "base": "v0.1.66",
+      "head": "v0.1.67",
+      "commit": "4bf2d067cf34f0adbbe327bda2fb58fb3c8396f3",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "4bf2d067cf34f0adbbe327bda2fb58fb3c8396f3",
+          "message": "fix(release): link protocol 0.1.36"
+        }
+      ],
+      "taggedCommit": "fix(release): link protocol 0.1.36",
+      "tagMessage": "Release v0.1.67"
+    },
+    "v0.1.66": {
+      "base": "v0.1.65",
+      "head": "v0.1.66",
+      "commit": "8948af62cd4c9d28b2acbbc63d1fc80d5ea51871",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "8948af62cd4c9d28b2acbbc63d1fc80d5ea51871",
+          "message": "fix(release): build the Linux binaries without libcudart"
+        },
+        {
+          "sha": "7bdb1c2fc0e506c4c80b67b832340a07e22c5ad5",
+          "message": "fix(release): link consensus 0.1.68 and node 0.1.76, and exit when the config file is bad"
+        }
+      ],
+      "taggedCommit": "fix(release): build the Linux binaries without libcudart",
+      "tagMessage": "Release v0.1.66"
+    },
+    "v0.1.65": {
+      "base": "v0.1.64",
+      "head": "v0.1.65",
+      "commit": "19da7201787402cc0f8c2a7ff3d677db5c29108b",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "19da7201787402cc0f8c2a7ff3d677db5c29108b",
+          "message": "fix(release): link consensus 0.1.67 and keep a hashless assume-valid height from skipping scripts"
+        }
+      ],
+      "taggedCommit": "fix(release): link consensus 0.1.67 and keep a hashless assume-valid height from skipping scripts",
+      "tagMessage": "Release v0.1.65"
+    },
+    "v0.1.64": {
+      "base": "v0.1.63",
+      "head": "v0.1.64",
+      "commit": "d3d50ab19f0b727a828e0b57b32a522c5c8ac471",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "d3d50ab19f0b727a828e0b57b32a522c5c8ac471",
+          "message": "fix(release): clear the cargo audit gate for the binary"
+        },
+        {
+          "sha": "c516b77692abc8afd0e2ab0c5f29c850d65a00ca",
+          "message": "chore(release): link consensus 0.1.66, protocol 0.1.35, and node 0.1.75"
+        },
+        {
+          "sha": "002d2ecf45a396ab0925b1953d971dee2d57a96e",
+          "message": "fix(release): title every blvm release blvm <tag> [skip ci]"
+        }
+      ],
+      "taggedCommit": "fix(release): clear the cargo audit gate for the binary",
+      "tagMessage": "Release v0.1.64"
+    },
+    "v0.1.63": {
+      "base": "v0.1.62",
+      "head": "v0.1.63",
+      "commit": "10cc901cf8ddbcfcd8ab6f1bf08f31d0e473ce0f",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "10cc901cf8ddbcfcd8ab6f1bf08f31d0e473ce0f",
+          "message": "fix(release): name the linked crate versions and upload each checksum once"
+        }
+      ],
+      "taggedCommit": "fix(release): name the linked crate versions and upload each checksum once",
+      "tagMessage": "Release v0.1.63"
+    },
+    "v0.1.62": {
+      "base": "v0.1.61",
+      "head": "v0.1.62",
+      "commit": "451e7a2fa73ceb1c9115ef8e7b413ef2ffa61d6b",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "451e7a2fa73ceb1c9115ef8e7b413ef2ffa61d6b",
+          "message": "ci(release): keep packaging when Windows sdk experimental does not build"
+        },
+        {
+          "sha": "3c1f7e636d818b9111a414eed1949daf30164f5d",
+          "message": "ci(release): package blvm when the Windows sdk build fails"
+        },
+        {
+          "sha": "d8e21d4a7d0494b431bbc292393ec6ead9b7394a",
+          "message": "ci(release): leave blvm-commons off the lockfile step"
+        },
+        {
+          "sha": "8d2df35ccc47e4de35013b6ecf771c34c60c7f70",
+          "message": "ci(release): write a lockfile for crates that do not commit one"
+        },
+        {
+          "sha": "3dbfef4302475b33f1a980d8a025bc4a2f390e28",
+          "message": "ci(release): lock crates.io versions after the workspace reset"
+        }
+      ],
+      "taggedCommit": "ci(release): keep packaging when Windows sdk experimental does not build",
+      "tagMessage": ""
+    },
+    "v0.1.61": {
+      "base": "v0.1.60",
+      "head": "v0.1.61",
+      "commit": "2b62f4cbd323b8c81b20d7698f88d2b56fa9f701",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2b62f4cbd323b8c81b20d7698f88d2b56fa9f701",
+          "message": "fix(deps): lock blvm-protocol 0.1.32 for primitives 0.1.27"
+        },
+        {
+          "sha": "909914add678700efb5f1246d92776ffd7fb9b47",
+          "message": "fix(deps): lock blvm-primitives 0.1.27 for consensus 0.1.60"
+        },
+        {
+          "sha": "8d233fc3af8a90255ecc62852efa844e4a172df4",
+          "message": "fix(deps): take rustls 0.23.46, wasmtime 36.0.18, and consensus 0.1.60"
+        }
+      ],
+      "taggedCommit": "fix(deps): lock blvm-protocol 0.1.32 for primitives 0.1.27",
+      "tagMessage": "Release v0.1.61"
+    },
+    "v0.1.60": {
+      "base": "v0.1.59",
+      "head": "v0.1.60",
+      "commit": "562beb33dfbe76b09e12dade355aaf7ce8d9f147",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "ci: run the marketing-site dispatch on the self-hosted builder",
+      "tagMessage": "Release v0.1.60"
+    },
+    "v0.1.59": {
+      "base": "v0.1.58",
+      "head": "v0.1.59",
+      "commit": "562beb33dfbe76b09e12dade355aaf7ce8d9f147",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "ci: run the marketing-site dispatch on the self-hosted builder",
+      "tagMessage": "Release v0.1.59"
+    },
+    "v0.1.58": {
+      "base": "v0.1.57",
+      "head": "v0.1.58",
+      "commit": "562beb33dfbe76b09e12dade355aaf7ce8d9f147",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "562beb33dfbe76b09e12dade355aaf7ce8d9f147",
+          "message": "ci: run the marketing-site dispatch on the self-hosted builder"
+        }
+      ],
+      "taggedCommit": "ci: run the marketing-site dispatch on the self-hosted builder",
+      "tagMessage": "Release v0.1.58"
+    },
+    "v0.1.57": {
+      "base": "v0.1.56",
+      "head": "v0.1.57",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.57"
+    },
+    "v0.1.56": {
+      "base": "v0.1.55",
+      "head": "v0.1.56",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.56"
+    },
+    "v0.1.55": {
+      "base": "v0.1.54",
+      "head": "v0.1.55",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.55"
+    },
+    "v0.1.54": {
+      "base": "v0.1.53",
+      "head": "v0.1.54",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.54"
+    },
+    "v0.1.53": {
+      "base": "v0.1.52",
+      "head": "v0.1.53",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.53"
+    },
+    "v0.1.52": {
+      "base": "v0.1.51",
+      "head": "v0.1.52",
+      "commit": "e418c608f14fc49d57e983ec563e7093e797dc45",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "e418c608f14fc49d57e983ec563e7093e797dc45",
+          "message": "fix(deps): build the release against the published testnet4 crates"
+        },
+        {
+          "sha": "274d08f865a59ed91c4446e4e3a9e45eae0eb169",
+          "message": "feat(blvm): accept testnet4 on the command line"
+        }
+      ],
+      "taggedCommit": "fix(deps): build the release against the published testnet4 crates",
+      "tagMessage": "Release v0.1.52"
+    },
+    "v0.1.51": {
+      "base": "v0.1.50",
+      "head": "v0.1.51",
+      "commit": "553d915261f4d76f71d0582cc3a32f7074aaebb3",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published consensus chain",
+      "tagMessage": "Release v0.1.51"
+    },
+    "v0.1.50": {
+      "base": "v0.1.49",
+      "head": "v0.1.50",
+      "commit": "553d915261f4d76f71d0582cc3a32f7074aaebb3",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(deps): build the release against the published consensus chain",
+      "tagMessage": "Release v0.1.50"
+    },
+    "v0.1.49": {
+      "base": "v0.1.48",
+      "head": "v0.1.49",
+      "commit": "553d915261f4d76f71d0582cc3a32f7074aaebb3",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "553d915261f4d76f71d0582cc3a32f7074aaebb3",
+          "message": "fix(deps): build the release against the published consensus chain"
+        },
+        {
+          "sha": "36471c60d68de519cf242e3d82659cfebfc117ec",
+          "message": "fix(deps): clear the cargo-audit failures blocking release"
+        },
+        {
+          "sha": "506d1b561f5b58f6db488492f9bc7c00968f9304",
+          "message": "peel: jemalloc production path, worker_threads=4, ignore local ELF [skip ci]"
+        },
+        {
+          "sha": "80de692725d4c6c02087b999e8cab1c9a9656858",
+          "message": "Revert \"docs: add internal ADRs, security audit, and reference plans\""
+        },
+        {
+          "sha": "879668d326d1be96e3e326850f681f6bd8a930df",
+          "message": "docs: add internal ADRs, security audit, and reference plans"
+        },
+        {
+          "sha": "bfd1722c83f3aa5affdea1092744856b6567e3e1",
+          "message": "docs(readme): show single consensus layer in architecture tree [skip ci]"
+        },
+        {
+          "sha": "fca2be6480d1931fa96ecd3aad92d68a5fd8b3a5",
+          "message": "docs(readme): add release artifact matrix; drop stale MSRV line [skip ci]"
+        },
+        {
+          "sha": "090971257790a60b8833086507e422310b4310d1",
+          "message": "docs(readme): slim landing page; link install site and blvm-docs [skip ci]"
+        }
+      ],
+      "taggedCommit": "fix(deps): build the release against the published consensus chain",
+      "tagMessage": "Release v0.1.49"
+    },
+    "v0.1.48": {
+      "base": "v0.1.47",
+      "head": "v0.1.48",
+      "commit": "1ef178b9896bfb958a8eee10c639c0970ecaea41",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "feat(release): maximize cross-platform default feature parity",
+      "tagMessage": "Release v0.1.48"
+    },
+    "v0.1.47": {
+      "base": "v0.1.46",
+      "head": "v0.1.47",
+      "commit": "1ef178b9896bfb958a8eee10c639c0970ecaea41",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "1ef178b9896bfb958a8eee10c639c0970ecaea41",
+          "message": "feat(release): maximize cross-platform default feature parity"
+        }
+      ],
+      "taggedCommit": "feat(release): maximize cross-platform default feature parity",
+      "tagMessage": "Release v0.1.47"
+    },
+    "v0.1.46": {
+      "base": "v0.1.45",
+      "head": "v0.1.46",
+      "commit": "9f5d152eaebdfdf56b405249f150536a36ec8ccf",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "9f5d152eaebdfdf56b405249f150536a36ec8ccf",
+          "message": "feat(release): enable heed3 on Windows and Linux aarch64 cross-builds"
+        }
+      ],
+      "taggedCommit": "feat(release): enable heed3 on Windows and Linux aarch64 cross-builds",
+      "tagMessage": "Release v0.1.46"
+    },
+    "v0.1.45": {
+      "base": "v0.1.44",
+      "head": "v0.1.45",
+      "commit": "409d35bb9ab88b61f36bbd503600156ab18dd2c1",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix(security): force quinn-proto 0.11.15 for RUSTSEC-2026-0185",
+      "tagMessage": "Release v0.1.45"
+    },
+    "v0.1.44": {
+      "base": "v0.1.43",
+      "head": "v0.1.44",
+      "commit": "409d35bb9ab88b61f36bbd503600156ab18dd2c1",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "409d35bb9ab88b61f36bbd503600156ab18dd2c1",
+          "message": "fix(security): force quinn-proto 0.11.15 for RUSTSEC-2026-0185"
+        },
+        {
+          "sha": "789cb0389e300abba2a14c5c92e06a7c62e163d3",
+          "message": "fix(cli): graceful shutdown via shared signal receiver"
+        },
+        {
+          "sha": "9a0086b8d585d054afd5f3cf5bd8adbd9655e275",
+          "message": "docs: align CLI RPC default ports in README [skip ci]"
+        }
+      ],
+      "taggedCommit": "fix(security): force quinn-proto 0.11.15 for RUSTSEC-2026-0185",
+      "tagMessage": "Release v0.1.44"
+    },
+    "v0.1.43": {
+      "base": "v0.1.42",
+      "head": "v0.1.43",
+      "commit": "1eee27ff29e082dd5b99211d711b1898e99a7e07",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "fix: address blvm#6 CLI and release onboarding findings",
+      "tagMessage": "Release v0.1.43"
+    },
+    "v0.1.42": {
+      "base": "v0.1.41",
+      "head": "v0.1.42",
+      "commit": "1eee27ff29e082dd5b99211d711b1898e99a7e07",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "1eee27ff29e082dd5b99211d711b1898e99a7e07",
+          "message": "fix: address blvm#6 CLI and release onboarding findings"
+        },
+        {
+          "sha": "864b65f862a6a822373d69a5775ef58cc127ec37",
+          "message": "docs(release): drop \"Bitcoin Low-Level Virtual Machine\" from release copy [skip ci]"
+        }
+      ],
+      "taggedCommit": "fix: address blvm#6 CLI and release onboarding findings",
+      "tagMessage": "Release v0.1.42"
+    },
+    "v0.1.41": {
+      "base": "v0.1.40",
+      "head": "v0.1.41",
+      "commit": "3351160c0c99438ee1355b36fbd68350bf960b49",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "3351160c0c99438ee1355b36fbd68350bf960b49",
+          "message": "fix(config): place mainnet IBD example prune keys under storage.pruning"
+        }
+      ],
+      "taggedCommit": "fix(config): place mainnet IBD example prune keys under storage.pruning",
+      "tagMessage": "Release v0.1.41"
+    },
+    "v0.1.40": {
+      "base": "v0.1.39",
+      "head": "v0.1.40",
+      "commit": "536647f11c489a56656569b0e82225efe3e557f7",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "536647f11c489a56656569b0e82225efe3e557f7",
+          "message": "fix(ci): isolate governance release builds from blvm target dir"
+        },
+        {
+          "sha": "e116c325822b0c16f78a3ea882dc16a520df12e1",
+          "message": "feat(cli): Signet network support and Core-correct default ports"
+        },
+        {
+          "sha": "fafb50e61cb0365fffc2dae9205ce5252c68ed65",
+          "message": "feat(cli): compression defaults, RPC auth, and release CI/docs cleanup [skip ci]"
+        }
+      ],
+      "taggedCommit": "fix(ci): isolate governance release builds from blvm target dir",
+      "tagMessage": "Release v0.1.40"
+    },
+    "v0.1.39": {
+      "base": "v0.1.38",
+      "head": "v0.1.39",
+      "commit": "04444c722bdae083bc07598ed78cc6aad52fa564",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "04444c722bdae083bc07598ed78cc6aad52fa564",
+          "message": "chore: MSRV 1.85, edition 2024, and pin release CI to 1.88.0"
+        }
+      ],
+      "taggedCommit": "chore: MSRV 1.85, edition 2024, and pin release CI to 1.88.0",
+      "tagMessage": "Release v0.1.39"
+    },
+    "v0.1.38": {
+      "base": "v0.1.37",
+      "head": "v0.1.38",
+      "commit": "2372e0fa23e58d5edceb3664597aec86439a7bac",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "docs(config): version-pinned module defaults in example and readmes [skip ci]",
+      "tagMessage": "Release v0.1.38"
+    },
+    "v0.1.37": {
+      "base": "v0.1.36",
+      "head": "v0.1.37",
+      "commit": "2372e0fa23e58d5edceb3664597aec86439a7bac",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2372e0fa23e58d5edceb3664597aec86439a7bac",
+          "message": "docs(config): version-pinned module defaults in example and readmes [skip ci]"
+        }
+      ],
+      "taggedCommit": "docs(config): version-pinned module defaults in example and readmes [skip ci]",
+      "tagMessage": "Release v0.1.37"
+    },
+    "v0.1.36": {
+      "base": "v0.1.35",
+      "head": "v0.1.36",
+      "commit": "cc8cefac8fd3444fd589a78a4368410bd5c90ed3",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "cc8cefac8fd3444fd589a78a4368410bd5c90ed3",
+          "message": "style: cargo fmt on Core migration log line in main.rs"
+        },
+        {
+          "sha": "be5f579f9e0f4579ff6d26eae34abc5880a950e3",
+          "message": "feat(cli): Core drop-in migration flags and storage-aware node startup"
+        }
+      ],
+      "taggedCommit": "style: cargo fmt on Core migration log line in main.rs",
+      "tagMessage": "Release v0.1.36"
+    },
+    "v0.1.35": {
+      "base": "v0.1.34",
+      "head": "v0.1.35",
+      "commit": "95bb56b6959866a2c2ff2662701700baf6e16589",
+      "sameCommit": true,
+      "commits": [],
+      "taggedCommit": "ci: bump GitHub Actions pins on build workflows",
+      "tagMessage": "Release v0.1.35"
+    },
+    "v0.1.34": {
+      "base": "v0.1.33",
+      "head": "v0.1.34",
+      "commit": "95bb56b6959866a2c2ff2662701700baf6e16589",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "95bb56b6959866a2c2ff2662701700baf6e16589",
+          "message": "ci: bump GitHub Actions pins on build workflows"
+        }
+      ],
+      "taggedCommit": "ci: bump GitHub Actions pins on build workflows",
+      "tagMessage": "Release v0.1.34"
+    },
+    "v0.1.33": {
+      "base": "v0.1.32",
+      "head": "v0.1.33",
+      "commit": "2db816ba56c41ee9554ec77b5864b5c57bafa6d1",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2db816ba56c41ee9554ec77b5864b5c57bafa6d1",
+          "message": "chore: ignore local blvm binaries and .hermes.md"
+        },
+        {
+          "sha": "3d246ca5751dbcc02bcf1da5c4a60b924bfd1948",
+          "message": "chore: remove stray symlink and test binary"
+        }
+      ],
+      "taggedCommit": "chore: ignore local blvm binaries and .hermes.md",
+      "tagMessage": "Release v0.1.33"
+    },
+    "v0.1.32": {
+      "base": "v0.1.31",
+      "head": "v0.1.32",
+      "commit": "3ed25e8b9438459160fe9ea58e7169cceaffe26b",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "3ed25e8b9438459160fe9ea58e7169cceaffe26b",
+          "message": "chore: remove Cargo.lock (always resolve latest from crates.io)"
+        },
+        {
+          "sha": "b53099b67836ec748c73f66d580ea4f1e1224106",
+          "message": "Revert \"ci: cargo update blvm-* after patch strip to always pick latest crates.io versions\""
+        },
+        {
+          "sha": "efb806692f5876b6210f82efdfb3d7c687c9cb3b",
+          "message": "ci: cargo update blvm-* after patch strip to always pick latest crates.io versions"
+        },
+        {
+          "sha": "4da93e8bdb540bdc8567af82e9797419d9f6aa8a",
+          "message": "fix(deps): bump blvm-node to 0.1.26 (cross-platform io-uring + file I/O guards)"
+        },
+        {
+          "sha": "1dd453f47842f7e9ffada4825a579dd704b211bb",
+          "message": "fix(deps): bump blvm-node lockfile to 0.1.25 for IBD shutdown API"
+        },
+        {
+          "sha": "c65a741980310d13d5589d09a728c7ef4e60c132",
+          "message": "docs(ibd): raise mainnet parallel chunk sizes in example config"
+        },
+        {
+          "sha": "f12682fbc418d2a4f9259d1e2b349957a2cfa4b0",
+          "message": "ci(release): ship linux-aarch64 binaries for Raspberry Pi 64-bit"
+        },
+        {
+          "sha": "6ad4122375851a3f8f797fdd8d0ead9a52403018",
+          "message": "fix(cli): await IBD watermark flush on SIGTERM/SIGINT shutdown"
+        }
+      ],
+      "taggedCommit": "chore: remove Cargo.lock (always resolve latest from crates.io)",
+      "tagMessage": "Release v0.1.32"
+    },
+    "v0.1.31": {
+      "base": "v0.1.30",
+      "head": "v0.1.31",
+      "commit": "2fee79ee630eb5267fbbebc17283ea87895b3332",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2fee79ee630eb5267fbbebc17283ea87895b3332",
+          "message": "fix(ci): stable fallback when develop crate set is missing on registry"
+        },
+        {
+          "sha": "9f1026dd8a7e4ea6d41888258797e6ac4e7e4be3",
+          "message": "ci: remove Build(dev,shared) step; promote test/clippy/docs to first tier"
+        },
+        {
+          "sha": "cb7a509acc10b63d34b377ec67a0197284af6f6e",
+          "message": "feat(ci): develop channel — nightly binaries and crates.io pre-releases"
+        }
+      ],
+      "taggedCommit": "fix(ci): stable fallback when develop crate set is missing on registry",
+      "tagMessage": "Release v0.1.31"
+    },
+    "v0.1.30": {
+      "base": "v0.1.29",
+      "head": "v0.1.30",
+      "commit": "47a2c5fc474fd984a20f81694692d5b1a5535020",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "47a2c5fc474fd984a20f81694692d5b1a5535020",
+          "message": "fix(cli): network-aware defaults, CoreDataNetwork, and CI action bumps"
+        },
+        {
+          "sha": "c734178c684859568faf00a83f0ee96696667cee",
+          "message": "ci: re-trigger after blvm-node Debug fix publish"
+        },
+        {
+          "sha": "41ada65d88f47e072caa588986b24a798806d9d8",
+          "message": "ci: remove cleanup-runner-disk workflow [no ci]"
+        },
+        {
+          "sha": "2fa1b1b4a7a58f378415b30c1a98751395554110",
+          "message": "ci: remove Build(dev,shared) step; promote test/clippy/docs to first tier"
+        }
+      ],
+      "taggedCommit": "fix(cli): network-aware defaults, CoreDataNetwork, and CI action bumps",
+      "tagMessage": "Release v0.1.30"
+    },
+    "v0.1.29": {
+      "base": "v0.1.28",
+      "head": "v0.1.29",
+      "commit": "c215e65a7f00ba5a18411f9dfa8cece3d5f13c20",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "c215e65a7f00ba5a18411f9dfa8cece3d5f13c20",
+          "message": "fix(ci): unset CC/CXX in clippy/docs so librocksdb-sys builds"
+        },
+        {
+          "sha": "b270548343108039191742eba8c66475bf486031",
+          "message": "docs(blvm): mainnet IBD release path, RPC hints, and script env fix [skip ci]"
+        },
+        {
+          "sha": "540ae9f38f69194ad29776599c09754767b312f0",
+          "message": "chore: remove workspace IBD planning docs from repo"
+        }
+      ],
+      "taggedCommit": "fix(ci): unset CC/CXX in clippy/docs so librocksdb-sys builds",
+      "tagMessage": "Release v0.1.29"
+    },
+    "v0.1.28": {
+      "base": "v0.1.27",
+      "head": "v0.1.28",
+      "commit": "126c2ec6767185058ee68f72f098db7e267af9a7",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "126c2ec6767185058ee68f72f098db7e267af9a7",
+          "message": "docs: add prioritized mainnet IBD UX plan with CI P0 items"
+        },
+        {
+          "sha": "96826f3fbb1836b03fe580f4ea4c86e2c1ba111b",
+          "message": "feat: mainnet IBD onboarding for release users"
+        }
+      ],
+      "taggedCommit": "docs: add prioritized mainnet IBD UX plan with CI P0 items",
+      "tagMessage": "Release v0.1.28"
+    },
+    "v0.1.27": {
+      "base": "v0.1.26",
+      "head": "v0.1.27",
+      "commit": "b566f99ddeb91b231b8d39a52e06cd040a8f85b9",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "b566f99ddeb91b231b8d39a52e06cd040a8f85b9",
+          "message": "ci(release): avoid empty CC/CXX when ccache is absent"
+        },
+        {
+          "sha": "c88fa4670f9eb2ce315ffe04a8484cd0f65ba829",
+          "message": "ci: refresh umbrella workflows and lockfile"
+        },
+        {
+          "sha": "bca23ed1ef613871389c6d7fbd03ca53f980d3db",
+          "message": "docs(ci): clarify release profile guidance in Cargo.toml"
+        },
+        {
+          "sha": "ecf91f96ef50e22a082a5bbc41a9a978c0542d8f",
+          "message": "docs: configuration examples and hierarchy aligned with blvm CLI"
+        }
+      ],
+      "taggedCommit": "ci(release): avoid empty CC/CXX when ccache is absent",
+      "tagMessage": "Release v0.1.27"
+    },
+    "v0.1.26": {
+      "base": "v0.1.25",
+      "head": "v0.1.26",
+      "commit": "c2c6ff8b11c99b3684da5decc608804d49a64618",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "c2c6ff8b11c99b3684da5decc608804d49a64618",
+          "message": "chore(registry): rely on repo-root module.toml in modules.json"
+        }
+      ],
+      "taggedCommit": "chore(registry): rely on repo-root module.toml in modules.json",
+      "tagMessage": "Release v0.1.26"
+    },
+    "v0.1.25": {
+      "base": "v0.1.24",
+      "head": "v0.1.25",
+      "commit": "131b823115d5c6ff2840f2a73c3eb112c00a8ea4",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "131b823115d5c6ff2840f2a73c3eb112c00a8ea4",
+          "message": "fix(registry): point blvm-fibre at standalone module.toml"
+        },
+        {
+          "sha": "605a7429abf1fc861e0ee629c0c83a8a71fa4f4a",
+          "message": "docs: point Stratum section at operator docs, not decoupling plan"
+        }
+      ],
+      "taggedCommit": "fix(registry): point blvm-fibre at standalone module.toml",
+      "tagMessage": "Release v0.1.25"
+    },
+    "v0.1.24": {
+      "base": "v0.1.23",
+      "head": "v0.1.24",
+      "commit": "1acff37c4ddea6c31c390577bc187e7f7623b024",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "1acff37c4ddea6c31c390577bc187e7f7623b024",
+          "message": "chore: drop bllvm.toml.example; remove Stratum decoupling plan mirror"
+        }
+      ],
+      "taggedCommit": "chore: drop bllvm.toml.example; remove Stratum decoupling plan mirror",
+      "tagMessage": "Release v0.1.24"
+    },
+    "v0.1.23": {
+      "base": "v0.1.22",
+      "head": "v0.1.23",
+      "commit": "02cbce119aab10db87f6ddddf75aa718d826960c",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "02cbce119aab10db87f6ddddf75aa718d826960c",
+          "message": "docs: Stratum module-first CONFIGURATION; add decoupling plan mirror"
+        }
+      ],
+      "taggedCommit": "docs: Stratum module-first CONFIGURATION; add decoupling plan mirror",
+      "tagMessage": "Release v0.1.23"
+    },
+    "v0.1.22": {
+      "base": "v0.1.21",
+      "head": "v0.1.22",
+      "commit": "02c1dfe1ac31694369fab6d5b3b7bdc116c5fb99",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "02c1dfe1ac31694369fab6d5b3b7bdc116c5fb99",
+          "message": "ci(release): ship full artifact bundle on GitHub releases; fix GHCR rocks build"
+        }
+      ],
+      "taggedCommit": "ci(release): ship full artifact bundle on GitHub releases; fix GHCR rocks build",
+      "tagMessage": "Release v0.1.22"
+    },
+    "v0.1.21": {
+      "base": "v0.1.20",
+      "head": "v0.1.21",
+      "commit": "9f87abc0b7909959b5c5f40e820b216ed89ba3d5",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "9f87abc0b7909959b5c5f40e820b216ed89ba3d5",
+          "message": "ci(release): derive next patch from max used version"
+        },
+        {
+          "sha": "f8941499571a3bada2b6005427ec543165a7c9a8",
+          "message": "ci: publish GHCR after any successful release; sync lock + modules index"
+        }
+      ],
+      "taggedCommit": "ci(release): derive next patch from max used version",
+      "tagMessage": "Release v0.1.21"
+    },
+    "v0.1.20": {
+      "base": "v0.1.19",
+      "head": "v0.1.20",
+      "commit": "41b97aee39e05c5541073bd41456ae5988ea6de3",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "41b97aee39e05c5541073bd41456ae5988ea6de3",
+          "message": "revert(deps): relax blvm-node semver back to >=0.1, <1"
+        },
+        {
+          "sha": "ef1e60b18a4878b05515ab0ca02e28bf511f2be8",
+          "message": "fix(deps): require blvm-node >=0.1.10 (avoid 0.1.9 / protocol::fibre)"
+        },
+        {
+          "sha": "7b2cb822a0b26a9ef7aa09d094c71a8193ae8ae7",
+          "message": "test(config): include modules table in JSON loading fixture"
+        },
+        {
+          "sha": "5242b01171d99098ba7472e0614684b1e7397cf4",
+          "message": "chore: default-enable governance and document module registry bootstrap"
+        },
+        {
+          "sha": "ff8c31c1c06272ac1667b301b33006da70a11e59",
+          "message": "docs: example modules config with registry_url, miniscript, zmq, marketplace"
+        }
+      ],
+      "taggedCommit": "revert(deps): relax blvm-node semver back to >=0.1, <1",
+      "tagMessage": "Release v0.1.20"
+    },
+    "v0.1.19": {
+      "base": "v0.1.18",
+      "head": "v0.1.19",
+      "commit": "a102c0975e2b7b0d90c6d565a21fe6bc459ee6fa",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "a102c0975e2b7b0d90c6d565a21fe6bc459ee6fa",
+          "message": "fix: bump Docker builder to rust:1.88, simplify modules.json to discovery index"
+        }
+      ],
+      "taggedCommit": "fix: bump Docker builder to rust:1.88, simplify modules.json to discovery index",
+      "tagMessage": "Release v0.1.19"
+    },
+    "v0.1.18": {
+      "base": "v0.1.17",
+      "head": "v0.1.18",
+      "commit": "de8e9748be2649313232ed4ed98b3be7dc845802",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "de8e9748be2649313232ed4ed98b3be7dc845802",
+          "message": "fix: regenerate Cargo.lock after strip-patch-crates-io in docker-ghcr job"
+        }
+      ],
+      "taggedCommit": "fix: regenerate Cargo.lock after strip-patch-crates-io in docker-ghcr job",
+      "tagMessage": "Release v0.1.18"
+    },
+    "v0.1.17": {
+      "base": "v0.1.16",
+      "head": "v0.1.17",
+      "commit": "9b60acb633bdf42ecf69fd65e34c4e14993f75d8",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "9b60acb633bdf42ecf69fd65e34c4e14993f75d8",
+          "message": "chore: sync Cargo.lock after pkcs8 =0.11.0-rc.11 pin"
+        }
+      ],
+      "taggedCommit": "chore: sync Cargo.lock after pkcs8 =0.11.0-rc.11 pin",
+      "tagMessage": "Release v0.1.17"
+    },
+    "v0.1.16": {
+      "base": "v0.1.15",
+      "head": "v0.1.16",
+      "commit": "2e198544ea128fc2c89a45b5fdbf09373ccc18fc",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2e198544ea128fc2c89a45b5fdbf09373ccc18fc",
+          "message": "fix: pin pkcs8 to =0.11.0-rc.11 to resolve ed25519-rc.4 build failure"
+        },
+        {
+          "sha": "82a6beaae06c38abaa3c8c15742ec41eeb22917c",
+          "message": "chore: update Cargo.lock for blvm-node 0.1.6 and other crate updates"
+        }
+      ],
+      "taggedCommit": "fix: pin pkcs8 to =0.11.0-rc.11 to resolve ed25519-rc.4 build failure",
+      "tagMessage": "Release v0.1.16"
+    },
+    "v0.1.15": {
+      "base": "v0.1.14",
+      "head": "v0.1.15",
+      "commit": "379d058abf4d0aed93a746dc8abd131ea27d3e13",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "379d058abf4d0aed93a746dc8abd131ea27d3e13",
+          "message": "fix(release): install full mingw-w64-toolchain group for Windows cross-compile on Arch"
+        },
+        {
+          "sha": "e4464ca693ecb2d0048d7497da826dbcde4042ef",
+          "message": "chore: skip pacman installs if packages already present on runner"
+        },
+        {
+          "sha": "3326369b2db25969c5c25dcb1b872524a54dfbbe",
+          "message": "fix: drop stale blvm-node/zmq and miniscript feature edges from defaults"
+        },
+        {
+          "sha": "a8d9e8c06406d55986e020a7c11f3734d95a01eb",
+          "message": "chore: register blvm-zmq module in registry and example config"
+        },
+        {
+          "sha": "be26acba2c9e49d841f12e39b59bed73831a3a84",
+          "message": "docs: align BLVM naming (blvm-commons) and spec-lock runner notes"
+        },
+        {
+          "sha": "fa5c300dcbbbbfa540cc68ca74e18bdfce7006ca",
+          "message": "fix: add blvm-marketplace to default enabled_modules; fix registry URL"
+        }
+      ],
+      "taggedCommit": "fix(release): install full mingw-w64-toolchain group for Windows cross-compile on Arch",
+      "tagMessage": "Release v0.1.15"
+    },
+    "v0.1.14": {
+      "base": "v0.1.13",
+      "head": "v0.1.14",
+      "commit": "8ae7687b14ed9bfe942adc0a640916151bfe2312",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "8ae7687b14ed9bfe942adc0a640916151bfe2312",
+          "message": "feat: first-party module registry and enabled_modules config defaults"
+        },
+        {
+          "sha": "b60288b6f3df2e8f5783c71eb4c7c9ab360f126a",
+          "message": "docs: README, governance stubs, bench paths, testnet compose [skip_ci] [skip ci]"
+        }
+      ],
+      "taggedCommit": "feat: first-party module registry and enabled_modules config defaults",
+      "tagMessage": "Release v0.1.14"
+    },
+    "v0.1.13": {
+      "base": "v0.1.12",
+      "head": "v0.1.13",
+      "commit": "529c5d1f88b6de6db9ea16179302833a8eed01fa",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "529c5d1f88b6de6db9ea16179302833a8eed01fa",
+          "message": "chore: remove redundant direct bytes dependency"
+        },
+        {
+          "sha": "5800697f8d70c1bf649468abc882c74b1f29db00",
+          "message": "patch: add blvm-secp256k1 path override to [patch.crates-io]"
+        },
+        {
+          "sha": "b156b0b51d86b89b9848b6cb7b92f20a7cf1d866",
+          "message": "chore: consistency pass — storage features, CI hardening, dep hygiene"
+        },
+        {
+          "sha": "db1d39df719160ebeaa3333317df8f1467ac9cae",
+          "message": "fix: unset CC/CXX/CPP/AR before dev build and test steps"
+        },
+        {
+          "sha": "b7fb3dcab187aea1000cb358df7153c1868169b6",
+          "message": "fix: upgrade cargo-audit 0.21.0 → 0.22.1 (CVSS 4.0 support)"
+        },
+        {
+          "sha": "22000d1d3afc7c62d970a53fd3e618194f7844f5",
+          "message": "chore: trigger full CI including GHCR container publish"
+        }
+      ],
+      "taggedCommit": "chore: remove redundant direct bytes dependency",
+      "tagMessage": "Release v0.1.13"
+    },
+    "v0.1.12": {
+      "base": "v0.1.11",
+      "head": "v0.1.12",
+      "commit": "2a6bd83270d5043d585a68b32b674273a198ecc8",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "2a6bd83270d5043d585a68b32b674273a198ecc8",
+          "message": "chore: pin blvm-secp256k1 to 0.1.5 (Windows linker fix) [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "chore: pin blvm-secp256k1 to 0.1.5 (Windows linker fix) [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.12"
+    },
+    "v0.1.11": {
+      "base": "v0.1.10",
+      "head": "v0.1.11",
+      "commit": "7e1520ee930da441a3904496df20840bddaed6ab",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "7e1520ee930da441a3904496df20840bddaed6ab",
+          "message": "fix: pin ed25519=3.0.0-rc.4; gate Migrate command behind rocksdb feature"
+        }
+      ],
+      "taggedCommit": "fix: pin ed25519=3.0.0-rc.4; gate Migrate command behind rocksdb feature",
+      "tagMessage": "Release v0.1.11"
+    },
+    "v0.1.10": {
+      "base": "v0.1.9",
+      "head": "v0.1.10",
+      "commit": "fdbba8ab36a1134d27fe142856ecc84b8f5cd00d",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "fdbba8ab36a1134d27fe142856ecc84b8f5cd00d",
+          "message": "revert: restore Cargo.lock, revert over-broad cargo update [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "b3fe4bd60bbb3295b3d77dd0745785bc3f432eaf",
+          "message": "chore: pin blvm-node to 0.1.4 (Windows cross-compile fixes) [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "revert: restore Cargo.lock, revert over-broad cargo update [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.10"
+    },
+    "v0.1.9": {
+      "base": "v0.1.8",
+      "head": "v0.1.9",
+      "commit": "d4ecc266861487e8ee9da6b05613a11378fc3ed7",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "d4ecc266861487e8ee9da6b05613a11378fc3ed7",
+          "message": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "f4555ce0b52fcb738185fc2d2ebedeeac9a01446",
+          "message": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.9"
+    },
+    "v0.1.8": {
+      "base": "v0.1.7",
+      "head": "v0.1.8",
+      "commit": "228d7899cc139d90b059aead90aa7aa6f3fbf858",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "228d7899cc139d90b059aead90aa7aa6f3fbf858",
+          "message": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.8"
+    },
+    "v0.1.7": {
+      "base": "v0.1.6",
+      "head": "v0.1.7",
+      "commit": "f1315e6fcdc34a3ecd081fa9eed2e7b261e91a93",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "f1315e6fcdc34a3ecd081fa9eed2e7b261e91a93",
+          "message": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "01a7e282a37b35299d1104242274f6a910896ca1",
+          "message": "chore: bump blvm-secp256k1 to 0.1.4 [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "b1cb67d1ce9d860a97c32c9c677a26d4c2795120",
+          "message": "ci: remove SECP256K1_NO_ASM workaround (fixed in blvm-secp256k1 build.rs) [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "chore: re-run release build [skip_tests] [skip_docs] [skip_fuzz] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.7"
+    },
+    "v0.1.6": {
+      "base": "v0.1.5",
+      "head": "v0.1.6",
+      "commit": "9e24dab53788223b5e7c0d8c94eb720043730b60",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "9e24dab53788223b5e7c0d8c94eb720043730b60",
+          "message": "ci: drop --locked from release builds [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "8b2698cdec1c5d397d2d4024d1dc06848990c206",
+          "message": "chore: bump blvm-consensus to 0.1.12 [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "97b8db184b207d4518cf6780cfe12bca277b1877",
+          "message": "ci: ignore RUSTSEC-2026-0118/0119 (hickory-dns via iroh, no fix yet)"
+        },
+        {
+          "sha": "5a5fa727a5330dd87e4dcde3476596b6f0da45a8",
+          "message": "chore: bump blvm-consensus to 0.1.11 [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "ac4186981800957428cc213243173f58ee29e6cc",
+          "message": "CI: restore notify-website-deploy job key; dispatch commons-website too"
+        },
+        {
+          "sha": "264e3ee3cd88af4933f3ee582e47f20de83987e6",
+          "message": "CI: dispatch blvm-release to BTCDecoded/website after GitHub Release"
+        },
+        {
+          "sha": "76fcb72fecdea4c49a8ac0852f93667bade8cc2e",
+          "message": "ci: restore SECP256K1_NO_ASM=1 for Windows cross-compile step [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        },
+        {
+          "sha": "c3b690f2376f65ea77bab55573a8c202ca8d24ad",
+          "message": "ci: publish Linux image to GHCR after release; add Dockerfile [skip_tests] [skip_docs] [skip_security] [skip_docker]"
+        }
+      ],
+      "taggedCommit": "ci: drop --locked from release builds [skip_tests] [skip_docs] [skip_security] [skip_docker]",
+      "tagMessage": "Release v0.1.6"
+    },
+    "v0.1.5": {
+      "base": "v0.1.4",
+      "head": "v0.1.5",
+      "commit": "1542e11f49c633be7bea9228677a0aea8a0ee731",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "1542e11f49c633be7bea9228677a0aea8a0ee731",
+          "message": "ci: publish Linux image to GHCR after release; add Dockerfile [skip_tests] [skip_docs] [skip_security]"
+        },
+        {
+          "sha": "205c1fced75180e8570663c91c4d1c3722a4030b",
+          "message": "chore: remove sha2-asm ci stub, lock blvm-secp256k1 0.1.3"
+        },
+        {
+          "sha": "2705e9ef5a88d14c4fdf7e0ff582fcee0c484bad",
+          "message": "ci: add sha2-asm pure-Rust Windows stub, patch before Windows cross-compile [skip_tests] [skip_docs] [skip_security]"
+        }
+      ],
+      "taggedCommit": "ci: publish Linux image to GHCR after release; add Dockerfile [skip_tests] [skip_docs] [skip_security]",
+      "tagMessage": "Release v0.1.5"
+    },
+    "v0.1.4": {
+      "base": "14aba2ee51bce5bf0c03a419af999c35a83963f5",
+      "head": "v0.1.4",
+      "commit": "f7c2875f7fa6610c32cf985fcacdef541a8bf983",
+      "sameCommit": false,
+      "commits": [
+        {
+          "sha": "f7c2875f7fa6610c32cf985fcacdef541a8bf983",
+          "message": "ci: fix Windows linker env vars, surface build errors, fix duplicate H1 in release notes [skip_tests] [skip_docs] [skip_security]"
+        }
+      ],
+      "taggedCommit": "ci: fix Windows linker env vars, surface build errors, fix duplicate H1 in release notes [skip_tests] [skip_docs] [skip_security]",
+      "tagMessage": "Release v0.1.4"
+    }
+  }
+}

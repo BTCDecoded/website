@@ -1,5 +1,365 @@
 {
-  "v0.3.0-rc.18": {
-    "note": "It fixes packaging of the x86_64 rpm for hyphenated release candidate versions."
+  "v0.3.0-rc.15": {
+    "note": "This release candidate tightens consensus checks: it rebuilds median-time windows during reorgs, rejects truncated tapscript pushes, rejects disabled opcodes on the config mempool path, and rejects payouts outside the money range. It also brings node, protocol, and module fixes and moves to node 0.4.1, which follows node 0.4.0, a release marked as a breaking change.",
+    "details": [
+      "Rebuilds reorg median-time windows and rejects truncated tapscript pushes.",
+      "Rejects disabled opcodes on the config mempool path.",
+      "Rejects payouts outside the money range.",
+      "Node 0.4.0 is published for PackageError::Conflict, marked breaking.",
+      "Closes node gaps in reorg, mempool, module, RPC, P2P, UTXO serving, storage, and sandbox handling.",
+      "Protocol rejects incomplete blocks and duplicate payment spends, and bounds BIP158 decoding."
+    ]
+  },
+  "v0.3.0-rc.14": {
+    "note": "Since 0.3.0-rc.10, the CLI writes config set to the file named by --config, keeps replaced config files at mode 0600, and uses display byte order for AssumeUTXO. This release candidate itself locks node 0.3.61 and a signature library that consensus needs for batch verification.",
+    "details": [
+      "When --config names a missing file, config set creates that file instead of ./blvm.toml.",
+      "Replacing a config file keeps mode 0600.",
+      "AssumeUTXO uses display byte order.",
+      "Locks node 0.3.60 and 0.3.61, consensus 0.1.108, protocol 0.1.68, and secp521r1 0.1.7."
+    ]
+  },
+  "v0.3.0-rc.10": {
+    "note": "Maintenance release. The commits change release CI and release notes only, so nothing changes for node operators."
+  },
+  "v0.3.0-rc.8": {
+    "note": "This release candidate adds Hashstone and PANIC CLI activation flags, which stay off on every default network. It also ships installable Linux packages and the versioned container image, and ARM64 packages are attached again.",
+    "details": [
+      "Adds Hashstone and PANIC CLI activation flags, off by default.",
+      "Linux packages create the blvm account, copy the mainnet IBD config, and reload systemd without enabling the unit.",
+      "Publishes the container image for the release version."
+    ]
+  },
+  "v0.3.0-rc.7": {
+    "note": "This release candidate locks node 0.3.40, primitives 0.1.48, and consensus 0.1.97, which include initial block download changes such as slow-peer rotation. It also locks SDK 0.1.33, which clears two security advisories."
+  },
+  "v0.3.0-rc.6": {
+    "note": "This release candidate locks node 0.3.22 and primitives 0.1.45, which carry initial block download performance work, including a memory-pressure fix and scaling for machines with 64 GiB or more of memory."
+  },
+  "v0.3.0-rc.5": {
+    "note": "Maintenance release. It locks node 0.3.14, which updates test fixtures, and makes release tests fail the job when they fail, so nothing changes for node operators."
+  },
+  "v0.3.0-rc.4": {
+    "note": "This release candidate locks consensus 0.1.96, which the commit describes as adding caching for opcode and signature checks, and node 0.3.13. It also updates the Hashcover CLI help text."
+  },
+  "v0.3.0-rc.3": {
+    "note": "This release candidate adds Hashcover CLI flags, an attestation bundle, musl static builds, and a Nix flake. Shutdown gets more time, and the node exits with an error if it is forced to stop.",
+    "details": [
+      "Adds Hashcover CLI flags.",
+      "Adds an attestation bundle, spec-lock evidence, musl static builds, and a Nix flake.",
+      "Extends the graceful shutdown timeout and exits non-zero on a forced kill."
+    ]
+  },
+  "v0.3.0-rc.2": {
+    "note": "This release candidate links the ARM64 build against glibc 2.31 and 16 KiB pages, and locks node 0.3.2. The notes list no consensus, feature, or fix changes."
+  },
+  "v0.3.0-rc.1": {
+    "note": "This release candidate turns on Bitcoin Core import in the default build, and the CLI now reads the RPC cookie, so status, peers, sync, and chain commands can authenticate. Modules can be installed without the governance module.",
+    "details": [
+      "Turns on Bitcoin Core import in the default build.",
+      "Reads the RPC cookie for status, peers, sync, and chain, which previously returned 401.",
+      "Installs modules without governance.",
+      "Bumps url, curve25519-dalek, and rustix."
+    ]
+  },
+  "v0.3.0-beta.9": {
+    "note": "This prerelease locks SDK 0.1.28, so a module config file that does not parse now returns an error instead of quietly falling back to defaults. A missing file still uses defaults, and the module downloads attached to earlier betas are not attached here."
+  },
+  "v0.3.0-beta.8": {
+    "note": "This prerelease locks node 0.1.106, which takes module config defaults from the module manifest, and sets the sample ZMQ config to one endpoint. Several package downloads attached to 0.3.0-beta.7 are not attached here."
+  },
+  "v0.3.0-beta.7": {
+    "note": "This prerelease builds its binaries from node 0.1.105, which brings the IPC session reader and the instance-id grants, and adds signed checksums and a signed spec-lock attestation."
+  },
+  "v0.3.0-beta.6": {
+    "note": "This prerelease fixes a module startup bug that blocked released ZMQ modules on 0.3.0-beta.5, so those modules can start again. It also adds per-network minimum chain-work floors, which default to 0 when the key is omitted."
+  },
+  "v0.3.0-beta.5": {
+    "note": "This prerelease records the storage state of a fresh engine directory in a commit slot, so a resume does not work out a chain tip from other stored values. The notes say existing engine directories still load and the operator settings did not change meaning."
+  },
+  "v0.3.0-beta.4": {
+    "note": "Maintenance prerelease. The notes say the operator surface is the same as 0.3.0-beta.3; the changes are consensus tests, a spec formula check, and supply-chain CI fixes."
+  },
+  "v0.3.0-beta.3": {
+    "note": "This prerelease adds mempool config keys for OP_RETURN size, OP_RETURN output count, rejecting more than one OP_RETURN output, and standard script size, keeping the previous defaults. Module HTTP address checks now cover NAT64-embedded private addresses.",
+    "details": [
+      "Mempool config accepts max_op_return_size, max_op_return_outputs, reject_multiple_op_return, and max_standard_script_size.",
+      "The GC fence is set before validation passes the checkpoint.",
+      "An http or https proxy is refused for a hostname origin."
+    ]
+  },
+  "v0.3.0-beta.2": {
+    "note": "This prerelease shuts down the workers started by a failed initial block download, resumes from the checkpoint at or below the tip, and does not reconnect a permanently banned peer. The operator settings stay the same as 0.3.0-beta.1.",
+    "details": [
+      "A failed IBD session shuts down the workers and packages it started.",
+      "Resume uses the checkpoint at or below the block tip.",
+      "Snapshot and chainstate writes finish before the tip moves.",
+      "A permanently banned peer is not reconnected.",
+      "Refused-seed retries and the IBD memory caps stay bounded."
+    ]
+  },
+  "v0.3.0-beta.1": {
+    "note": "This prerelease changes the pruning config: old pruning keys no longer parse, and pruning is set with mode and keep_blocks under storage.pruning. A config from 0.2.0-beta.2 that used the nested mode table is rejected, and the Linux packages now install a disabled systemd unit."
+  },
+  "v0.2.0-beta.2": {
+    "note": "This prerelease adds a minimal build, blvm-minimal, alongside the full binaries, and signs the minimal checksums and the spec-lock attestation. It locks node 0.1.98, consensus 0.1.84, protocol 0.1.55, SDK 0.1.26, and primitives 0.1.38.",
+    "details": [
+      "Ships blvm-minimal, the minimal feature set.",
+      "Keeps assume-valid off the minimal profile.",
+      "Pins quinn-proto 0.11.19."
+    ]
+  },
+  "v0.1.81": {
+    "note": "This release locks a node that builds on Windows and moves off the older hickory 0.25 DNS library. It also adds ARM64 packages and a Nix flake to the release.",
+    "details": [
+      "Locks the node that builds on Windows.",
+      "Locks the node that left hickory 0.25, which selects iroh 1.0, hickory 0.26, and quinn-proto 0.11.19.",
+      "Ships aarch64 packages and the NixOS flake.",
+      "Publishes the vulnerability reporting policy."
+    ]
+  },
+  "v0.1.80": {
+    "note": "This release locks the crates published for it, including node 0.1.92, protocol 0.1.47, and SDK 0.1.23. The release notes list no changes for node operators."
+  },
+  "v0.1.79": {
+    "note": "This release compiles CUDA kernels into the release binary without linking the CUDA runtime library, and locks newer published consensus, node, protocol, and signature crates."
+  },
+  "v0.1.78": {
+    "note": "This release loads the miniscript module on a fresh website install. The shipped mainnet examples had turned the module system off, and the node had rejected miniscript releases."
+  },
+  "v0.1.77": {
+    "note": "This release locks the data directory so a second process cannot open it, checks stored blocks before the node serves, and refuses a named config file that is missing or does not parse. It also defaults the release build to heed3 and loads the index module on a fresh install.",
+    "details": [
+      "A second process cannot open the same data directory, and startup rejects a store that fails the block check.",
+      "A named config path that is missing or does not parse is an error, and a failed config write leaves the previous file in place.",
+      "Stratum flags are refused when the binary has no stratum feature.",
+      "The release build defaults to heed3 only; redb and sled stay optional.",
+      "A fresh install loads blvm-index instead of blvm-wallet-index.",
+      "Compact filters stay off unless configured."
+    ]
+  },
+  "v0.1.76": {
+    "note": "This release removes the fibre module from the module registry until downloads for it exist, so operators will not see it offered for install."
+  },
+  "v0.1.75": {
+    "note": "This release pins the lockfile to consensus 0.1.76, node 0.1.87, and primitives 0.1.32. The release notes list no changes for node operators."
+  },
+  "v0.1.74": {
+    "note": "Documentation release. The only commit points operator links at the BLVM manual on the documentation host, so nothing changes for node operators."
+  },
+  "v0.1.73": {
+    "note": "This release seeds the checked mainnet assume-valid hash from the binary, and makes the wallet index a default module. Command line, environment, and config settings now share one merge."
+  },
+  "v0.1.72": {
+    "note": "This release pins the lockfile to consensus 0.1.73. The release notes list no changes for node operators."
+  },
+  "v0.1.71": {
+    "note": "This release pins the lockfile to secp 0.1.14, consensus 0.1.72, and node 0.1.83. The release notes list no changes for node operators."
+  },
+  "v0.1.70": {
+    "note": "This release pins the lockfile to consensus 0.1.71 and node 0.1.81. The release notes list no changes for node operators."
+  },
+  "v0.1.69": {
+    "note": "This release moves the locked crates to newer published versions, including node 0.1.80, consensus 0.1.70 and protocol 0.1.39. It also pins the release actions and adds build attestation."
+  },
+  "v0.1.68": {
+    "note": "This release builds the Linux binaries with the GPU signature path turned off. The other commits make the release test gates fail when tests fail."
+  },
+  "v0.1.67": {
+    "note": "This release links protocol 0.1.36, whose block-weight check counts witness framing, where v0.1.66 still linked 0.1.35."
+  },
+  "v0.1.66": {
+    "note": "This release builds the Linux binaries without linking the CUDA runtime library, and the node now exits before listening when the config file is missing or does not parse."
+  },
+  "v0.1.65": {
+    "note": "This release listens on 127.0.0.1 when no config file is loaded, and it no longer lets an assume-valid height without a block hash skip script checks. It links consensus 0.1.67."
+  },
+  "v0.1.64": {
+    "note": "This release updates certificate libraries to patched versions so the release passes its security audit, and links consensus 0.1.66, protocol 0.1.35, and node 0.1.75."
+  },
+  "v0.1.63": {
+    "note": "This release restores the usual download files and records the linked crate versions in the release notes, so operators can see which crate versions the binary uses."
+  },
+  "v0.1.62": {
+    "note": "This prerelease changes release packaging so the node is still packaged when the experimental Windows SDK build fails. Its GitHub release has fewer download files than the releases around it."
+  },
+  "v0.1.61": {
+    "note": "This release locks newer protocol and primitives crates to match consensus 0.1.60, updates rustls to 0.23.46 for the RUSTSEC-2026-0346 to RUSTSEC-2026-0349 advisories, and updates wasmtime."
+  },
+  "v0.1.60": {
+    "note": "This release has the same code as v0.1.59. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.59": {
+    "note": "This release has the same code as v0.1.58. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.58": {
+    "note": "Maintenance release. The only commit changes which builder notifies the marketing site after a release, so nothing changes for node operators."
+  },
+  "v0.1.57": {
+    "note": "This release has the same code as v0.1.56. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.56": {
+    "note": "This release has the same code as v0.1.55. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.55": {
+    "note": "This release has the same code as v0.1.54. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.54": {
+    "note": "This release has the same code as v0.1.53. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.53": {
+    "note": "This release has the same code as v0.1.52. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.52": {
+    "note": "This release accepts testnet4 on the command line and builds against the published crates that support it, so operators can run a testnet4 node."
+  },
+  "v0.1.51": {
+    "note": "This release has the same code as v0.1.50. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.50": {
+    "note": "This release has the same code as v0.1.49. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.49": {
+    "note": "This release builds against newer published consensus, protocol, node, and signature crates, and locks patched dependencies that had failed the security audit. The commit says the older signature crate linked the CUDA runtime into the Windows build."
+  },
+  "v0.1.48": {
+    "note": "This release has the same code as v0.1.47. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.47": {
+    "note": "This release uses one default feature set across Linux x86_64, Linux ARM64, and Windows, and takes RocksDB out of the defaults while keeping it optional."
+  },
+  "v0.1.46": {
+    "note": "This release enables the heed3 storage backend on the Windows and Linux ARM64 builds, so those platforms can use the LMDB backend."
+  },
+  "v0.1.45": {
+    "note": "This release has the same code as v0.1.44. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.44": {
+    "note": "This release updates a networking library to a version that fixes the security advisory RUSTSEC-2026-0185, and the node now shuts down cleanly on a stop signal, with up to 30 seconds to save progress."
+  },
+  "v0.1.43": {
+    "note": "This release has the same code as v0.1.42. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.42": {
+    "note": "This release adds --version and a global --verbose option, and stops sending default RPC authentication when none is configured. The mainnet sync example config and start script are now release downloads."
+  },
+  "v0.1.41": {
+    "note": "This release moves the prune settings in the mainnet sync example config to the section the node reads, so automatic pruning in that example now takes effect."
+  },
+  "v0.1.40": {
+    "note": "This release adds Signet network support and sets default peer and RPC ports to match Bitcoin Core, including Signet ports 38333 and 38332. Compression is now a default feature, and RPC commands can take authentication from the config or environment."
+  },
+  "v0.1.39": {
+    "note": "This release enables the heed3 storage backend, which uses LMDB, in the default features. It also raises the minimum Rust version to 1.85."
+  },
+  "v0.1.38": {
+    "note": "This release has the same code as v0.1.37. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.37": {
+    "note": "Documentation release. The commit updates the example config and readmes to describe version-pinned module defaults, so nothing changes for node operators."
+  },
+  "v0.1.36": {
+    "note": "This release adds flags that control migration from a Bitcoin Core data directory, including turning automatic migration off and choosing where migrated data goes. Startup now honors the automatic migration setting."
+  },
+  "v0.1.35": {
+    "note": "This release has the same code as v0.1.34. No commits were added, and the release notes do not describe a change."
+  },
+  "v0.1.34": {
+    "note": "Maintenance release. The only commit updates GitHub Actions versions in the build workflows, so nothing changes for node operators."
+  },
+  "v0.1.33": {
+    "note": "Maintenance release. The commits only clean up repository files, so nothing changes for node operators."
+  },
+  "v0.1.32": {
+    "note": "This release adds Linux ARM64 downloads for 64-bit Raspberry Pi, and the node now waits for initial block download progress to be saved when it is stopped with SIGTERM or SIGINT.",
+    "details": [
+      "Adds Linux ARM64 binaries and archives.",
+      "On SIGTERM or SIGINT, the node waits for parallel initial block download to drain and save its progress.",
+      "Updates the node crate for shutdown handling and for cross-platform file I/O guards."
+    ]
+  },
+  "v0.1.31": {
+    "note": "This release adds a nightly development channel and moves the locked crates forward, including node 0.1.23 in place of 0.1.13."
+  },
+  "v0.1.30": {
+    "note": "This release picks the network and listen address from the command line, then the environment, then the config file, and falls back to regtest, using each network's own peer port. Core data directory migration now uses the matching network."
+  },
+  "v0.1.29": {
+    "note": "This release adds hints when an RPC connection fails and shows initial block download status in the sync output. The mainnet start script also stops passing empty IBD settings, which had blocked automatic LAN peer selection."
+  },
+  "v0.1.28": {
+    "note": "This release adds mainnet initial block download onboarding: an example config and a start script ship in the release archives, and the default mainnet RPC port becomes 8332."
+  },
+  "v0.1.27": {
+    "note": "This release refreshes CI workflows and documentation, and the example config now uses transport_preference = \"tcponly\" instead of \"tcp_only\" and shows the newer pruning settings."
+  },
+  "v0.1.26": {
+    "note": "Maintenance release. The registry stops listing separate module file links and relies on each module's repository, with no change to how the node runs."
+  },
+  "v0.1.25": {
+    "note": "This release points the fibre module in the registry at its own module file, and points the Stratum documentation at the operator docs."
+  },
+  "v0.1.24": {
+    "note": "Maintenance release. The commit removes an example config file and a planning document from the repository, so nothing changes for node operators."
+  },
+  "v0.1.23": {
+    "note": "This release documents Stratum as a separate module and drops the BIP158 feature flag, so the CLI treats compact block filters as always on and no longer warns that BIP158 was not compiled in."
+  },
+  "v0.1.22": {
+    "note": "This release adds tarball and zip archives, an Arch Linux package, and experimental builds to the GitHub release downloads, and fixes the container build."
+  },
+  "v0.1.21": {
+    "note": "This release publishes the container image after any successful release, moves the locked node crate from 0.1.8 to 0.1.10, and adds the fibre module to the module registry."
+  },
+  "v0.1.20": {
+    "note": "This release turns the governance module on by default and documents how the module registry is set up. It also requires a node crate version that avoids a build break."
+  },
+  "v0.1.19": {
+    "note": "This release turns the module registry into a discovery index, with download details kept in each module's own module file. It also updates the container build toolchain."
+  },
+  "v0.1.18": {
+    "note": "Maintenance release. The only commit regenerates the lockfile for the container build, so nothing changes for node operators."
+  },
+  "v0.1.17": {
+    "note": "Maintenance release. The only commit syncs the lockfile after a dependency pin, so nothing changes for node operators."
+  },
+  "v0.1.16": {
+    "note": "This release pins a dependency to fix a build failure and updates the lockfile, which moves the node crate from 0.1.0 to 0.1.6."
+  },
+  "v0.1.15": {
+    "note": "This release adds the marketplace module to the modules enabled by default and registers the ZMQ module. It also drops stale module feature links from the defaults."
+  },
+  "v0.1.14": {
+    "note": "This release adds a registry of first-party modules and default settings for which modules are enabled, so operators can install listed modules from that registry."
+  },
+  "v0.1.13": {
+    "note": "This release adds the sled storage backend to the default features, so default builds on every platform include it. The other commits are CI and dependency cleanup."
+  },
+  "v0.1.12": {
+    "note": "This release pins a signature library version with a Windows linker fix, and a Windows x86_64 download is attached to the release for the first time."
+  },
+  "v0.1.11": {
+    "note": "Maintenance release for Windows builds. The migrate command is now only included when RocksDB is compiled in, so the Windows binary, which is built without RocksDB, compiles."
+  },
+  "v0.1.10": {
+    "note": "Maintenance release for Windows builds. It pins a node crate with Windows cross-compile fixes and restores the lockfile after an overly broad dependency update."
+  },
+  "v0.1.9": {
+    "note": "Maintenance release. The commits only re-run the release build, so nothing changes for node operators."
+  },
+  "v0.1.8": {
+    "note": "Maintenance release. The only commit re-runs the release build, so nothing changes for node operators."
+  },
+  "v0.1.7": {
+    "note": "Maintenance release for Windows builds. It updates the signature library so the Windows cross-compile no longer fails on assembly code, and otherwise only re-runs the release build."
+  },
+  "v0.1.6": {
+    "note": "This release updates the consensus crate to 0.1.11, which includes fixes for initial block download overloading its worker threads, and then to 0.1.12. The rest of the release is build and CI work."
+  },
+  "v0.1.5": {
+    "note": "Maintenance release. The commits add a Linux container image to the release pipeline and adjust the Windows build, with no change to how the node runs."
+  },
+  "v0.1.4": {
+    "note": "Maintenance release. The only commit fixes the release build and removes a duplicate heading from the release notes, so nothing changes for node operators."
   }
 }
